@@ -13,8 +13,7 @@
     "lint": "eslint \"src/**/*.ts\" \"backend/**/*.js\"",
     "lint:fix": "eslint \"src/**/*.ts\" \"backend/**/*.js\" --fix",
     "lint:front": "eslint \"src/**/*.ts\"",
-    "lint:back": "eslint \"backend/**/*.js\"",
-    "zip": "bash create-zip.sh"
+    "lint:back": "eslint \"backend/**/*.js\""
   },
   "private": true,
   "dependencies": {
