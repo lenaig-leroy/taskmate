@@ -1,6 +1,11 @@
-// Vérification des variables d'environnement au démarrage :
-// mieux vaut refuser de démarrer qu'échouer plus tard, à la première connexion
+// Chargement et vérification des variables d'environnement.
+// Tout fichier qui a besoin de process.env importe ce module : .env est chargé une seule fois.
 
+// quiet : dotenv 17+ affiche sinon un message à chaque chargement
+require('dotenv').config({ quiet: true });
+
+// Vérification au démarrage du serveur :
+// mieux vaut refuser de démarrer qu'échouer plus tard, à la première connexion
 const REQUIRED_VARS = ['JWT_SECRET', 'DB_HOST', 'DB_NAME', 'DB_USER'];
 const EXAMPLE_JWT_SECRET = 'votre_secret_jwt_super_secure_a_changer';
 const MIN_JWT_SECRET_LENGTH = 32;

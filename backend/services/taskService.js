@@ -20,7 +20,7 @@ class TaskService {
   }
 
   // Crée une nouvelle tâche
-  async createTask(userId, taskData) {
+  async createTask(userId, taskData = {}) {
     const { title, description, status, priority, dueDate } = taskData;
     return Task.create({
       user_id: userId,
@@ -33,7 +33,8 @@ class TaskService {
   }
 
   // Met à jour une tâche (update partiel)
-  async updateTask(taskId, userId, updateData) {
+  // updateData = {} : avec Express 5, req.body vaut undefined si la requête n'a pas de corps
+  async updateTask(taskId, userId, updateData = {}) {
     const task = await this.getTaskById(taskId, userId);
     if (!task) return null;
 

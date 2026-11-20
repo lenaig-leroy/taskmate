@@ -1,8 +1,8 @@
 // Création de la base PostgreSQL
 // Usage: npm run db:setup
 
+require('../../config/env'); // Charge .env
 const { Client } = require('pg');
-require('dotenv').config();
 
 (async () => {
   // Connexion à la base système PostgreSQL
