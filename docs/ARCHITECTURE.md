@@ -1,0 +1,189 @@
+# TaskMate – Architecture
+
+Technical overview of TaskMate: how the code is organized and why. For installation, see the [README](../README.md).
+
+## Contents
+
+- [Overview](#overview)
+- [Backend](#backend)
+- [Database](#database)
+- [REST API](#rest-api)
+- [Error codes](#error-codes)
+- [Authentication](#authentication)
+- [Frontend](#frontend)
+- [Internationalization (FR/EN)](#internationalization-fren)
+- [Code quality](#code-quality)
+
+## Overview
+
+```text
+┌──────────────────────┐   HTTP + JSON (JWT)   ┌──────────────────────┐   SQL   ┌────────────┐
+│  Angular 21 (SPA)    │ ────────────────────▶ │  Express 5 REST API  │ ──────▶ │ PostgreSQL │
+│  localhost:4200      │ ◀──────────────────── │  localhost:3000/api  │ ◀────── │            │
+└──────────────────────┘                       └──────────────────────┘         └────────────┘
+```
+
+The frontend and the backend are two separate applications that only talk through the REST API. The API never sends user-facing sentences: it sends error codes, and the frontend displays them in the user's language.
+
+## Backend
+
+Node.js 22, Express 5, Sequelize 6 (ORM), express-validator, JSON Web Tokens, bcrypt.
+
+### Layers
+
+```text
+Route → Middlewares (auth, validation) → Controller → Service → Model → PostgreSQL
+                                                         │
+                         errors thrown anywhere ─────────┴──▶ errorHandler → { "error": "<CODE>" }
+```
+
+| Folder / file  | Responsibility                                                                    |
+| -------------- | --------------------------------------------------------------------------------- |
+| `server.js`    | Entry point: middlewares, routes, error handling, startup                         |
+| `config/`      | Environment variables (loaded and checked once), database connection              |
+| `routes/`      | Endpoints and the middlewares applied to each of them                             |
+| `middlewares/` | JWT check, input validation, centralized error handling                           |
+| `controllers/` | Read the request, call a service, send the response                               |
+| `services/`    | Business logic (password hashing, ownership checks, partial updates...)           |
+| `models/`      | Sequelize models, associations, and `taskValues.js` (allowed statuses/priorities) |
+| `errors.js`    | Every error code returned by the API                                              |
+| `database/`    | `setup`, `seed`, `reset` and `view` scripts                                       |
+
+### Design choices
+
+- **No `try/catch` in controllers.** Express 5 forwards errors thrown in `async` handlers to the error middleware.
+- **Single sources of truth.** The allowed task values (`models/taskValues.js`) and the error codes (`errors.js`) are each defined once and reused by models, validators and services.
+- **Fail fast.** The server refuses to start if a required environment variable is missing, or in production if `JWT_SECRET` is weak (example value or shorter than 32 characters).
+- **No leaks.** Unexpected errors are logged on the server and answered with a generic `SERVER_ERROR`. The `User` model removes the password hash from any JSON it is serialized to.
+
+## Database
+
+Two tables, created from the Sequelize models (`snake_case` columns).
+
+**`users`**
+
+| Column                     | Type         | Notes              |
+| -------------------------- | ------------ | ------------------ |
+| `id`                       | integer      | Primary key        |
+| `username`                 | varchar(50)  | Unique, 3–50 chars |
+| `email`                    | varchar(100) | Unique             |
+| `password`                 | varchar(255) | bcrypt hash        |
+| `created_at`, `updated_at` | timestamp    |                    |
+
+**`tasks`**
+
+| Column                     | Type         | Notes                               |
+| -------------------------- | ------------ | ----------------------------------- |
+| `id`                       | integer      | Primary key                         |
+| `user_id`                  | integer      | Foreign key → `users.id`, cascade   |
+| `title`                    | varchar(100) | Required                            |
+| `description`              | text         | Optional                            |
+| `status`                   | enum         | `todo` (default) or `done`          |
+| `priority`                 | enum         | `low`, `medium` (default) or `high` |
+| `due_date`                 | date         | Optional                            |
+| `created_at`, `updated_at` | timestamp    |                                     |
+
+A user has many tasks; deleting a user deletes their tasks. Every task query is filtered by `user_id`, so a user can never read or change someone else's tasks.
+
+## REST API
+
+Base URL: `http://localhost:3000/api`. Authenticated routes expect an `Authorization: Bearer <token>` header.
+
+| Method   | Endpoint                | Auth | Description                            |
+| -------- | ----------------------- | ---- | -------------------------------------- |
+| `GET`    | `/health`               |      | Health check                           |
+| `POST`   | `/auth/register`        |      | Create an account, returns a JWT       |
+| `POST`   | `/auth/login`           |      | Log in, returns a JWT                  |
+| `GET`    | `/auth/profile`         | JWT  | Current user                           |
+| `PUT`    | `/auth/profile`         | JWT  | Update username and email              |
+| `PUT`    | `/auth/change-password` | JWT  | Change password (current one required) |
+| `GET`    | `/tasks`                | JWT  | List the user's tasks, newest first    |
+| `GET`    | `/tasks/:id`            | JWT  | Get one task                           |
+| `POST`   | `/tasks`                | JWT  | Create a task                          |
+| `PUT`    | `/tasks/:id`            | JWT  | Update a task (partial)                |
+| `DELETE` | `/tasks/:id`            | JWT  | Delete a task                          |
+
+Example:
+
+```http
+POST /api/tasks
+Authorization: Bearer <token>
+Content-Type: application/json
+
+{ "title": "Prepare the demo", "priority": "high", "dueDate": "2026-12-01" }
+```
+
+```json
+{
+  "message": "Task created",
+  "task": {
+    "id": 12,
+    "user_id": 1,
+    "title": "Prepare the demo",
+    "description": "",
+    "status": "todo",
+    "priority": "high",
+    "dueDate": "2026-12-01",
+    "createdAt": "...",
+    "updatedAt": "..."
+  }
+}
+```
+
+## Error codes
+
+Errors are always returned as `{ "error": "<CODE>" }` with the matching HTTP status. The full list is in [`backend/errors.js`](../backend/errors.js).
+
+| Status | Codes                                                                                                                                                                                                                                                                                                        |
+| ------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| 400    | `USERNAME_REQUIRED`, `USERNAME_LENGTH`, `EMAIL_REQUIRED`, `EMAIL_INVALID`, `PASSWORD_REQUIRED`, `PASSWORD_TOO_SHORT`, `OLD_PASSWORD_REQUIRED`, `WRONG_OLD_PASSWORD`, `TITLE_REQUIRED`, `TITLE_TOO_LONG`, `INVALID_STATUS`, `INVALID_PRIORITY`, `INVALID_DATE`, `INVALID_DATA`, `INVALID_JSON`, `BAD_REQUEST` |
+| 401    | `INVALID_CREDENTIALS`, `TOKEN_MISSING`, `TOKEN_INVALID`, `TOKEN_EXPIRED`                                                                                                                                                                                                                                     |
+| 404    | `USER_NOT_FOUND`, `TASK_NOT_FOUND`, `ROUTE_NOT_FOUND`                                                                                                                                                                                                                                                        |
+| 409    | `EMAIL_TAKEN`, `USERNAME_TAKEN`, `CONFLICT`                                                                                                                                                                                                                                                                  |
+| 500    | `SERVER_ERROR`                                                                                                                                                                                                                                                                                               |
+
+A wrong current password returns **400**, not 401: the user is authenticated, only the input is wrong, and a 401 would log them out on the frontend.
+
+## Authentication
+
+- **Passwords** are hashed with bcrypt (10 rounds) and never sent back by the API.
+- **JWT** signed with `JWT_SECRET`, valid for 7 days. It holds the user's id, username and email.
+- **Frontend session** stored in `sessionStorage` (it ends when the tab is closed). An HTTP interceptor adds the token to every API request.
+- **Expired or invalid session**: when an authenticated request gets a 401, the frontend logs the user out and redirects to the login page with a message.
+
+## Frontend
+
+Angular 21 with standalone components, `inject()`, the built-in control flow (`@if`, `@for`) and typed reactive forms. Styling with Bootstrap 5 and component CSS.
+
+| Folder (`src/app/`) | Content                                                                            |
+| ------------------- | ---------------------------------------------------------------------------------- |
+| `auth/`             | Login, register and profile pages, `AuthService`, `authGuard`                      |
+| `components/`       | Navbar, footer, task page (`task-manager`), list, form, confirmation dialog        |
+| `home/`             | Home page                                                                          |
+| `interceptors/`     | Adds the JWT; turns HTTP errors into translation keys and handles expired sessions |
+| `models/`           | `Task` and `User` interfaces, task values                                          |
+| `services/`         | `TaskService` (API calls), `LanguageService` (FR/EN)                               |
+
+Notable behaviors:
+
+- **Optimistic update** when a task is checked: the UI changes right away and is rolled back if the API call fails.
+- **No lost input**: if saving a task fails, the dialog stays open with the error and the user's input.
+- **No mutation of `@Input()` data**: child components emit copies, the task page owns the state.
+
+## Internationalization (FR/EN)
+
+Built with [ngx-translate](https://github.com/ngx-translate/core).
+
+- **Translations**: `src/assets/i18n/en.json` and `fr.json`, grouped by screen (`nav`, `login`, `tasks`...). Only the current language is downloaded.
+- **Language choice** (`LanguageService`): the user's last choice (`localStorage`), otherwise the browser language, otherwise English. The FR | EN switch in the navbar is always visible.
+- **No flash of untranslated keys**: an app initializer waits for the translations before displaying the app.
+- **Locale-aware output**: dates follow the language (`Nov 21, 2026` / `21 nov. 2026`), plurals use `Intl.PluralRules` (French uses the singular for 0), and `<html lang>` is kept in sync.
+- **API errors**: the error interceptor turns a code into a key (`EMAIL_TAKEN` → `apiErrors.EMAIL_TAKEN`). Unknown codes fall back to a generic message for the HTTP status.
+
+To add a language: create `src/assets/i18n/<lang>.json` with the same keys, then add the language to `LANGUAGES` in `language.service.ts`.
+
+## Code quality
+
+- **ESLint** (with `typescript-eslint`) and **Prettier** for the whole repository: `npm run lint`, `npm run format`.
+- **Line endings** normalized to LF by `.gitattributes`.
+- **Node.js version** declared in `.nvmrc` and in the `engines` field of both `package.json` files.

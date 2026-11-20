@@ -1,118 +1,154 @@
 # TaskMate
 
-Application web de gestion de tâches avec authentification.
+🇬🇧 English | [🇫🇷 Français](README.fr.md)
 
-**Stack :** Angular 21 · Node.js / Express · PostgreSQL
+A full-stack task manager: create, prioritize and track your tasks, in French or English.
 
-## Sommaire
+![Angular](https://img.shields.io/badge/Angular-21-DD0031?logo=angular&logoColor=white)
+![Node.js](https://img.shields.io/badge/Node.js-22-5FA04E?logo=nodedotjs&logoColor=white)
+![Express](https://img.shields.io/badge/Express-5-000000?logo=express&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?logo=postgresql&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)
 
-- [Installation](#installation)
-- [Lancement](#lancement)
-- [Comptes de test](#comptes-de-test)
-- [Commandes](#commandes)
-- [Structure](#structure)
-- [Documentation technique](#documentation-technique)
+<p align="center">
+  <img src="src/assets/mock-up.png" alt="TaskMate task page on a mobile phone" width="300" />
+</p>
 
-## Installation
+## Contents
 
-### Prérequis
+- [Features](#features)
+- [Tech stack](#tech-stack)
+- [Getting started](#getting-started)
+- [Demo accounts](#demo-accounts)
+- [Scripts](#scripts)
+- [Project structure](#project-structure)
+- [Design](#design)
+- [Documentation](#documentation)
 
-- **Node.js** 22+ ([télécharger](https://nodejs.org/))
-- **PostgreSQL** 12+ ([télécharger](https://www.postgresql.org/download/))
+## Features
 
-> Angular CLI est installé avec les dépendances du projet : pas besoin de l'installer globalement.
+- **Accounts**: sign up, log in, edit your profile, change your password
+- **Tasks**: create, edit, delete, mark as done, with a priority and an optional due date
+- **Filters and search**: all / to do / done, search by title
+- **French and English**: FR | EN switch, browser language detected on the first visit, choice remembered
+- **Responsive**: designed for mobile and desktop
+- **Secure by default**: bcrypt-hashed passwords, JWT authentication, input validation, users only see their own tasks
 
-### Backend
+## Tech stack
+
+| Layer    | Technologies                                                     |
+| -------- | ---------------------------------------------------------------- |
+| Frontend | Angular 21, TypeScript, RxJS, ngx-translate, Bootstrap 5         |
+| Backend  | Node.js 22, Express 5, Sequelize, express-validator, JWT, bcrypt |
+| Database | PostgreSQL                                                       |
+| Tooling  | ESLint, Prettier, Git / GitHub (pull requests)                   |
+
+## Getting started
+
+### Prerequisites
+
+- [Node.js](https://nodejs.org/) 22 or later (see `.nvmrc`)
+- [PostgreSQL](https://www.postgresql.org/download/) 12 or later, running
+
+### Installation
 
 ```bash
+git clone https://github.com/lenaig-leroy/taskmate.git
+cd taskmate
+
+# Backend
 cd backend
-cp .env.example .env   # puis renseigner vos identifiants PostgreSQL dans .env
+cp .env.example .env    # then fill in your PostgreSQL credentials and a JWT secret
 npm install
-npm run db:setup       # créer la base de données
-npm run db:seed        # insérer les données de test
-```
+npm run db:setup        # creates the database
+npm run db:seed         # creates the tables and the demo data
+cd ..
 
-### Frontend
-
-À la racine du projet :
-
-```bash
+# Frontend
 npm install
 ```
 
-## Lancement
+### Run
 
-Le backend et le frontend se lancent dans **deux terminaux séparés**. Démarrez le backend en premier.
-
-### Terminal 1 : backend
+The backend and the frontend run in **two terminals**. Start the backend first.
 
 ```bash
+# Terminal 1
 cd backend
-npm start              # http://localhost:3000
+npm run dev             # API on http://localhost:3000
 ```
-
-### Terminal 2 : frontend
-
-À la racine du projet :
 
 ```bash
-npm start              # http://localhost:4200
+# Terminal 2 (project root)
+npm start               # App on http://localhost:4200
 ```
 
-Ouvrez ensuite <http://localhost:4200> dans votre navigateur.
+Then open <http://localhost:4200>.
 
-## Comptes de test
+## Demo accounts
 
-| Email               | Mot de passe |
-| ------------------- | ------------ |
-| `alice@example.com` | `secret`     |
-| `bob@example.com`   | `secret`     |
+| Email               | Password |
+| ------------------- | -------- |
+| `alice@example.com` | `secret` |
+| `bob@example.com`   | `secret` |
 
-## Commandes
+## Scripts
 
-### Backend (dans `backend/`)
+**Backend** (in `backend/`)
 
-| Commande           | Description                            |
-| ------------------ | -------------------------------------- |
-| `npm start`        | Démarrer le serveur                    |
-| `npm run dev`      | Mode développement (rechargement auto) |
-| `npm run db:setup` | Créer la base de données               |
-| `npm run db:seed`  | Insérer les données de test            |
-| `npm run db:reset` | Réinitialiser la base                  |
-| `npm run db:view`  | Afficher le contenu de la base         |
+| Command            | Description                                   |
+| ------------------ | --------------------------------------------- |
+| `npm start`        | Start the API                                 |
+| `npm run dev`      | Start the API and restart it on file changes  |
+| `npm run db:setup` | Create the database                           |
+| `npm run db:seed`  | Create the tables and insert the demo data    |
+| `npm run db:reset` | ⚠️ Delete all data and recreate the demo data |
+| `npm run db:view`  | Print the users and tasks                     |
 
-### Frontend (à la racine)
+**Frontend** (project root)
 
-| Commande         | Description                            |
+| Command          | Description                            |
 | ---------------- | -------------------------------------- |
-| `npm start`      | Démarrer Angular                       |
-| `npm run build`  | Build de production                    |
-| `npm run lint`   | Vérifier le code (frontend et backend) |
-| `npm run format` | Formater le code (frontend et backend) |
+| `npm start`      | Start the app in development mode      |
+| `npm run build`  | Production build                       |
+| `npm run lint`   | Lint the frontend and the backend      |
+| `npm run format` | Format the whole project with Prettier |
 
-## Structure
+## Project structure
 
 ```text
-backend/                 # API REST Node.js / Express
-├── config/              # Configuration (base de données)
-├── controllers/         # Logique des routes
-├── database/            # Scripts BDD (setup, seed, reset)
-├── middlewares/         # Auth, validation, gestion des erreurs
-├── models/              # Modèles Sequelize (User, Task)
-├── routes/              # Routes de l'API
-├── services/            # Logique métier
-└── server.js            # Point d'entrée
+backend/                 Express REST API
+├── config/              Environment variables, database connection
+├── controllers/         Request handling
+├── database/            setup, seed, reset and view scripts
+├── middlewares/         Authentication, validation, error handling
+├── models/              Sequelize models (User, Task)
+├── routes/              API endpoints
+├── services/            Business logic
+├── errors.js            API error codes
+└── server.js            Entry point
 
-src/                     # Application Angular
-└── app/
-    ├── auth/            # Authentification (login, register, profil)
-    ├── components/      # Composants
-    ├── home/            # Page d'accueil
-    ├── interceptors/    # Intercepteurs HTTP (token, erreurs)
-    ├── models/          # Interfaces TypeScript
-    └── services/        # Services
+src/                     Angular application
+├── app/
+│   ├── auth/            Login, sign-up, profile, auth service and guard
+│   ├── components/      Navbar, footer, task page, list, form, dialog
+│   ├── home/            Home page
+│   ├── interceptors/    JWT and error handling
+│   ├── models/          TypeScript interfaces
+│   └── services/        API calls, language
+└── assets/i18n/         Translations (en.json, fr.json)
+
+docs/                    Technical documentation
 ```
 
-## Documentation technique
+## Design
 
-Voir [NOTE_TECHNIQUE.md](NOTE_TECHNIQUE.md) pour l'architecture détaillée.
+The interface was designed before development. Home page mockup:
+
+<p align="center">
+  <img src="src/assets/maquette.png" alt="Home page mockup" width="700" />
+</p>
+
+## Documentation
+
+See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the architecture, the database schema, the REST API, the error codes and the internationalization.
