@@ -2,7 +2,6 @@
 // Filtrage, recherche, création/édition/suppression via modales
 
 import { Component, inject } from '@angular/core';
-import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TaskFormComponent } from '../task-form/task-form.component';
 import { TaskListComponent } from '../task-list/task-list.component';
@@ -14,7 +13,7 @@ import { ApiError } from '../../interceptors/error.interceptor';
 @Component({
   selector: 'app-task-manager',
   standalone: true,
-  imports: [CommonModule, FormsModule, TaskFormComponent, TaskListComponent, ConfirmModalComponent],
+  imports: [FormsModule, TaskFormComponent, TaskListComponent, ConfirmModalComponent],
   templateUrl: './task-manager.component.html',
   styleUrls: ['./task-manager.component.css'],
 })

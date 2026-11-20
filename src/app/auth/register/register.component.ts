@@ -1,7 +1,6 @@
 // Formulaire d'inscription avec validation
 
 import { Component, inject } from '@angular/core';
-import { CommonModule } from '@angular/common';
 import {
   ReactiveFormsModule,
   FormBuilder,
@@ -17,7 +16,7 @@ import { ApiError } from '../../interceptors/error.interceptor';
 @Component({
   selector: 'app-register',
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule, RouterLink],
+  imports: [ReactiveFormsModule, RouterLink],
   templateUrl: './register.component.html',
   styleUrls: ['./register.component.css'],
 })
