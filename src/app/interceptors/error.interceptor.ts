@@ -7,21 +7,23 @@ import { Router } from '@angular/router';
 import { catchError, throwError } from 'rxjs';
 import { AuthService } from '../auth/auth.service';
 
-// What components receive in their error callback: err.error is the message itself
+// What components receive in their error callback.
+// err.error is either the API message or a translation key: templates display it with
+// the translate pipe, which returns unknown keys unchanged.
 export interface ApiError {
   error: string;
   status: number;
 }
 
-// Used when the API doesn't send its own message
+// Translation keys used when the API doesn't send its own message
 const DEFAULT_MESSAGES: Record<number, string> = {
-  0: 'Serveur injoignable, vérifiez votre connexion',
-  400: 'Requête invalide',
-  401: 'Non autorisé',
-  403: 'Accès interdit',
-  404: 'Ressource non trouvée',
-  409: 'Conflit',
-  500: 'Erreur serveur',
+  0: 'errors.network',
+  400: 'errors.badRequest',
+  401: 'errors.unauthorized',
+  403: 'errors.forbidden',
+  404: 'errors.notFound',
+  409: 'errors.conflict',
+  500: 'errors.server',
 };
 
 export const errorInterceptor: HttpInterceptorFn = (req, next) => {
@@ -39,7 +41,7 @@ export const errorInterceptor: HttpInterceptorFn = (req, next) => {
 
       const apiMessage = error.status < 500 ? error.error?.error : undefined;
       const apiError: ApiError = {
-        error: apiMessage || DEFAULT_MESSAGES[error.status] || 'Une erreur est survenue',
+        error: apiMessage || DEFAULT_MESSAGES[error.status] || 'errors.unknown',
         status: error.status,
       };
       return throwError(() => apiError);

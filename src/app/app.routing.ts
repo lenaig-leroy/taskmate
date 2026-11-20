@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
 import { RouterLink, Routes } from '@angular/router';
+import { TranslatePipe } from '@ngx-translate/core';
 import { HomeComponent } from './home/home.component';
 import { LoginComponent } from './auth/login/login.component';
 import { RegisterComponent } from './auth/register/register.component';
@@ -11,11 +12,11 @@ import { authGuard } from './auth/auth.guard';
   selector: 'app-not-found',
   template: `<div class="container text-center mt-5">
     <h1 class="display-1">404</h1>
-    <h2>Page non trouvée</h2>
-    <p class="text-muted">La page que vous cherchez n'existe pas.</p>
-    <a routerLink="/" class="btn btn-primary mt-3">Retour à l'accueil</a>
+    <h2>{{ 'notFound.title' | translate }}</h2>
+    <p class="text-muted">{{ 'notFound.text' | translate }}</p>
+    <a routerLink="/" class="btn btn-primary mt-3">{{ 'notFound.back' | translate }}</a>
   </div>`,
-  imports: [RouterLink],
+  imports: [RouterLink, TranslatePipe],
 })
 export class NotFoundComponent {}
 

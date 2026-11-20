@@ -2,7 +2,8 @@
 
 import { Component, EventEmitter, Input, OnChanges, Output, SimpleChanges } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { Task } from '../../models/task';
+import { TranslatePipe } from '@ngx-translate/core';
+import { TASK_PRIORITIES, TASK_STATUSES, Task } from '../../models/task';
 
 const emptyTask = (): Task => ({
   title: '',
@@ -14,7 +15,7 @@ const emptyTask = (): Task => ({
 
 @Component({
   selector: 'app-task-form',
-  imports: [FormsModule],
+  imports: [FormsModule, TranslatePipe],
   templateUrl: './task-form.component.html',
   styleUrls: ['./task-form.component.css'],
 })
@@ -27,7 +28,11 @@ export class TaskFormComponent implements OnChanges {
   @Output() taskModified = new EventEmitter<Task>();
   @Output() cancelForm = new EventEmitter<void>();
 
+  protected readonly statuses = TASK_STATUSES;
+  protected readonly priorities = TASK_PRIORITIES;
+
   task: Task = emptyTask();
+  /** Translation key of the local validation error */
   errorMessage = '';
 
   ngOnChanges(changes: SimpleChanges) {
@@ -40,7 +45,7 @@ export class TaskFormComponent implements OnChanges {
 
   onSubmit() {
     if (!this.task.title.trim()) {
-      this.errorMessage = 'Le titre est obligatoire';
+      this.errorMessage = 'task.form.titleRequired';
       return;
     }
     this.errorMessage = '';

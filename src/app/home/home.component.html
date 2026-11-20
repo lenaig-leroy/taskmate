@@ -1,32 +1,35 @@
-<div class="home-banner">
-  Votre compagnon de productivité, pour gérer vos tâches et vos projets au quotidien.
-</div>
+<div class="home-banner">{{ 'home.banner' | translate }}</div>
 
 <section class="home-hero container">
   <div class="hero-left">
     <div class="hero-content">
-      <h1>Organisez-vous. Priorisez vos tâches. Accomplissez vos projets.</h1>
-      <p class="lead">Toujours à vos côtés pour accomplir plus, plus vite.</p>
+      <h1>{{ 'home.title' | translate }}</h1>
+      <p class="lead">{{ 'home.lead' | translate }}</p>
 
       <div class="newsletter">
         <div class="separator-horizontal" aria-hidden="true"></div>
-        <div class="newsletter-title">Recevez notre newsletter :</div>
+        <div class="newsletter-title">{{ 'home.newsletterTitle' | translate }}</div>
         <!-- Decorative only: the newsletter is not implemented -->
         <form class="newsletter-form" (submit)="$event.preventDefault()">
-          <input type="email" name="email" placeholder="Votre adresse e-mail" aria-label="Email" />
-          <button type="submit" class="btn-news">S'inscrire</button>
+          <input
+            type="email"
+            name="email"
+            [placeholder]="'home.newsletterPlaceholder' | translate"
+            [attr.aria-label]="'home.newsletterPlaceholder' | translate"
+          />
+          <button type="submit" class="btn-news">{{ 'home.newsletterSubmit' | translate }}</button>
         </form>
       </div>
     </div>
   </div>
 
-  <div class="hero-right" role="img" aria-label="Illustration tâches">
+  <div class="hero-right" role="img" [attr.aria-label]="'home.illustration' | translate">
     <div class="hero-media">
       <picture>
         <source srcset="assets/mock-up.webp" type="image/webp" />
         <img
           src="assets/mock-up.png"
-          alt="Mockup mobile"
+          [alt]="'home.mockupAlt' | translate"
           class="hero-image"
           loading="lazy"
           decoding="async"

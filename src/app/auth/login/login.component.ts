@@ -1,12 +1,13 @@
 import { Component, inject } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import { TranslatePipe } from '@ngx-translate/core';
 import { AuthService } from '../auth.service';
 import { ApiError } from '../../interceptors/error.interceptor';
 
 @Component({
   selector: 'app-login',
-  imports: [ReactiveFormsModule, RouterLink],
+  imports: [ReactiveFormsModule, RouterLink, TranslatePipe],
   templateUrl: './login.component.html',
   styleUrls: ['./login.component.css'],
 })
@@ -19,13 +20,14 @@ export class LoginComponent {
     password: ['', [Validators.required, Validators.minLength(6)]],
   });
 
+  /** Translation key or API message */
   error = '';
   showPassword = false;
 
   constructor() {
     // Set by the errorInterceptor when the session has expired
     if (inject(ActivatedRoute).snapshot.queryParamMap.has('sessionExpired')) {
-      this.error = 'Votre session a expiré, veuillez vous reconnecter.';
+      this.error = 'login.sessionExpired';
     }
   }
 
@@ -53,7 +55,7 @@ export class LoginComponent {
     this.auth.login(email, password).subscribe({
       next: () => this.router.navigate(['/tasks']),
       error: (err: ApiError) => {
-        this.error = err.error || 'Email ou mot de passe incorrect';
+        this.error = err.error || 'login.failed';
         this.loginForm.controls.password.reset();
       },
     });

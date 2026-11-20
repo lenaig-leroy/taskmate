@@ -1,20 +1,26 @@
 <div class="auth-page">
   <div class="auth-card profile-card">
-    <h2 class="auth-title">Mon profil</h2>
-    <p class="auth-sub">Gérez vos informations personnelles</p>
+    <h2 class="auth-title">{{ 'profile.title' | translate }}</h2>
+    <p class="auth-sub">{{ 'profile.subtitle' | translate }}</p>
 
     <form class="auth-form" (ngSubmit)="updateProfile()">
       <input
         type="text"
         [(ngModel)]="username"
         name="username"
-        placeholder="Nom d'utilisateur"
+        [placeholder]="'auth.username' | translate"
+        [attr.aria-label]="'auth.username' | translate"
         required
       />
-
-      <input type="email" [(ngModel)]="email" name="email" placeholder="Email" required />
-
-      <button type="submit" class="btn-news">Mettre à jour le profil</button>
+      <input
+        type="email"
+        [(ngModel)]="email"
+        name="email"
+        [placeholder]="'auth.email' | translate"
+        [attr.aria-label]="'auth.email' | translate"
+        required
+      />
+      <button type="submit" class="btn-news">{{ 'profile.update' | translate }}</button>
     </form>
 
     <div class="password-section">
@@ -22,11 +28,12 @@
         type="button"
         class="btn-toggle-password"
         (click)="showPasswordSection = !showPasswordSection"
+        [attr.aria-expanded]="showPasswordSection"
       >
         <i
           [class]="showPasswordSection ? 'fa-solid fa-chevron-up' : 'fa-solid fa-chevron-down'"
         ></i>
-        {{ showPasswordSection ? 'Masquer' : 'Modifier mon mot de passe' }}
+        {{ (showPasswordSection ? 'profile.hidePassword' : 'profile.changePassword') | translate }}
       </button>
 
       @if (showPasswordSection) {
@@ -36,42 +43,44 @@
               type="password"
               [(ngModel)]="oldPassword"
               name="oldPassword"
-              placeholder="Ancien mot de passe"
+              [placeholder]="'profile.oldPassword' | translate"
+              [attr.aria-label]="'profile.oldPassword' | translate"
               required
             />
           </div>
-
           <div class="pw-field">
             <input
               type="password"
               [(ngModel)]="newPassword"
               name="newPassword"
-              placeholder="Nouveau mot de passe"
+              [placeholder]="'profile.newPassword' | translate"
+              [attr.aria-label]="'profile.newPassword' | translate"
               required
             />
           </div>
-
           <div class="pw-field">
             <input
               type="password"
               [(ngModel)]="confirmPassword"
               name="confirmPassword"
-              placeholder="Confirmer le nouveau mot de passe"
+              [placeholder]="'profile.confirmNewPassword' | translate"
+              [attr.aria-label]="'profile.confirmNewPassword' | translate"
               required
             />
           </div>
-
-          <button type="submit" class="btn-news btn-password">Changer le mot de passe</button>
+          <button type="submit" class="btn-news btn-password">
+            {{ 'profile.submitPassword' | translate }}
+          </button>
         </form>
       }
     </div>
 
     @if (message) {
-      <p class="auth-success">{{ message }}</p>
+      <p class="auth-success" role="status">{{ message | translate }}</p>
     }
 
     @if (error) {
-      <p class="auth-error">{{ error }}</p>
+      <p class="auth-error" role="alert">{{ error | translate: { min: minPasswordLength } }}</p>
     }
   </div>
 </div>

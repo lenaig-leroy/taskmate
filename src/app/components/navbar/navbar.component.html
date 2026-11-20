@@ -1,37 +1,60 @@
 <nav class="navbar navbar-dark navbar-custom">
   <div class="container d-flex justify-content-between align-items-center">
     <a class="navbar-brand d-flex align-items-center" routerLink="/" (click)="closeMenu()">
-      <img src="assets/logo-favicon.svg" alt="Logo TaskMate" class="logo me-3" />
+      <img src="assets/logo-favicon.svg" [alt]="'common.logoAlt' | translate" class="logo me-3" />
       <span class="brand-title">TaskMate</span>
     </a>
 
-    <button
-      class="navbar-toggler"
-      (click)="toggleMenu()"
-      [attr.aria-expanded]="isMenuOpen"
-      aria-label="Toggle navigation"
-    >
-      <span class="navbar-toggler-icon"></span>
-    </button>
-
-    @if (auth.isAuthenticated()) {
+    <div class="navbar-actions">
       <div class="navbar-menu" [class.show]="isMenuOpen">
-        <a routerLink="/" class="nav-link text-white" (click)="closeMenu()">Accueil</a>
-        <a routerLink="/tasks" class="nav-link text-white" (click)="closeMenu()">Mes tâches</a>
-        <a routerLink="/profile" class="nav-link text-white" (click)="closeMenu()">Mon profil</a>
-
-        <button class="btn btn-sm btn-auth btn-logout" (click)="logout()">Déconnexion</button>
+        @if (auth.isAuthenticated()) {
+          <a routerLink="/" class="nav-link text-white" (click)="closeMenu()">{{
+            'nav.home' | translate
+          }}</a>
+          <a routerLink="/tasks" class="nav-link text-white" (click)="closeMenu()">{{
+            'nav.tasks' | translate
+          }}</a>
+          <a routerLink="/profile" class="nav-link text-white" (click)="closeMenu()">{{
+            'nav.profile' | translate
+          }}</a>
+          <button class="btn btn-sm btn-auth btn-logout" (click)="logout()">
+            {{ 'nav.logout' | translate }}
+          </button>
+        } @else {
+          <a routerLink="/login" class="btn btn-sm btn-auth" (click)="closeMenu()">{{
+            'nav.login' | translate
+          }}</a>
+          <a routerLink="/register" class="btn btn-sm btn-auth" (click)="closeMenu()">{{
+            'nav.register' | translate
+          }}</a>
+        }
       </div>
-    }
 
-    @if (!auth.isAuthenticated()) {
-      <div class="navbar-menu" [class.show]="isMenuOpen">
-        <a routerLink="/login" class="btn btn-sm btn-auth" (click)="closeMenu()">Se connecter</a>
-
-        <a routerLink="/register" class="btn btn-sm btn-auth" (click)="closeMenu()"
-          >Créer un compte</a
-        >
+      <!-- Always visible, also on mobile -->
+      <div class="lang-switch" role="group" [attr.aria-label]="'lang.label' | translate">
+        @for (lang of languages; track lang) {
+          <button
+            type="button"
+            class="lang-btn"
+            [class.active]="language.current() === lang"
+            [attr.aria-pressed]="language.current() === lang"
+            [attr.lang]="lang"
+            [title]="languageNames[lang]"
+            (click)="selectLanguage(lang)"
+          >
+            {{ lang.toUpperCase() }}
+          </button>
+        }
       </div>
-    }
+
+      <button
+        class="navbar-toggler"
+        (click)="toggleMenu()"
+        [attr.aria-expanded]="isMenuOpen"
+        [attr.aria-label]="'nav.toggleMenu' | translate"
+      >
+        <span class="navbar-toggler-icon"></span>
+      </button>
+    </div>
   </div>
 </nav>

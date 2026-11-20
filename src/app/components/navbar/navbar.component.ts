@@ -1,16 +1,27 @@
 import { Component, inject } from '@angular/core';
 import { Router, RouterModule } from '@angular/router';
+import { TranslatePipe } from '@ngx-translate/core';
 import { AuthService } from '../../auth/auth.service';
+import {
+  LANGUAGES,
+  LANGUAGE_NAMES,
+  Language,
+  LanguageService,
+} from '../../services/language.service';
 
 @Component({
   selector: 'app-navbar',
-  imports: [RouterModule],
+  imports: [RouterModule, TranslatePipe],
   templateUrl: './navbar.component.html',
   styleUrls: ['./navbar.component.css'],
 })
 export class NavbarComponent {
   protected readonly auth = inject(AuthService);
+  protected readonly language = inject(LanguageService);
   private readonly router = inject(Router);
+
+  protected readonly languages = LANGUAGES;
+  protected readonly languageNames = LANGUAGE_NAMES;
 
   // Mobile menu
   isMenuOpen = false;
@@ -21,6 +32,10 @@ export class NavbarComponent {
 
   closeMenu() {
     this.isMenuOpen = false;
+  }
+
+  selectLanguage(lang: Language) {
+    this.language.select(lang);
   }
 
   logout() {

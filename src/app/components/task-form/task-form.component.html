@@ -1,10 +1,12 @@
 <form class="task-form" (ngSubmit)="onSubmit()">
   <div class="form-field">
-    <label for="task-title">Titre <span class="required">*</span></label>
+    <label for="task-title"
+      >{{ 'task.form.title' | translate }} <span class="required">*</span></label
+    >
     <input
       id="task-title"
       type="text"
-      placeholder="Titre de la tâche"
+      [placeholder]="'task.form.titlePlaceholder' | translate"
       [(ngModel)]="task.title"
       name="title"
       required
@@ -12,10 +14,10 @@
   </div>
 
   <div class="form-field">
-    <label for="task-desc">Description</label>
+    <label for="task-desc">{{ 'task.form.description' | translate }}</label>
     <textarea
       id="task-desc"
-      placeholder="Décrivez la tâche..."
+      [placeholder]="'task.form.descriptionPlaceholder' | translate"
       [(ngModel)]="task.description"
       name="description"
       rows="3"
@@ -24,37 +26,39 @@
 
   <div class="form-row">
     <div class="form-field">
-      <label for="task-status">Statut</label>
+      <label for="task-status">{{ 'task.form.status' | translate }}</label>
       <select id="task-status" [(ngModel)]="task.status" name="status">
-        <option value="todo">À faire</option>
-        <option value="done">Faite</option>
+        @for (status of statuses; track status) {
+          <option [value]="status">{{ 'task.status.' + status | translate }}</option>
+        }
       </select>
     </div>
 
     <div class="form-field">
-      <label for="task-priority">Priorité</label>
+      <label for="task-priority">{{ 'task.form.priority' | translate }}</label>
       <select id="task-priority" [(ngModel)]="task.priority" name="priority">
-        <option value="low">Basse</option>
-        <option value="medium">Moyenne</option>
-        <option value="high">Haute</option>
+        @for (priority of priorities; track priority) {
+          <option [value]="priority">{{ 'task.priority.' + priority | translate }}</option>
+        }
       </select>
     </div>
   </div>
 
   <div class="form-field">
-    <label for="task-date">Date limite</label>
+    <label for="task-date">{{ 'task.form.dueDate' | translate }}</label>
     <input id="task-date" type="date" [(ngModel)]="task.dueDate" name="dueDate" />
   </div>
 
   @if (errorMessage || serverError) {
-    <p class="form-error" role="alert">{{ errorMessage || serverError }}</p>
+    <p class="form-error" role="alert">{{ errorMessage || serverError | translate }}</p>
   }
 
   <div class="form-actions">
-    <button type="button" class="btn-cancel" (click)="onCancel()">Annuler</button>
-
+    <button type="button" class="btn-cancel" (click)="onCancel()">
+      {{ 'common.cancel' | translate }}
+    </button>
     <button type="submit" class="btn-submit">
-      {{ taskToEdit ? 'Enregistrer' : 'Créer la tâche' }}
+      {{ (taskToEdit ? 'task.form.save' : 'task.form.create') | translate }}
     </button>
   </div>
 </form>

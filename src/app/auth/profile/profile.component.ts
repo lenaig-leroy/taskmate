@@ -2,20 +2,22 @@
 
 import { Component, OnInit, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { TranslatePipe } from '@ngx-translate/core';
 import { AuthService } from '../auth.service';
 import { ApiError } from '../../interceptors/error.interceptor';
 
 const MESSAGE_DURATION_MS = 4000;
-const MIN_PASSWORD_LENGTH = 6;
 
 @Component({
   selector: 'app-profile',
-  imports: [FormsModule],
+  imports: [FormsModule, TranslatePipe],
   templateUrl: './profile.component.html',
   styleUrls: ['./profile.component.css'],
 })
 export class ProfileComponent implements OnInit {
   private readonly auth = inject(AuthService);
+
+  protected readonly minPasswordLength = 6;
 
   username = '';
   email = '';
@@ -25,6 +27,7 @@ export class ProfileComponent implements OnInit {
   confirmPassword = '';
   showPasswordSection = false;
 
+  // Translation keys or API message, displayed with the translate pipe
   message = '';
   error = '';
 
@@ -39,40 +42,38 @@ export class ProfileComponent implements OnInit {
   updateProfile() {
     this.clearMessages();
     if (!this.username || !this.email) {
-      this.error = 'Nom et email requis';
+      this.error = 'profile.errors.required';
       return;
     }
 
     this.auth.updateUser(this.username, this.email).subscribe({
-      next: (response) => this.showSuccess(response.message),
-      error: (err: ApiError) =>
-        (this.error = err.error || 'Erreur lors de la mise à jour du profil'),
+      next: () => this.showSuccess('profile.updated'),
+      error: (err: ApiError) => (this.error = err.error || 'profile.errors.updateFailed'),
     });
   }
 
   updatePassword() {
     this.clearMessages();
     if (!this.oldPassword || !this.newPassword || !this.confirmPassword) {
-      this.error = 'Tous les champs du mot de passe sont requis';
+      this.error = 'profile.errors.allPasswordFields';
       return;
     }
-    if (this.newPassword.length < MIN_PASSWORD_LENGTH) {
-      this.error = `Le mot de passe doit contenir au moins ${MIN_PASSWORD_LENGTH} caractères`;
+    if (this.newPassword.length < this.minPasswordLength) {
+      this.error = 'auth.errors.passwordMin';
       return;
     }
     if (this.newPassword !== this.confirmPassword) {
-      this.error = 'Les mots de passe ne correspondent pas';
+      this.error = 'auth.errors.passwordMismatch';
       return;
     }
 
     this.auth.changePassword(this.oldPassword, this.newPassword).subscribe({
-      next: (response) => {
+      next: () => {
         this.oldPassword = this.newPassword = this.confirmPassword = '';
         this.showPasswordSection = false;
-        this.showSuccess(response.message);
+        this.showSuccess('profile.passwordChanged');
       },
-      error: (err: ApiError) =>
-        (this.error = err.error || 'Erreur lors de la modification du mot de passe'),
+      error: (err: ApiError) => (this.error = err.error || 'profile.errors.passwordFailed'),
     });
   }
 
@@ -81,8 +82,8 @@ export class ProfileComponent implements OnInit {
     this.message = '';
   }
 
-  private showSuccess(message: string) {
-    this.message = message;
+  private showSuccess(messageKey: string) {
+    this.message = messageKey;
     setTimeout(() => (this.message = ''), MESSAGE_DURATION_MS);
   }
 }

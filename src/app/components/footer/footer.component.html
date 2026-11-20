@@ -1,27 +1,30 @@
 <footer class="app-footer">
   <div class="container d-flex justify-content-between align-items-center">
     <div class="footer-left">
-      <img src="assets/logo-favicon.svg" alt="Logo TaskMate" class="footer-logo me-2" />
-
+      <img
+        src="assets/logo-favicon.svg"
+        [alt]="'common.logoAlt' | translate"
+        class="footer-logo me-2"
+      />
       <span class="footer-brand">TaskMate</span>
-
       <span class="footer-sep">&nbsp;&middot;&nbsp;</span>
-
       <small class="footer-copy">© 2026 TaskMate</small>
     </div>
 
     <nav class="footer-nav d-flex" aria-label="Footer">
-      <span class="footer-item">À propos</span>
-      <span class="footer-item">Nous contacter</span>
-      <span class="footer-item">Conditions d'utilisation</span>
-      <span class="footer-item">Politique de confidentialité</span>
+      <span class="footer-item">{{ 'footer.about' | translate }}</span>
+      <span class="footer-item">{{ 'footer.contact' | translate }}</span>
+      <span class="footer-item">{{ 'footer.terms' | translate }}</span>
+      <span class="footer-item">{{ 'footer.privacy' | translate }}</span>
     </nav>
 
-    <div class="footer-social d-flex align-items-center" aria-label="Réseaux sociaux">
+    <div
+      class="footer-social d-flex align-items-center"
+      [attr.aria-label]="'footer.social' | translate"
+    >
       <span class="social-item" aria-hidden="true">
         <i class="fa-brands fa-instagram" aria-hidden="true"></i>
       </span>
-
       <span class="social-item" aria-hidden="true">
         <i class="fa-brands fa-linkedin" aria-hidden="true"></i>
       </span>

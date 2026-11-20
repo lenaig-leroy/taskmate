@@ -1,24 +1,35 @@
 // Tasks page: filters, search, and the create / edit / delete modals
 
 import { Component, inject } from '@angular/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { FormsModule } from '@angular/forms';
 import { TaskFormComponent } from '../task-form/task-form.component';
 import { TaskListComponent } from '../task-list/task-list.component';
 import { ConfirmModalComponent } from '../confirm-modal/confirm-modal.component';
-import { Task, TaskStatus } from '../../models/task';
+import { TASK_STATUSES, Task, TaskStatus } from '../../models/task';
 import { TaskService } from '../../services/task.service';
 import { ApiError } from '../../interceptors/error.interceptor';
+import { LanguageService } from '../../services/language.service';
 
 export type StatusFilter = 'all' | TaskStatus;
 
 @Component({
   selector: 'app-task-manager',
-  imports: [FormsModule, TaskFormComponent, TaskListComponent, ConfirmModalComponent],
+  imports: [
+    FormsModule,
+    TranslatePipe,
+    TaskFormComponent,
+    TaskListComponent,
+    ConfirmModalComponent,
+  ],
   templateUrl: './task-manager.component.html',
   styleUrls: ['./task-manager.component.css'],
 })
 export class TaskManagerComponent {
   private readonly taskService = inject(TaskService);
+  private readonly language = inject(LanguageService);
+
+  protected readonly statusFilters: StatusFilter[] = ['all', ...TASK_STATUSES];
 
   tasks: Task[] = [];
   filteredTasks: Task[] = [];
@@ -30,7 +41,8 @@ export class TaskManagerComponent {
   showDeleteModal = false;
   taskToDelete?: Task;
 
-  // Page-level error (loading, deleting, toggling) and modal error (creating, editing)
+  // Page-level error (loading, deleting, toggling) and modal error (creating, editing).
+  // Both hold a translation key or an API message, displayed with the translate pipe.
   errorMessage = '';
   formError = '';
 
@@ -44,7 +56,7 @@ export class TaskManagerComponent {
         this.tasks = tasks;
         this.applyFilter();
       },
-      error: (err: ApiError) => this.showError(err, 'Impossible de charger les tâches'),
+      error: (err: ApiError) => this.showError(err, 'tasks.errors.load'),
     });
   }
 
@@ -55,6 +67,12 @@ export class TaskManagerComponent {
         (this.filterStatus === 'all' || task.status === this.filterStatus) &&
         task.title.toLowerCase().includes(search)
     );
+  }
+
+  // Plural rules differ by language: French uses the singular for 0 ("0 tâche"), English doesn't
+  taskCountKey(): string {
+    const rule = new Intl.PluralRules(this.language.current()).select(this.filteredTasks.length);
+    return rule === 'one' ? 'tasks.count.one' : 'tasks.count.other';
   }
 
   onFilterChange(status: StatusFilter) {
@@ -75,7 +93,7 @@ export class TaskManagerComponent {
         this.loadTasks();
         this.closeModal();
       },
-      error: (err: ApiError) => (this.formError = err.error || 'Impossible de créer la tâche'),
+      error: (err: ApiError) => (this.formError = err.error || 'tasks.errors.create'),
     });
   }
 
@@ -86,7 +104,7 @@ export class TaskManagerComponent {
         this.loadTasks();
         this.closeModal();
       },
-      error: (err: ApiError) => (this.formError = err.error || 'Impossible de modifier la tâche'),
+      error: (err: ApiError) => (this.formError = err.error || 'tasks.errors.update'),
     });
   }
 
@@ -106,7 +124,7 @@ export class TaskManagerComponent {
       },
       error: (err: ApiError) => {
         this.closeDeleteModal();
-        this.showError(err, 'Impossible de supprimer la tâche');
+        this.showError(err, 'tasks.errors.delete');
       },
     });
   }
@@ -125,7 +143,7 @@ export class TaskManagerComponent {
       next: (savedTask) => this.replaceTask(savedTask),
       error: (err: ApiError) => {
         if (previousTask) this.replaceTask(previousTask);
-        this.showError(err, 'Impossible de modifier le statut de la tâche');
+        this.showError(err, 'tasks.errors.toggle');
       },
     });
   }

@@ -1,24 +1,18 @@
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { Component, EventEmitter, Input, Output, inject } from '@angular/core';
 import { DatePipe, NgClass } from '@angular/common';
-import { Task, TaskPriority, TaskStatus } from '../../models/task';
+import { TranslatePipe } from '@ngx-translate/core';
+import { Task } from '../../models/task';
+import { LanguageService } from '../../services/language.service';
 
 @Component({
   selector: 'app-task-list',
-  imports: [NgClass, DatePipe],
+  imports: [NgClass, DatePipe, TranslatePipe],
   templateUrl: './task-list.component.html',
   styleUrls: ['./task-list.component.css'],
 })
 export class TaskListComponent {
-  // Badge labels (the API sends raw values such as 'todo' or 'high')
-  readonly statusLabels: Record<TaskStatus, string> = {
-    todo: 'À faire',
-    done: 'Faite',
-  };
-  readonly priorityLabels: Record<TaskPriority, string> = {
-    low: 'Basse',
-    medium: 'Moyenne',
-    high: 'Haute',
-  };
+  // Used by the date pipe: due dates follow the UI language (e.g. "Nov 21, 2026" / "21 nov. 2026")
+  protected readonly language = inject(LanguageService);
 
   @Input() tasks: Task[] = [];
 

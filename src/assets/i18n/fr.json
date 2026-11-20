@@ -1,0 +1,164 @@
+{
+  "common": {
+    "close": "Fermer",
+    "cancel": "Annuler",
+    "confirm": "Confirmer",
+    "logoAlt": "Logo TaskMate"
+  },
+  "lang": {
+    "label": "Langue"
+  },
+  "nav": {
+    "home": "Accueil",
+    "tasks": "Mes tâches",
+    "profile": "Mon profil",
+    "logout": "Déconnexion",
+    "login": "Se connecter",
+    "register": "Créer un compte",
+    "toggleMenu": "Ouvrir ou fermer le menu"
+  },
+  "footer": {
+    "about": "À propos",
+    "contact": "Nous contacter",
+    "terms": "Conditions d'utilisation",
+    "privacy": "Politique de confidentialité",
+    "social": "Réseaux sociaux"
+  },
+  "home": {
+    "banner": "Votre compagnon de productivité, pour gérer vos tâches et vos projets au quotidien.",
+    "title": "Organisez-vous. Priorisez vos tâches. Accomplissez vos projets.",
+    "lead": "Toujours à vos côtés pour accomplir plus, plus vite.",
+    "newsletterTitle": "Recevez notre newsletter :",
+    "newsletterPlaceholder": "Votre adresse e-mail",
+    "newsletterSubmit": "S'inscrire",
+    "illustration": "Illustration de gestion de tâches",
+    "mockupAlt": "TaskMate sur un téléphone mobile"
+  },
+  "auth": {
+    "username": "Nom d'utilisateur",
+    "email": "Email",
+    "password": "Mot de passe",
+    "confirmPassword": "Confirmer le mot de passe",
+    "showPassword": "Afficher ou masquer le mot de passe",
+    "errors": {
+      "usernameRequired": "Le nom d'utilisateur est requis",
+      "usernameMin": "Le nom d'utilisateur doit contenir au moins {{min}} caractères",
+      "usernameMax": "Le nom d'utilisateur ne peut pas dépasser {{max}} caractères",
+      "emailRequired": "L'email est requis",
+      "emailInvalid": "L'email doit être valide",
+      "passwordRequired": "Le mot de passe est requis",
+      "passwordMin": "Le mot de passe doit contenir au moins {{min}} caractères",
+      "confirmRequired": "La confirmation est requise",
+      "passwordMismatch": "Les mots de passe ne correspondent pas"
+    }
+  },
+  "login": {
+    "title": "Connexion",
+    "subtitle": "Connectez-vous pour accéder à vos tâches",
+    "submit": "Se connecter",
+    "noAccount": "Créer un compte",
+    "sessionExpired": "Votre session a expiré, veuillez vous reconnecter.",
+    "failed": "Email ou mot de passe incorrect"
+  },
+  "register": {
+    "title": "Créer un compte",
+    "subtitle": "Inscrivez-vous pour suivre vos tâches",
+    "submit": "Créer le compte",
+    "haveAccount": "Déjà inscrit ?",
+    "success": "Inscription réussie ! Redirection...",
+    "failed": "Erreur lors de l'inscription"
+  },
+  "profile": {
+    "title": "Mon profil",
+    "subtitle": "Gérez vos informations personnelles",
+    "update": "Mettre à jour le profil",
+    "changePassword": "Modifier mon mot de passe",
+    "hidePassword": "Masquer",
+    "oldPassword": "Ancien mot de passe",
+    "newPassword": "Nouveau mot de passe",
+    "confirmNewPassword": "Confirmer le nouveau mot de passe",
+    "submitPassword": "Changer le mot de passe",
+    "updated": "Profil mis à jour",
+    "passwordChanged": "Mot de passe modifié",
+    "errors": {
+      "required": "Nom et email requis",
+      "allPasswordFields": "Tous les champs du mot de passe sont requis",
+      "updateFailed": "Erreur lors de la mise à jour du profil",
+      "passwordFailed": "Erreur lors de la modification du mot de passe"
+    }
+  },
+  "tasks": {
+    "banner": "Gérez vos tâches, priorisez vos objectifs, accomplissez vos projets.",
+    "title": "Mes tâches",
+    "count": {
+      "one": "{{count}} tâche",
+      "other": "{{count}} tâches"
+    },
+    "add": "Ajouter une tâche",
+    "filterLabel": "Filtrer les tâches",
+    "filters": {
+      "all": "Toutes",
+      "todo": "À faire",
+      "done": "Faites"
+    },
+    "search": "Rechercher une tâche...",
+    "searchLabel": "Rechercher une tâche",
+    "empty": "Aucune tâche à afficher.",
+    "createFirst": "Créer ma première tâche",
+    "newTask": "Nouvelle tâche",
+    "editTask": "Modifier la tâche",
+    "edit": "Modifier",
+    "delete": "Supprimer",
+    "deleteDialog": {
+      "title": "Supprimer la tâche",
+      "message": "Êtes-vous sûr de vouloir supprimer cette tâche ?",
+      "warning": "Cette action est irréversible.",
+      "submit": "Supprimer"
+    },
+    "errors": {
+      "load": "Impossible de charger les tâches",
+      "create": "Impossible de créer la tâche",
+      "update": "Impossible de modifier la tâche",
+      "delete": "Impossible de supprimer la tâche",
+      "toggle": "Impossible de modifier le statut de la tâche"
+    }
+  },
+  "task": {
+    "status": {
+      "todo": "À faire",
+      "done": "Faite"
+    },
+    "priority": {
+      "low": "Basse",
+      "medium": "Moyenne",
+      "high": "Haute"
+    },
+    "form": {
+      "title": "Titre",
+      "titlePlaceholder": "Titre de la tâche",
+      "description": "Description",
+      "descriptionPlaceholder": "Décrivez la tâche...",
+      "status": "Statut",
+      "priority": "Priorité",
+      "dueDate": "Date limite",
+      "titleRequired": "Le titre est obligatoire",
+      "create": "Créer la tâche",
+      "save": "Enregistrer"
+    }
+  },
+  "errors": {
+    "network": "Serveur injoignable, vérifiez votre connexion",
+    "badRequest": "Requête invalide",
+    "unauthorized": "Non autorisé",
+    "forbidden": "Accès interdit",
+    "notFound": "Ressource non trouvée",
+    "conflict": "Conflit",
+    "server": "Erreur serveur",
+    "unknown": "Une erreur est survenue"
+  },
+  "notFound": {
+    "title": "Page non trouvée",
+    "text": "La page que vous cherchez n'existe pas.",
+    "back": "Retour à l'accueil"
+  }
+}

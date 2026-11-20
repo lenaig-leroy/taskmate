@@ -1,5 +1,9 @@
-export type TaskStatus = 'todo' | 'done';
-export type TaskPriority = 'low' | 'medium' | 'high';
+// Same values as backend/models/taskValues.js
+export const TASK_STATUSES = ['todo', 'done'] as const;
+export const TASK_PRIORITIES = ['low', 'medium', 'high'] as const;
+
+export type TaskStatus = (typeof TASK_STATUSES)[number];
+export type TaskPriority = (typeof TASK_PRIORITIES)[number];
 
 // Same shape as the API responses
 export interface Task {

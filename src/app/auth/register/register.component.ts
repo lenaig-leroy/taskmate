@@ -7,6 +7,7 @@ import {
   Validators,
 } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
+import { TranslatePipe } from '@ngx-translate/core';
 import { AuthService } from '../auth.service';
 import { ApiError } from '../../interceptors/error.interceptor';
 
@@ -20,7 +21,7 @@ const REDIRECT_DELAY_MS = 1500;
 
 @Component({
   selector: 'app-register',
-  imports: [ReactiveFormsModule, RouterLink],
+  imports: [ReactiveFormsModule, RouterLink, TranslatePipe],
   templateUrl: './register.component.html',
   styleUrls: ['./register.component.css'],
 })
@@ -39,6 +40,7 @@ export class RegisterComponent {
   );
 
   showPassword = false;
+  // Translation keys or API message, displayed with the translate pipe
   message = '';
   error = '';
 
@@ -73,11 +75,11 @@ export class RegisterComponent {
 
     this.auth.register(username, email, password).subscribe({
       next: () => {
-        this.message = 'Inscription réussie ! Redirection...';
+        this.message = 'register.success';
         setTimeout(() => this.router.navigate(['/tasks']), REDIRECT_DELAY_MS);
       },
       error: (err: ApiError) => {
-        this.error = err.error || "Erreur lors de l'inscription";
+        this.error = err.error || 'register.failed';
         this.message = '';
       },
     });

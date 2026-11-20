@@ -1,31 +1,37 @@
 <div class="modal-overlay" (click)="onCancel()"></div>
 
-<div class="modal-panel modal-confirm">
+<div
+  class="modal-panel modal-confirm"
+  role="alertdialog"
+  aria-modal="true"
+  aria-labelledby="confirm-title"
+  aria-describedby="confirm-message"
+>
   <div class="modal-header">
-    <h3 class="modal-title"><i class="fa-solid fa-triangle-exclamation"></i> {{ title }}</h3>
-
-    <button class="modal-close" (click)="onCancel()" aria-label="Fermer">
+    <h3 class="modal-title" id="confirm-title">
+      <i class="fa-solid fa-triangle-exclamation"></i> {{ title | translate }}
+    </h3>
+    <button class="modal-close" (click)="onCancel()" [attr.aria-label]="'common.close' | translate">
       <i class="fa-solid fa-xmark"></i>
     </button>
   </div>
 
   <div class="modal-body">
-    <p class="confirm-message">{{ message }}</p>
+    <p class="confirm-message" id="confirm-message">{{ message | translate }}</p>
 
     @if (itemName) {
       <p class="confirm-item-name">{{ itemName }}</p>
     }
 
-    <p class="confirm-warning">{{ warningText }}</p>
+    @if (warningText) {
+      <p class="confirm-warning">{{ warningText | translate }}</p>
+    }
   </div>
 
   <div class="modal-actions">
-    <button class="btn-cancel" (click)="onCancel()">
-      {{ cancelText }}
-    </button>
-
+    <button class="btn-cancel" (click)="onCancel()">{{ cancelText | translate }}</button>
     <button [class]="isDanger ? 'btn-danger' : 'btn-confirm'" (click)="onConfirm()">
-      <i [class]="'fa-solid ' + confirmIcon"></i> {{ confirmText }}
+      <i [class]="'fa-solid ' + confirmIcon"></i> {{ confirmText | translate }}
     </button>
   </div>
 </div>

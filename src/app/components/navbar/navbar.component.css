@@ -76,10 +76,56 @@
    NAVIGATION MENU
    ============================================ */
 
+.navbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
 .navbar-menu {
   display: flex;
   align-items: center;
   gap: 1rem;
+}
+
+/* ============================================
+   LANGUAGE SWITCH
+   ============================================ */
+
+.lang-switch {
+  display: inline-flex;
+  padding: 2px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 999px;
+}
+
+.lang-btn {
+  padding: 0.2rem 0.6rem;
+  border: none;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: #ffffff;
+  background: transparent;
+  cursor: pointer;
+  transition:
+    background-color 0.2s,
+    color 0.2s;
+}
+
+.lang-btn:hover {
+  color: #ff7a00;
+}
+
+.lang-btn.active {
+  color: #003299;
+  background-color: #ffffff;
+}
+
+.lang-btn:focus-visible {
+  outline: 2px solid #ff7a00;
+  outline-offset: 2px;
 }
 
 /* ============================================
@@ -212,6 +258,15 @@
    ============================================ */
 
 @media (max-width: 480px) {
+  .navbar-actions {
+    gap: 0.5rem;
+  }
+
+  .lang-btn {
+    padding: 0.2rem 0.45rem;
+    font-size: 12px;
+  }
+
   .brand-title {
     font-size: 20px;
     margin-left: 0.5rem;

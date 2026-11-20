@@ -1,19 +1,24 @@
 <div class="auth-page">
   <div class="auth-card">
-    <h2 class="auth-title">Connexion</h2>
-    <p class="auth-sub">Connectez-vous pour accéder à vos tâches</p>
+    <h2 class="auth-title">{{ 'login.title' | translate }}</h2>
+    <p class="auth-sub">{{ 'login.subtitle' | translate }}</p>
 
     <form class="auth-form" [formGroup]="loginForm" (ngSubmit)="submit()">
       <div>
-        <input type="email" formControlName="email" placeholder="Email" />
+        <input
+          type="email"
+          formControlName="email"
+          [placeholder]="'auth.email' | translate"
+          [attr.aria-label]="'auth.email' | translate"
+        />
 
         @if (email.invalid && email.touched) {
           <div class="field-error">
             @if (email.errors?.['required']) {
-              <small>L'email est requis</small>
+              <small>{{ 'auth.errors.emailRequired' | translate }}</small>
             }
             @if (email.errors?.['email']) {
-              <small>L'email doit être valide</small>
+              <small>{{ 'auth.errors.emailInvalid' | translate }}</small>
             }
           </div>
         }
@@ -23,14 +28,15 @@
         <input
           [type]="showPassword ? 'text' : 'password'"
           formControlName="password"
-          placeholder="Mot de passe"
+          [placeholder]="'auth.password' | translate"
+          [attr.aria-label]="'auth.password' | translate"
         />
-
         <button
           type="button"
           class="pw-toggle"
           (click)="toggleShowPassword()"
-          aria-label="Afficher le mot de passe"
+          [attr.aria-label]="'auth.showPassword' | translate"
+          [attr.aria-pressed]="showPassword"
         >
           <i [class]="showPassword ? 'fa-solid fa-eye-slash' : 'fa-solid fa-eye'"></i>
         </button>
@@ -39,21 +45,26 @@
       @if (password.invalid && password.touched) {
         <div class="field-error">
           @if (password.errors?.['required']) {
-            <small>Le mot de passe est requis</small>
+            <small>{{ 'auth.errors.passwordRequired' | translate }}</small>
           }
           @if (password.errors?.['minlength']) {
-            <small>Le mot de passe doit contenir au moins 6 caractères</small>
+            <small>{{
+              'auth.errors.passwordMin'
+                | translate: { min: password.errors?.['minlength'].requiredLength }
+            }}</small>
           }
         </div>
       }
 
-      <button type="submit" class="btn-news">Se connecter</button>
+      <button type="submit" class="btn-news">{{ 'login.submit' | translate }}</button>
     </form>
 
     @if (error) {
-      <p class="auth-error">{{ error }}</p>
+      <p class="auth-error" role="alert">{{ error | translate }}</p>
     }
 
-    <p class="auth-links"><a routerLink="/register">Créer un compte</a></p>
+    <p class="auth-links">
+      <a routerLink="/register">{{ 'login.noAccount' | translate }}</a>
+    </p>
   </div>
 </div>

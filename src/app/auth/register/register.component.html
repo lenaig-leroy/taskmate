@@ -1,37 +1,53 @@
 <div class="auth-page">
   <div class="auth-card">
-    <h2 class="auth-title">Créer un compte</h2>
-    <p class="auth-sub">Inscrivez-vous pour suivre vos tâches</p>
+    <h2 class="auth-title">{{ 'register.title' | translate }}</h2>
+    <p class="auth-sub">{{ 'register.subtitle' | translate }}</p>
 
     <form class="auth-form" [formGroup]="registerForm" (ngSubmit)="submit()">
       <div>
-        <input type="text" formControlName="username" placeholder="Nom d'utilisateur" />
+        <input
+          type="text"
+          formControlName="username"
+          [placeholder]="'auth.username' | translate"
+          [attr.aria-label]="'auth.username' | translate"
+        />
 
         @if (username.invalid && username.touched) {
           <div class="field-error">
             @if (username.errors?.['required']) {
-              <small>Le nom d'utilisateur est requis</small>
+              <small>{{ 'auth.errors.usernameRequired' | translate }}</small>
             }
             @if (username.errors?.['minlength']) {
-              <small>Le nom d'utilisateur doit contenir au moins 3 caractères</small>
+              <small>{{
+                'auth.errors.usernameMin'
+                  | translate: { min: username.errors?.['minlength'].requiredLength }
+              }}</small>
             }
             @if (username.errors?.['maxlength']) {
-              <small>Le nom d'utilisateur ne peut pas dépasser 50 caractères</small>
+              <small>{{
+                'auth.errors.usernameMax'
+                  | translate: { max: username.errors?.['maxlength'].requiredLength }
+              }}</small>
             }
           </div>
         }
       </div>
 
       <div>
-        <input type="email" formControlName="email" placeholder="Email" />
+        <input
+          type="email"
+          formControlName="email"
+          [placeholder]="'auth.email' | translate"
+          [attr.aria-label]="'auth.email' | translate"
+        />
 
         @if (email.invalid && email.touched) {
           <div class="field-error">
             @if (email.errors?.['required']) {
-              <small>L'email est requis</small>
+              <small>{{ 'auth.errors.emailRequired' | translate }}</small>
             }
             @if (email.errors?.['email']) {
-              <small>L'email doit être valide</small>
+              <small>{{ 'auth.errors.emailInvalid' | translate }}</small>
             }
           </div>
         }
@@ -41,14 +57,15 @@
         <input
           [type]="showPassword ? 'text' : 'password'"
           formControlName="password"
-          placeholder="Mot de passe"
+          [placeholder]="'auth.password' | translate"
+          [attr.aria-label]="'auth.password' | translate"
         />
-
         <button
           type="button"
           class="pw-toggle"
           (click)="toggleShowPassword()"
-          aria-label="Afficher le mot de passe"
+          [attr.aria-label]="'auth.showPassword' | translate"
+          [attr.aria-pressed]="showPassword"
         >
           <i [class]="showPassword ? 'fa-solid fa-eye-slash' : 'fa-solid fa-eye'"></i>
         </button>
@@ -57,10 +74,13 @@
       @if (password.invalid && password.touched) {
         <div class="field-error">
           @if (password.errors?.['required']) {
-            <small>Le mot de passe est requis</small>
+            <small>{{ 'auth.errors.passwordRequired' | translate }}</small>
           }
           @if (password.errors?.['minlength']) {
-            <small>Le mot de passe doit contenir au moins 6 caractères</small>
+            <small>{{
+              'auth.errors.passwordMin'
+                | translate: { min: password.errors?.['minlength'].requiredLength }
+            }}</small>
           }
         </div>
       }
@@ -69,35 +89,38 @@
         <input
           [type]="showPassword ? 'text' : 'password'"
           formControlName="confirmPassword"
-          placeholder="Confirmer le mot de passe"
+          [placeholder]="'auth.confirmPassword' | translate"
+          [attr.aria-label]="'auth.confirmPassword' | translate"
         />
       </div>
 
       @if (confirmPassword.invalid && confirmPassword.touched) {
         <div class="field-error">
           @if (confirmPassword.errors?.['required']) {
-            <small>La confirmation est requise</small>
+            <small>{{ 'auth.errors.confirmRequired' | translate }}</small>
           }
         </div>
       }
 
       @if (registerForm.errors?.['passwordMismatch'] && confirmPassword.touched) {
         <div class="field-error">
-          <small>Les mots de passe ne correspondent pas</small>
+          <small>{{ 'auth.errors.passwordMismatch' | translate }}</small>
         </div>
       }
 
-      <button type="submit" class="btn-news">Créer le compte</button>
+      <button type="submit" class="btn-news">{{ 'register.submit' | translate }}</button>
     </form>
 
     @if (message) {
-      <p class="auth-success">{{ message }}</p>
+      <p class="auth-success" role="status">{{ message | translate }}</p>
     }
 
     @if (error) {
-      <p class="auth-error">{{ error }}</p>
+      <p class="auth-error" role="alert">{{ error | translate }}</p>
     }
 
-    <p class="auth-links"><a routerLink="/login">Déjà inscrit ?</a></p>
+    <p class="auth-links">
+      <a routerLink="/login">{{ 'register.haveAccount' | translate }}</a>
+    </p>
   </div>
 </div>

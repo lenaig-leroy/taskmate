@@ -8,6 +8,7 @@
             type="checkbox"
             class="task-checkbox"
             [checked]="task.status === 'done'"
+            [attr.aria-label]="task.title"
             (change)="onToggle(task)"
           />
           <span class="checkbox-custom"></span>
@@ -15,11 +16,10 @@
 
         <div class="task-badges">
           <span class="badge-priority" [ngClass]="'priority-' + task.priority">{{
-            priorityLabels[task.priority]
+            'task.priority.' + task.priority | translate
           }}</span>
-
           <span class="badge-status" [class.status-done]="task.status === 'done'">{{
-            statusLabels[task.status]
+            'task.status.' + task.status | translate
           }}</span>
         </div>
       </div>
@@ -28,23 +28,32 @@
         <h3 class="task-title" [class.task-title-done]="task.status === 'done'">
           {{ task.title }}
         </h3>
-
         <p class="task-desc">{{ task.description }}</p>
       </div>
 
       <div class="task-card-footer">
         @if (task.dueDate) {
           <span class="task-date">
-            <i class="fa-regular fa-calendar"></i> {{ task.dueDate | date: 'dd/MM/yyyy' }}
+            <i class="fa-regular fa-calendar"></i>
+            {{ task.dueDate | date: 'mediumDate' : undefined : language.current() }}
           </span>
         }
 
         <div class="task-actions">
-          <button class="btn-icon btn-edit" (click)="onEdit(task)" title="Modifier">
+          <button
+            class="btn-icon btn-edit"
+            (click)="onEdit(task)"
+            [title]="'tasks.edit' | translate"
+            [attr.aria-label]="'tasks.edit' | translate"
+          >
             <i class="fa-solid fa-pen"></i>
           </button>
-
-          <button class="btn-icon btn-delete" (click)="onDelete(task)" title="Supprimer">
+          <button
+            class="btn-icon btn-delete"
+            (click)="onDelete(task)"
+            [title]="'tasks.delete' | translate"
+            [attr.aria-label]="'tasks.delete' | translate"
+          >
             <i class="fa-solid fa-trash"></i>
           </button>
         </div>

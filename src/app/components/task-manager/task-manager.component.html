@@ -1,52 +1,43 @@
-<div class="tasks-banner">Gérez vos tâches, priorisez vos objectifs, accomplissez vos projets.</div>
+<div class="tasks-banner">{{ 'tasks.banner' | translate }}</div>
 
 <section class="tasks-page container">
   <div class="tasks-header">
     <div class="tasks-header-left">
-      <h1 class="tasks-title">Mes tâches</h1>
-
+      <h1 class="tasks-title">{{ 'tasks.title' | translate }}</h1>
       <span class="tasks-count">
-        {{ filteredTasks.length }} tâche{{ filteredTasks.length !== 1 ? 's' : '' }}
+        {{ taskCountKey() | translate: { count: filteredTasks.length } }}
       </span>
     </div>
 
     <button class="btn-news btn-add" (click)="openAddModal()">
-      <i class="fa-solid fa-plus"></i>&nbsp; Ajouter une tâche
+      <i class="fa-solid fa-plus"></i>&nbsp; {{ 'tasks.add' | translate }}
     </button>
   </div>
 
   @if (errorMessage) {
     <div class="alert alert-danger alert-dismissible" role="alert">
-      <i class="fa-solid fa-circle-exclamation"></i>&nbsp; {{ errorMessage }}
-      <button type="button" class="btn-close" (click)="clearError()" aria-label="Fermer"></button>
+      <i class="fa-solid fa-circle-exclamation"></i>&nbsp; {{ errorMessage | translate }}
+      <button
+        type="button"
+        class="btn-close"
+        (click)="clearError()"
+        [attr.aria-label]="'common.close' | translate"
+      ></button>
     </div>
   }
 
   <div class="tasks-toolbar">
-    <div class="filter-tabs" role="group" aria-label="Filtrer les tâches">
-      <button
-        class="filter-btn"
-        [class.active]="filterStatus === 'all'"
-        (click)="onFilterChange('all')"
-      >
-        Toutes
-      </button>
-
-      <button
-        class="filter-btn"
-        [class.active]="filterStatus === 'todo'"
-        (click)="onFilterChange('todo')"
-      >
-        À faire
-      </button>
-
-      <button
-        class="filter-btn"
-        [class.active]="filterStatus === 'done'"
-        (click)="onFilterChange('done')"
-      >
-        Faites
-      </button>
+    <div class="filter-tabs" role="group" [attr.aria-label]="'tasks.filterLabel' | translate">
+      @for (filter of statusFilters; track filter) {
+        <button
+          class="filter-btn"
+          [class.active]="filterStatus === filter"
+          [attr.aria-pressed]="filterStatus === filter"
+          (click)="onFilterChange(filter)"
+        >
+          {{ 'tasks.filters.' + filter | translate }}
+        </button>
+      }
     </div>
 
     <div class="search-wrapper">
@@ -54,10 +45,10 @@
       <input
         type="text"
         class="search-input"
-        placeholder="Rechercher une tâche..."
+        [placeholder]="'tasks.search' | translate"
         [(ngModel)]="searchText"
         (input)="onSearchChange(searchText)"
-        aria-label="Rechercher une tâche"
+        [attr.aria-label]="'tasks.searchLabel' | translate"
       />
     </div>
   </div>
@@ -65,8 +56,10 @@
   @if (filteredTasks.length === 0) {
     <div class="tasks-empty">
       <i class="fa-regular fa-folder-open tasks-empty-icon"></i>
-      <p>Aucune tâche à afficher.</p>
-      <button class="btn-news" (click)="openAddModal()">Créer ma première tâche</button>
+      <p>{{ 'tasks.empty' | translate }}</p>
+      <button class="btn-news" (click)="openAddModal()">
+        {{ 'tasks.createFirst' | translate }}
+      </button>
     </div>
   } @else {
     <app-task-list
@@ -82,10 +75,16 @@
 @if (showModal) {
   <div class="modal-overlay" (click)="closeModal()"></div>
 
-  <div class="modal-panel">
+  <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="task-modal-title">
     <div class="modal-header">
-      <h3 class="modal-title">{{ taskToEdit ? 'Modifier la tâche' : 'Nouvelle tâche' }}</h3>
-      <button class="modal-close" (click)="closeModal()" aria-label="Fermer">
+      <h3 class="modal-title" id="task-modal-title">
+        {{ (taskToEdit ? 'tasks.editTask' : 'tasks.newTask') | translate }}
+      </h3>
+      <button
+        class="modal-close"
+        (click)="closeModal()"
+        [attr.aria-label]="'common.close' | translate"
+      >
         <i class="fa-solid fa-xmark"></i>
       </button>
     </div>
@@ -103,13 +102,12 @@
 
 @if (showDeleteModal) {
   <app-confirm-modal
-    title="Confirmation"
-    message="Êtes-vous sûr de vouloir supprimer cette tâche ?"
+    title="tasks.deleteDialog.title"
+    message="tasks.deleteDialog.message"
     [itemName]="taskToDelete?.title"
-    warningText="Cette action est irréversible."
-    confirmText="Supprimer"
+    warningText="tasks.deleteDialog.warning"
+    confirmText="tasks.deleteDialog.submit"
     confirmIcon="fa-trash"
-    cancelText="Annuler"
     [isDanger]="true"
     (confirm)="confirmDelete()"
     (cancel)="closeDeleteModal()"
