@@ -1,7 +1,7 @@
 // Formulaire réutilisable pour créer ou éditer une tâche
 // Mode déterminé par taskToEdit (undefined = création)
 
-import { Component, Input, Output, EventEmitter, OnChanges } from '@angular/core';
+import { Component, Input, Output, EventEmitter, OnChanges, SimpleChanges } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Task } from '../../models/task';
@@ -16,6 +16,9 @@ import { Task } from '../../models/task';
 export class TaskFormComponent implements OnChanges {
   // Tâche à éditer (undefined = mode création)
   @Input() taskToEdit?: Task;
+
+  // Erreur renvoyée par l'API (affichée sous le formulaire)
+  @Input() serverError = '';
 
   // Événement lors de la création d'une tâche
   @Output() taskAdded = new EventEmitter<Task>();
@@ -39,7 +42,10 @@ export class TaskFormComponent implements OnChanges {
   errorMessage = '';
 
   // Charge les données de taskToEdit si défini
-  ngOnChanges() {
+  ngOnChanges(changes: SimpleChanges) {
+    // Une nouvelle erreur serveur ne doit pas effacer la saisie en cours
+    if (!changes['taskToEdit']) return;
+
     if (this.taskToEdit) {
       this.task = { ...this.taskToEdit }; // Copie de l'objet pour éviter la mutation directe
     } else {
@@ -55,16 +61,16 @@ export class TaskFormComponent implements OnChanges {
       return;
     }
 
-    // Émission de l'événement approprié selon le mode
+    this.errorMessage = '';
+
+    // Émission de l'événement approprié selon le mode.
+    // Pas de réinitialisation ici : si l'API échoue, la saisie est conservée.
+    // Le formulaire est recréé à chaque ouverture de la modale.
     if (this.taskToEdit) {
       this.taskModified.emit(this.task); // Mode édition
     } else {
       this.taskAdded.emit(this.task); // Mode création
     }
-
-    // Réinitialisation du formulaire et suppression du message d'erreur
-    this.resetForm();
-    this.errorMessage = '';
   }
 
   // Annule le formulaire

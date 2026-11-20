@@ -13,6 +13,17 @@ import { NgClass, DatePipe } from '@angular/common';
   styleUrls: ['./task-list.component.css'],
 })
 export class TaskListComponent {
+  // Libellés affichés dans les badges (les valeurs brutes viennent de l'API)
+  readonly statusLabels: Record<Task['status'], string> = {
+    'à faire': 'À faire',
+    faite: 'Faite',
+  };
+  readonly priorityLabels: Record<Task['priority'], string> = {
+    basse: 'Basse',
+    moyenne: 'Moyenne',
+    haute: 'Haute',
+  };
+
   // Tableau des tâches à afficher
   @Input() tasks: Task[] = [];
 
@@ -35,9 +46,9 @@ export class TaskListComponent {
     this.editTask.emit(task);
   }
 
-  // Toggle le statut de la tâche
+  // Émet une copie de la tâche avec le statut inversé.
+  // La tâche reçue en entrée n'est pas modifiée : c'est le parent qui gère l'état.
   onToggle(task: Task) {
-    task.status = task.status === 'à faire' ? 'faite' : 'à faire';
-    this.toggleTask.emit(task);
+    this.toggleTask.emit({ ...task, status: task.status === 'à faire' ? 'faite' : 'à faire' });
   }
 }

@@ -4,7 +4,8 @@ import { Component, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ReactiveFormsModule, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { AuthService } from '../auth.service';
-import { Router, RouterLink } from '@angular/router';
+import { ApiError } from '../../interceptors/error.interceptor';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-login',
@@ -36,6 +37,11 @@ export class LoginComponent {
       email: ['', [Validators.required, Validators.email]],
       password: ['', [Validators.required, Validators.minLength(6)]],
     });
+
+    // Redirection depuis l'errorInterceptor après expiration de la session
+    if (inject(ActivatedRoute).snapshot.queryParamMap.has('sessionExpired')) {
+      this.error = 'Votre session a expiré, veuillez vous reconnecter.';
+    }
   }
 
   // Accès au contrôle email
@@ -73,7 +79,7 @@ export class LoginComponent {
         this.router.navigate(['/tasks']);
       },
       // Erreur : affichage du message d'erreur et réinitialisation du mot de passe
-      error: (err) => {
+      error: (err: ApiError) => {
         this.error = err.error || 'Email ou mot de passe incorrect';
         this.loginForm.patchValue({ password: '' }); // Vide le champ mot de passe
       },

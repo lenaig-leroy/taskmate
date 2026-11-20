@@ -21,6 +21,13 @@
     </button>
   </div>
 
+  @if (errorMessage) {
+    <div class="alert alert-danger alert-dismissible" role="alert">
+      <i class="fa-solid fa-circle-exclamation"></i>&nbsp; {{ errorMessage }}
+      <button type="button" class="btn-close" (click)="clearError()" aria-label="Fermer"></button>
+    </div>
+  }
+
   <!-- Toolbar: filtres + recherche -->
   <div class="tasks-toolbar">
     <!-- Onglets de filtrage par statut -->
@@ -101,6 +108,7 @@
     <!-- Formulaire de tâche (création ou édition selon taskToEdit) -->
     <app-task-form
       [taskToEdit]="taskToEdit"
+      [serverError]="formError"
       (taskAdded)="onTaskAdded($event)"
       (taskModified)="onTaskModified($event)"
       (cancelForm)="closeModal()"

@@ -22,11 +22,11 @@
         <div class="task-badges">
           <!-- Badge priorité (classe dynamique: priority-basse, priority-moyenne, priority-haute) -->
           <span class="badge-priority" [ngClass]="'priority-' + task.priority">{{
-            task.priority
+            priorityLabels[task.priority]
           }}</span>
           <!-- Badge statut (classe .status-done si terminé) -->
           <span class="badge-status" [class.status-done]="task.status === 'faite'">{{
-            task.status
+            statusLabels[task.status]
           }}</span>
         </div>
       </div>

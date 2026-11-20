@@ -54,8 +54,8 @@
   </div>
 
   <!-- Message d'erreur de validation (affiché si errorMessage existe) -->
-  @if (errorMessage) {
-    <p class="form-error">{{ errorMessage }}</p>
+  @if (errorMessage || serverError) {
+    <p class="form-error" role="alert">{{ errorMessage || serverError }}</p>
   }
 
   <!-- Boutons Annuler et Créer/Enregistrer -->

@@ -4,6 +4,7 @@ import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { AuthService } from '../auth.service';
+import { ApiError } from '../../interceptors/error.interceptor';
 
 @Component({
   selector: 'app-profile',
@@ -62,9 +63,9 @@ export class ProfileComponent {
         setTimeout(() => (this.message = ''), 5000); // Masquer après 5 secondes
       },
       // Erreur : affichage du message d'erreur
-      error: (err) => {
+      error: (err: ApiError) => {
         this.message = '';
-        this.error = err.error?.error || 'Erreur lors de la mise à jour du profil';
+        this.error = err.error || 'Erreur lors de la mise à jour du profil';
       },
     });
   }
@@ -104,8 +105,8 @@ export class ProfileComponent {
         setTimeout(() => (this.message = ''), 3000); // Masquer après 3 secondes
       },
       // Erreur : affichage du message d'erreur
-      error: (err) => {
-        this.error = err.error?.error || 'Erreur lors de la modification du mot de passe';
+      error: (err: ApiError) => {
+        this.error = err.error || 'Erreur lors de la modification du mot de passe';
       },
     });
   }

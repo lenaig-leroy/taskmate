@@ -12,6 +12,7 @@ import {
 } from '@angular/forms';
 import { RouterLink, Router } from '@angular/router';
 import { AuthService } from '../auth.service';
+import { ApiError } from '../../interceptors/error.interceptor';
 
 @Component({
   selector: 'app-register',
@@ -114,7 +115,7 @@ export class RegisterComponent {
         }, 1500);
       },
       // Erreur : affichage du message d'erreur
-      error: (err) => {
+      error: (err: ApiError) => {
         this.error = err.error || "Erreur lors de l'inscription";
         this.message = '';
       },
