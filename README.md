@@ -2,7 +2,7 @@
 
 Application web de gestion de tâches avec authentification.
 
-**Stack :** Angular 20 · Node.js / Express · PostgreSQL
+**Stack :** Angular 21 · Node.js / Express · PostgreSQL
 
 ## Sommaire
 
@@ -17,13 +17,10 @@ Application web de gestion de tâches avec authentification.
 
 ### Prérequis
 
-- **Node.js** 18+ ([télécharger](https://nodejs.org/))
+- **Node.js** 22+ ([télécharger](https://nodejs.org/))
 - **PostgreSQL** 12+ ([télécharger](https://www.postgresql.org/download/))
-- **Angular CLI** 20+ :
 
-  ```bash
-  npm install -g @angular/cli
-  ```
+> Angular CLI est installé avec les dépendances du projet : pas besoin de l'installer globalement.
 
 ### Backend
 

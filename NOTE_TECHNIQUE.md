@@ -2,7 +2,7 @@
 
 Application de gestion de tâches avec authentification JWT.
 
-**Stack :** Angular 20 · Node.js / Express · PostgreSQL · Sequelize (ORM)
+**Stack :** Angular 21 · Node.js / Express · PostgreSQL · Sequelize (ORM)
 
 ## Sommaire
 
@@ -19,11 +19,12 @@ Application de gestion de tâches avec authentification JWT.
 
 ### Prérequis
 
-| Outil       | Version min. | Installation                                           | Vérification     |
-| ----------- | ------------ | ------------------------------------------------------ | ---------------- |
-| Node.js     | 18+          | [nodejs.org](https://nodejs.org/)                      | `node --version` |
-| PostgreSQL  | 12+          | [postgresql.org](https://www.postgresql.org/download/) | `psql --version` |
-| Angular CLI | 20+          | `npm install -g @angular/cli`                          | `ng version`     |
+| Outil      | Version min. | Installation                                           | Vérification     |
+| ---------- | ------------ | ------------------------------------------------------ | ---------------- |
+| Node.js    | 22+          | [nodejs.org](https://nodejs.org/)                      | `node --version` |
+| PostgreSQL | 12+          | [postgresql.org](https://www.postgresql.org/download/) | `psql --version` |
+
+Angular CLI (version 21) est installé avec les dépendances du projet : pas besoin de l'installer globalement.
 
 > **Important :** démarrez le service PostgreSQL avant de continuer.
 
