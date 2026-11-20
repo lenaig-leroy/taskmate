@@ -1,13 +1,31 @@
 <!doctype html>
+<!-- Fichier HTML principal de l'application TaskMate (Angular) -->
 <html lang="en">
-<head>
-  <meta charset="utf-8">
-  <title>ProjetGestionnaireDeTaches</title>
-  <base href="/">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="icon" type="image/x-icon" href="favicon.ico">
-</head>
-<body>
-  <app-root></app-root>
-</body>
+  <head>
+    <!-- Encodage des caractères UTF-8 pour support multilingue -->
+    <meta charset="utf-8" />
+
+    <!-- Titre de l'application affiché dans l'onglet du navigateur -->
+    <title>TaskMate</title>
+
+    <!-- Base href pour le routage Angular (nécessaire pour les routes) -->
+    <base href="/" />
+
+    <!-- Viewport responsive : adapte l'affichage aux différentes tailles d'écran (mobile, tablette, desktop) -->
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <!-- Favicon de l'application (logo SVG dans la barre d'adresse) -->
+    <link rel="icon" type="image/svg+xml" href="assets/logo-favicon.svg" />
+
+    <!-- Font Awesome 6.4.0 -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+      crossorigin="anonymous"
+    />
+  </head>
+  <body>
+    <!-- Point d'insertion de l'application Angular -->
+    <app-root></app-root>
+  </body>
 </html>

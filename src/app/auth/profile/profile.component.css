@@ -1,0 +1,263 @@
+/* ============================================
+   CONTENEUR PRINCIPAL
+   ============================================ */
+
+/* Page profil - Centrage du contenu */
+.auth-page {
+  display: flex;
+  justify-content: center;
+  padding: 1.5rem 1rem;
+}
+
+/* Carte profil - Conteneur principal du formulaire */
+.profile-card {
+  width: 100%;
+  max-width: 480px;
+  padding: 1.25rem 2rem 1.5rem 1.25rem;
+  border: 1px solid rgba(16, 32, 58, 0.04);
+  border-radius: 4px;
+  box-sizing: border-box;
+  box-shadow: 0 8px 24px rgba(16, 32, 58, 0.06);
+}
+
+/* ============================================
+   TITRES ET TEXTES
+   ============================================ */
+
+/* Titre principal "Mon Profil" */
+.auth-title {
+  margin: 0 0 0.5rem 0;
+  font-size: 22px;
+  font-weight: 700;
+  text-align: center;
+  color: #233251;
+}
+
+/* Sous-titre descriptif */
+.auth-sub {
+  margin: 0 0 1.25rem 0;
+  text-align: center;
+  color: #577ecd;
+}
+
+/* ============================================
+   CHAMPS DE FORMULAIRE
+   ============================================ */
+
+/* Champs input (username, email, mot de passe) */
+.auth-form input {
+  width: 100%;
+  padding: 0.75rem;
+  margin-bottom: 0.75rem;
+  border: 1px solid rgba(16, 32, 58, 0.12);
+  border-radius: 8px;
+  box-sizing: border-box;
+  color: #233251;
+  background-color: #cadbff;
+}
+
+/* Placeholder des inputs */
+.auth-form input::placeholder {
+  color: #577ecd;
+  opacity: 1;
+}
+
+/* ============================================
+   BOUTONS
+   ============================================ */
+
+/* Bouton principal "Enregistrer les modifications" / "Modifier le mot de passe" */
+.btn-news {
+  width: 100%;
+  margin-bottom: 0.25rem;
+  padding: 0.75rem 1rem;
+  border: none;
+  border-radius: 8px;
+  font-weight: 700;
+  color: #fff;
+  background-color: #004ce8;
+  cursor: pointer;
+  transition:
+    background-color 0.3s ease,
+    transform 0.2s ease;
+}
+
+/* Hover bleu → orange avec légère élévation */
+.btn-news:hover {
+  background-color: #ff7a00;
+  transform: translateY(-2px);
+}
+
+/* ============================================
+   MESSAGES DE FEEDBACK
+   ============================================ */
+
+/* Message de succès (vert) */
+.auth-success {
+  margin-top: 0.75rem;
+  font-weight: 600;
+  text-align: center;
+  color: #1a7a42;
+}
+
+/* Message d'erreur (rouge) */
+.auth-error {
+  margin-top: 0.5rem;
+  text-align: center;
+  color: #d9534f;
+}
+
+/* ============================================
+   SECTION CHANGEMENT DE MOT DE PASSE
+   ============================================ */
+
+/* Séparateur visuel entre infos profil et mot de passe */
+.password-section {
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(16, 32, 58, 0.1);
+}
+
+/* Bouton toggle pour afficher/masquer le formulaire de mot de passe */
+.btn-toggle-password {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  width: 100%;
+  padding: 0.7rem 1rem;
+  border: 1.5px solid #004ce8;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #004ce8;
+  background: transparent;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+/* Hover : remplissage bleu */
+.btn-toggle-password:hover {
+  color: #fff;
+  background-color: #004ce8;
+}
+
+/* Icône chevron dans le bouton toggle */
+.btn-toggle-password i {
+  font-size: 12px;
+}
+
+/* Formulaire de changement de mot de passe (affiché conditionnellement) */
+.password-form {
+  margin-top: 1rem;
+  padding-top: 1rem;
+}
+
+/* Conteneur pour champ mot de passe (permet positionnement du bouton toggle) */
+.pw-field {
+  position: relative;
+  margin-bottom: 0.75rem;
+}
+
+/* Input dans pw-field (override margin-bottom) */
+.pw-field input {
+  width: 100%;
+  margin-bottom: 0;
+  box-sizing: border-box;
+}
+
+/* Bouton de soumission du changement de mot de passe */
+.btn-password {
+  margin-top: 0.5rem;
+}
+
+/* ============================================
+   RESPONSIVE - TABLETTE (max-width: 768px)
+   ============================================ */
+
+/* Responsive Mobile */
+@media (max-width: 768px) {
+  .auth-page {
+    padding: 1.25rem 0.85rem;
+  }
+
+  .profile-card {
+    padding: 1.5rem 1.25rem;
+  }
+
+  .auth-form input {
+    padding: 0.8rem;
+    font-size: 15px;
+  }
+
+  .btn-news {
+    padding: 0.8rem 1rem;
+    font-size: 15px;
+  }
+
+  .btn-toggle-password {
+    font-size: 13px;
+    padding: 0.65rem 0.85rem;
+  }
+}
+
+/* ============================================
+   RESPONSIVE - MOBILE (max-width: 480px)
+   ============================================ */
+
+@media (max-width: 480px) {
+  .auth-page {
+    padding: 1rem 0.65rem;
+  }
+
+  .profile-card {
+    padding: 1.25rem 1rem;
+  }
+
+  .auth-title {
+    font-size: 20px;
+  }
+
+  .auth-sub {
+    font-size: 14px;
+    margin-bottom: 1rem;
+  }
+
+  .auth-form input {
+    padding: 0.75rem;
+    font-size: 14px;
+    margin-bottom: 0.65rem;
+  }
+
+  .btn-news {
+    padding: 0.75rem 0.85rem;
+    font-size: 14px;
+  }
+
+  .btn-toggle-password {
+    font-size: 12px;
+    padding: 0.6rem 0.75rem;
+  }
+}
+
+/* ============================================
+   RESPONSIVE - PETIT MOBILE (max-width: 360px)
+   ============================================ */
+
+@media (max-width: 360px) {
+  .auth-page {
+    padding: 0.85rem 0.5rem;
+  }
+
+  .profile-card {
+    padding: 1rem 0.85rem;
+  }
+
+  .auth-title {
+    font-size: 19px;
+  }
+
+  .auth-sub {
+    font-size: 13px;
+  }
+}

@@ -1,6 +1,9 @@
-import { bootstrapApplication } from '@angular/platform-browser';
-import { appConfig } from './app/app.config';
-import { App } from './app/app';
+// Point d'entrée Angular
 
-bootstrapApplication(App, appConfig)
-  .catch((err) => console.error(err));
+import { bootstrapApplication } from '@angular/platform-browser';
+import { AppComponent } from './app/app.component';
+import { appConfig } from './app/app.config';
+
+// Démarre l'application Angular avec le composant racine et sa configuration
+// eslint-disable-next-line no-console
+bootstrapApplication(AppComponent, appConfig).catch((err) => console.error(err));

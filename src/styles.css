@@ -1,1 +1,87 @@
-/* You can add global styles to this file, and also import other style files */
+/* Styles globaux */
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  color: #10203a;
+  background-color: #ffffff;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Box-sizing universel : padding et border inclus dans la largeur/hauteur */
+* {
+  box-sizing: border-box;
+}
+
+/* ============================================
+   LAYOUT FLEX GLOBAL
+   ============================================ */
+
+/* app-root : Conteneur flex principal pour sticky footer
+   Utilise flexbox pour que le footer reste en bas même avec peu de contenu */
+app-root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* app-content : Contenu principal qui prend tout l'espace disponible
+   flex: 1 0 auto permet au contenu de grandir et au footer de rester en bas */
+.app-content {
+  flex: 1 0 auto;
+  padding: 0;
+}
+
+/* app-footer : Footer qui ne rétrécit jamais
+   flex-shrink: 0 garantit que le footer garde sa taille */
+app-footer {
+  flex-shrink: 0;
+}
+
+/* ============================================
+   SÉLECTION DE TEXTE PERSONNALISÉE
+   ============================================ */
+
+/* Couleur de sélection de texte : fond bleu primaire, texte blanc */
+::selection {
+  background-color: #004ce8;
+  color: #ffffff;
+}
+
+/* Sélection de texte pour Firefox */
+::-moz-selection {
+  background-color: #004ce8;
+  color: #ffffff;
+}
+
+/* ============================================
+   RESPONSIVE - MOBILE (max-width: 768px)
+   ============================================ */
+
+@media (max-width: 768px) {
+  /* Améliore le défilement sur iOS */
+  body {
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* Force la taille de police à 16px minimum pour éviter le zoom automatique
+     sur les inputs lors du focus sur iOS Safari */
+  input,
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+}
+
+/* ============================================
+   RESPONSIVE - PETIT MOBILE (max-width: 360px)
+   ============================================ */
+
+@media (max-width: 360px) {
+  /* Réduit légèrement la taille de police sur très petits écrans */
+  body {
+    font-size: 14px;
+  }
+}

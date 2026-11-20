@@ -1,0 +1,252 @@
+/**
+ * Styles pour le composant de connexion
+ */
+
+/* ========================================
+   Conteneur principal
+   ======================================== */
+
+/* Page d'authentification centrée */
+.auth-page {
+  display: flex;
+  justify-content: center;
+  padding: 1.5rem 1rem;
+}
+
+/* Carte de connexion avec ombre */
+.auth-card {
+  width: 100%;
+  max-width: 420px;
+  padding: 0.75rem 2.5rem 0.75rem 0.75rem;
+  border: 1px solid rgba(16, 32, 58, 0.04);
+  box-sizing: border-box;
+  line-height: 1.2;
+  box-shadow: 0 8px 24px rgba(16, 32, 58, 0.06);
+}
+
+/* ========================================
+   Titres et textes
+   ======================================== */
+
+/* Titre principal "Connexion" */
+.auth-title {
+  margin: 0 0 0.5rem 0;
+  font-size: 22px;
+  font-weight: 700;
+  text-align: center;
+  color: #233251;
+}
+
+/* Sous-titre */
+.auth-sub {
+  margin: 0 0 1rem 0;
+  text-align: center;
+  color: #577ecd;
+}
+
+/* ========================================
+   Formulaire de connexion
+   ======================================== */
+
+/* Champs de saisie (email, password) */
+.auth-form input {
+  width: 100%;
+  padding: 0.75rem;
+  margin-bottom: 0.75rem;
+  border: 1px solid rgba(16, 32, 58, 0.12);
+  border-radius: 8px;
+  box-sizing: border-box;
+  color: #233251;
+  background-color: #cadbff;
+}
+
+/* Placeholder des inputs */
+.auth-form input::placeholder {
+  color: #577ecd;
+  opacity: 1;
+}
+
+/* ========================================
+   Boutons
+   ======================================== */
+
+/* Bouton principal de connexion */
+.btn-news {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border: none;
+  border-radius: 8px;
+  font-weight: 700;
+  color: #fff;
+  background-color: #004ce8;
+  transition:
+    background-color 300ms cubic-bezier(0.2, 0.9, 0.2, 1),
+    transform 300ms cubic-bezier(0.2, 0.9, 0.2, 1),
+    color 300ms cubic-bezier(0.2, 0.9, 0.2, 1);
+  cursor: pointer;
+}
+
+/* Effet hover avec translation et scaling */
+.btn-news:hover {
+  background-color: #ff7a00;
+  transform: translateY(-4px) scale(1.03);
+}
+
+/* ========================================
+   Champ mot de passe avec toggle
+   ======================================== */
+
+/* Conteneur du champ mot de passe */
+.pw-field {
+  position: relative;
+  margin-bottom: 0.75rem;
+}
+
+/* Input mot de passe avec espace pour l'icône */
+.pw-field input {
+  width: 100%;
+  margin-bottom: 0;
+  padding-right: 2.5rem;
+  box-sizing: border-box;
+}
+
+/* Bouton toggle afficher/masquer le mot de passe */
+.pw-toggle {
+  position: absolute;
+  top: 50%;
+  right: 0.5rem;
+  padding: 0;
+  border: none;
+  font-size: 1rem;
+  color: #577ecd;
+  background: transparent;
+  transform: translateY(-50%);
+  cursor: pointer;
+}
+
+/* Icône du toggle (Font Awesome) */
+.pw-toggle i {
+  font-size: 1.05rem;
+}
+
+/* ========================================
+   Messages d'erreur
+   ======================================== */
+
+/* Message d'erreur global (authentification échouée) */
+.auth-error {
+  margin-top: 0.6rem;
+  text-align: center;
+  color: #d9534f;
+}
+
+/* Message d'erreur par champ (validation) */
+.field-error {
+  margin-top: -0.5rem;
+  margin-bottom: 0.5rem;
+  font-size: 0.85rem;
+  color: #d9534f;
+}
+
+.field-error small {
+  display: block;
+}
+
+/* ========================================
+   Liens (inscription, mot de passe oublié)
+   ======================================== */
+
+.auth-links {
+  margin-top: 0.75rem;
+  text-align: center;
+}
+
+/* ========================================
+   Responsive - Tablette (768px et moins)
+   ======================================== */
+
+@media (max-width: 768px) {
+  .auth-page {
+    padding: 1.25rem 0.85rem;
+  }
+
+  .auth-card {
+    padding: 1.5rem 1.25rem;
+  }
+
+  .auth-form input {
+    padding: 0.8rem;
+    font-size: 15px;
+  }
+
+  .btn-news {
+    padding: 0.8rem 1rem;
+    font-size: 15px;
+  }
+}
+
+/* ========================================
+   Responsive - Mobile (480px et moins)
+   ======================================== */
+
+@media (max-width: 480px) {
+  .auth-page {
+    padding: 1rem 0.65rem;
+  }
+
+  .auth-card {
+    padding: 1.25rem 1rem;
+  }
+
+  .auth-title {
+    font-size: 20px;
+  }
+
+  .auth-sub {
+    font-size: 14px;
+    margin-bottom: 0.85rem;
+  }
+
+  .auth-form input {
+    padding: 0.75rem;
+    font-size: 14px;
+    margin-bottom: 0.65rem;
+  }
+
+  .pw-field {
+    margin-bottom: 0.65rem;
+  }
+
+  .btn-news {
+    padding: 0.75rem 0.85rem;
+    font-size: 14px;
+  }
+
+  .field-error {
+    font-size: 0.8rem;
+    margin-top: -0.4rem;
+    margin-bottom: 0.45rem;
+  }
+}
+
+/* ========================================
+   Responsive - Petit mobile (360px et moins)
+   ======================================== */
+
+@media (max-width: 360px) {
+  .auth-page {
+    padding: 0.85rem 0.5rem;
+  }
+
+  .auth-card {
+    padding: 1rem 0.85rem;
+  }
+
+  .auth-title {
+    font-size: 19px;
+  }
+
+  .auth-sub {
+    font-size: 13px;
+  }
+}

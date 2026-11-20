@@ -1,0 +1,115 @@
+<!-- Composant d'inscription utilisateur -->
+
+<!-- Conteneur principal centré -->
+<div class="auth-page">
+  <div class="auth-card">
+    <!-- En-tête du formulaire -->
+    <h2 class="auth-title">Créer un compte</h2>
+    <p class="auth-sub">Inscrivez-vous pour suivre vos tâches</p>
+
+    <!-- Formulaire réactif avec FormGroup -->
+    <form class="auth-form" [formGroup]="registerForm" (ngSubmit)="submit()">
+      <!-- Champ Nom d'utilisateur avec validation -->
+      <div>
+        <input type="text" formControlName="username" placeholder="Nom d'utilisateur" />
+        <!-- Messages d'erreur conditionnels (affiché si le champ est invalide et touché) -->
+        @if (username?.invalid && username?.touched) {
+          <div class="field-error">
+            @if (username?.errors?.['required']) {
+              <small>Le nom d'utilisateur est requis</small>
+            }
+            @if (username?.errors?.['minlength']) {
+              <small>Le nom d'utilisateur doit contenir au moins 3 caractères</small>
+            }
+            @if (username?.errors?.['maxlength']) {
+              <small>Le nom d'utilisateur ne peut pas dépasser 50 caractères</small>
+            }
+          </div>
+        }
+      </div>
+
+      <!-- Champ Email avec validation -->
+      <div>
+        <input type="email" formControlName="email" placeholder="Email" />
+        <!-- Messages d'erreur de l'email -->
+        @if (email?.invalid && email?.touched) {
+          <div class="field-error">
+            @if (email?.errors?.['required']) {
+              <small>L'email est requis</small>
+            }
+            @if (email?.errors?.['email']) {
+              <small>L'email doit être valide</small>
+            }
+          </div>
+        }
+      </div>
+
+      <!-- Champ Mot de passe avec toggle afficher/masquer -->
+      <div class="pw-field">
+        <input
+          [type]="showPassword ? 'text' : 'password'"
+          formControlName="password"
+          placeholder="Mot de passe"
+        />
+        <!-- Bouton toggle (icône œil Font Awesome) -->
+        <button
+          type="button"
+          class="pw-toggle"
+          (click)="toggleShowPassword()"
+          aria-label="Afficher le mot de passe"
+        >
+          <i [class]="showPassword ? 'fa-solid fa-eye-slash' : 'fa-solid fa-eye'"></i>
+        </button>
+      </div>
+      <!-- Messages d'erreur du mot de passe -->
+      @if (password?.invalid && password?.touched) {
+        <div class="field-error">
+          @if (password?.errors?.['required']) {
+            <small>Le mot de passe est requis</small>
+          }
+          @if (password?.errors?.['minlength']) {
+            <small>Le mot de passe doit contenir au moins 6 caractères</small>
+          }
+        </div>
+      }
+
+      <!-- Champ Confirmation du mot de passe avec toggle (même état que password) -->
+      <div class="pw-field">
+        <input
+          [type]="showPassword ? 'text' : 'password'"
+          formControlName="confirmPassword"
+          placeholder="Confirmer le mot de passe"
+        />
+      </div>
+      <!-- Messages d'erreur de la confirmation -->
+      @if (confirmPassword?.invalid && confirmPassword?.touched) {
+        <div class="field-error">
+          @if (confirmPassword?.errors?.['required']) {
+            <small>La confirmation est requise</small>
+          }
+        </div>
+      }
+      <!-- Erreur de non-correspondance des mots de passe (validation au niveau du formulaire) -->
+      @if (registerForm.errors?.['passwordMismatch'] && confirmPassword?.touched) {
+        <div class="field-error">
+          <small>Les mots de passe ne correspondent pas</small>
+        </div>
+      }
+
+      <!-- Bouton de soumission -->
+      <button type="submit" class="btn-news">Créer le compte</button>
+    </form>
+
+    <!-- Message de succès global (inscription réussie) -->
+    @if (message) {
+      <p class="auth-success">{{ message }}</p>
+    }
+    <!-- Message d'erreur global (échec de l'inscription) -->
+    @if (error) {
+      <p class="auth-error">{{ error }}</p>
+    }
+
+    <!-- Lien vers la page de connexion -->
+    <p class="auth-links"><a routerLink="/login">Déjà inscrit ?</a></p>
+  </div>
+</div>

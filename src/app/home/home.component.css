@@ -1,0 +1,363 @@
+/* ============================================
+   BANNER INFORMATIVE
+   ============================================ */
+
+/* Bannière d'information en haut de la page avec slogan */
+.home-banner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100vw;
+  margin-top: 0;
+  margin-bottom: 0;
+  padding: 0.5rem 1rem;
+  box-sizing: border-box;
+  font-size: 20px;
+  text-align: center;
+  color: #233251;
+  background-color: #cadbff;
+}
+
+/* ============================================
+   SECTION HERO
+   ============================================ */
+
+/* Section hero avec contenu à gauche et image à droite */
+.home-hero {
+  display: flex;
+  align-items: center;
+  gap: 3rem;
+  padding: 2rem 1rem 1rem 1rem;
+  box-sizing: border-box;
+}
+
+.hero-left {
+  flex: 1 1 55%;
+}
+
+/* Conteneur du contenu textuel */
+.hero-content {
+  width: 100%;
+  max-width: 560px;
+}
+
+/* Partie droite du hero avec l'image (40% de largeur) */
+.hero-right {
+  display: flex;
+  flex: 1 1 40%;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Conteneur de l'image mockup */
+.hero-media {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Image mockup mobile responsive */
+.hero-image {
+  display: block;
+  width: 320px;
+  max-width: 100%;
+  height: auto;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #f0f4ff 0%, #e0e8ff 100%);
+  box-shadow: none;
+}
+
+/* ============================================
+   TITRES ET TEXTES
+   ============================================ */
+
+/* Titre principal h1 */
+.home-hero h1 {
+  margin: 0 0 1rem 0;
+  font-size: 40px;
+  line-height: 1.05;
+  color: #233251; /* Bleu foncé */
+}
+
+/* Sous-titre lead (slogan) */
+.home-hero .lead {
+  margin-bottom: 1.5rem;
+  font-size: 26px;
+  line-height: 1.4;
+  color: #577ecd; /* Bleu moyen */
+}
+
+/* Séparateur horizontal décoratif */
+.separator-horizontal {
+  width: 240px;
+  height: 4px;
+  margin-bottom: 1rem;
+  border-radius: 2px;
+  background: #004ce8;
+}
+
+/* ============================================
+   SECTION NEWSLETTER
+   ============================================ */
+
+/* Conteneur de la newsletter */
+.newsletter {
+  margin-top: 1.5rem;
+}
+
+/* Titre de la section newsletter */
+.newsletter-title {
+  margin-bottom: 0.75rem;
+  font-size: 26px;
+  font-weight: 600;
+  color: #233251;
+}
+
+/* Formulaire de newsletter (input email + bouton) */
+.newsletter-form {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+}
+
+/* Champ email de la newsletter */
+.newsletter-form input[type='email'] {
+  flex: 1 1 auto;
+  min-width: 0; /* Permet la réduction en dessous de la taille du contenu */
+  padding: 0.75rem;
+  border: 1px solid rgba(16, 32, 58, 0.12);
+  border-radius: 8px;
+  font-size: 14px;
+  color: #233251;
+  background-color: #cadbff; /* Fond bleu clair */
+}
+
+/* Bouton de la newsletter (taille fixe) */
+.newsletter-form .btn-news {
+  flex: 0 0 auto; /* Taille fixe, ne grandit/rétrécit pas */
+}
+
+/* Placeholder du champ email */
+.newsletter-form input[type='email']::placeholder {
+  color: #577ecd;
+  opacity: 1;
+}
+
+/* ============================================
+   BOUTON NEWSLETTER
+   ============================================ */
+
+/* Bouton d'inscription à la newsletter */
+.btn-news {
+  padding: 0.75rem 1rem;
+  border: none;
+  border-radius: 8px;
+  font-weight: 500;
+  color: #fff;
+  background-color: #004ce8;
+  transition:
+    background-color 300ms cubic-bezier(0.2, 0.9, 0.2, 1),
+    transform 300ms cubic-bezier(0.2, 0.9, 0.2, 1),
+    color 300ms cubic-bezier(0.2, 0.9, 0.2, 1);
+  cursor: pointer;
+}
+
+/* Hover du bouton : passage au orange avec légère élévation */
+.btn-news:hover {
+  background-color: #ff7a00;
+  transform: translateY(-4px) scale(1.03);
+}
+
+/* Séparateur horizontal pleine largeur dans hero-content */
+.hero-content .separator-horizontal {
+  width: 100%;
+  max-width: none;
+}
+
+/* ============================================
+   RESPONSIVE - TABLETTE (max-width: 860px)
+   ============================================ */
+
+@media (max-width: 860px) {
+  /* Hero passe en colonne sur tablette */
+  .home-hero {
+    flex-direction: column;
+    padding: 2rem 1rem;
+    text-align: center;
+  }
+
+  /* Parties gauche et droite prennent toute la largeur */
+  .hero-left,
+  .hero-right {
+    flex: 1 1 100%;
+  }
+
+  /* Séparateur centré avec largeur réduite */
+  .separator-horizontal {
+    width: 80%;
+    margin: 0 auto 1rem auto;
+  }
+
+  /* Formulaire newsletter centré */
+  .newsletter-form {
+    justify-content: center;
+  }
+
+  /* Réduction des tailles de police */
+  .home-hero h1 {
+    font-size: 32px;
+  }
+
+  .home-hero .lead {
+    font-size: 22px;
+  }
+
+  .newsletter-title {
+    font-size: 22px;
+  }
+}
+
+/* ============================================
+   RESPONSIVE - PETIT ÉCRAN (max-width: 640px)
+   ============================================ */
+
+@media (max-width: 640px) {
+  /* Réduction de la taille de la bannière */
+  .home-banner {
+    font-size: 18px;
+    padding: 0.5rem 0.75rem;
+  }
+
+  /* Réduction du padding du hero */
+  .home-hero {
+    padding: 1.5rem 0.75rem;
+  }
+
+  /* Réduction supplémentaire des titres */
+  .home-hero h1 {
+    font-size: 28px;
+  }
+
+  .home-hero .lead {
+    font-size: 20px;
+  }
+
+  .newsletter-title {
+    font-size: 20px;
+  }
+
+  /* Réduction de la taille de l'image */
+  .hero-image {
+    width: 280px;
+  }
+}
+
+/* ============================================
+   RESPONSIVE - MOBILE (max-width: 480px)
+   ============================================ */
+
+@media (max-width: 480px) {
+  /* Réduction maximale de la bannière */
+  .home-banner {
+    font-size: 16px;
+    padding: 0.45rem 0.65rem;
+  }
+
+  /* Réduction du padding du hero */
+  .home-hero {
+    padding: 1.25rem 0.65rem;
+  }
+
+  /* Titres plus compacts */
+  .home-hero h1 {
+    font-size: 24px;
+    margin-bottom: 0.85rem;
+  }
+
+  .home-hero .lead {
+    font-size: 18px;
+    margin-bottom: 1.25rem;
+  }
+
+  /* Newsletter plus compacte */
+  .newsletter {
+    margin-top: 1.25rem;
+  }
+
+  .newsletter-title {
+    font-size: 18px;
+    margin-bottom: 0.65rem;
+  }
+
+  /* Formulaire newsletter en colonne sur mobile */
+  .newsletter-form {
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+
+  /* Input email pleine largeur */
+  .newsletter-form input[type='email'] {
+    padding: 0.7rem;
+    font-size: 15px;
+  }
+
+  /* Bouton pleine largeur */
+  .newsletter-form .btn-news {
+    width: 100%;
+    padding: 0.75rem 0.85rem;
+    font-size: 14px;
+  }
+
+  /* Image encore plus petite */
+  .hero-image {
+    width: 240px;
+  }
+}
+
+/* ============================================
+   RESPONSIVE - PETIT MOBILE (max-width: 360px)
+   ============================================ */
+
+@media (max-width: 360px) {
+  /* Réduction extrême pour très petits écrans */
+  .home-banner {
+    font-size: 15px;
+    padding: 0.4rem 0.5rem;
+  }
+
+  /* Padding minimal */
+  .home-hero {
+    padding: 1rem 0.5rem;
+  }
+
+  /* Titres très compacts */
+  .home-hero h1 {
+    font-size: 22px;
+  }
+
+  .home-hero .lead {
+    font-size: 17px;
+  }
+
+  .newsletter-title {
+    font-size: 17px;
+  }
+
+  /* Input plus compact */
+  .newsletter-form input[type='email'] {
+    font-size: 14px;
+  }
+
+  /* Image minimale */
+  .hero-image {
+    width: 220px;
+  }
+
+  /* Séparateur réduit */
+  .separator-horizontal {
+    width: 70%;
+    height: 3px; /* Plus fin */
+  }
+}

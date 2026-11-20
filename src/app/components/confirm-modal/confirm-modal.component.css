@@ -1,0 +1,211 @@
+/* ============================================
+   OVERLAY ET PANNEAU MODAL
+   ============================================ */
+
+/* Overlay semi-transparent pour assombrir l'arrière-plan */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(16, 32, 58, 0.45);
+}
+
+/* Panneau modal centré avec ombre portée */
+.modal-panel {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  z-index: 101;
+  width: calc(100% - 2rem);
+  max-width: 460px;
+  max-height: 90vh;
+  padding: 0;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 16px 48px rgba(16, 32, 58, 0.18);
+  overflow-y: auto;
+  transform: translate(-50%, -50%);
+}
+
+/* ============================================
+   EN-TÊTE DE LA MODALE
+   ============================================ */
+
+/* En-tête avec titre et bouton fermer */
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.25rem 1.5rem 0.75rem 1.5rem;
+  border-bottom: 1px solid rgba(16, 32, 58, 0.06);
+}
+
+/* Titre de la modale (ex: "Confirmer la suppression") */
+.modal-title {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  color: #233251;
+}
+
+/* Bouton fermer (X) dans l'en-tête */
+.modal-close {
+  padding: 0.25rem 0.5rem;
+  border: none;
+  border-radius: 6px;
+  font-size: 18px;
+  color: #577ecd;
+  background: transparent;
+  transition: color 0.15s;
+  cursor: pointer;
+}
+
+/* Hover du bouton fermer */
+.modal-close:hover {
+  color: #233251;
+}
+
+/* ============================================
+   CORPS DE LA MODALE
+   ============================================ */
+
+/* Corps principal contenant le message et l'élément concerné */
+.modal-body {
+  padding: 1.5rem;
+}
+
+/* Message de confirmation (ex: "Êtes-vous sûr de vouloir supprimer cette tâche ?") */
+.confirm-message {
+  margin: 0 0 0.75rem 0;
+  font-size: 16px;
+  font-weight: 500;
+  color: #233251;
+}
+
+/* Bloc affichant le nom de l'élément à supprimer (fond bleu clair) */
+.confirm-item-name {
+  margin: 0 0 0.75rem 0;
+  padding: 0.65rem 0.85rem;
+  border-radius: 6px;
+  font-size: 15px;
+  font-weight: 600;
+  color: #004ce8;
+  background: #f0f4ff;
+}
+
+/* Avertissement (ex: "Cette action est irréversible") */
+.confirm-warning {
+  margin: 0;
+  font-size: 13px;
+  color: #577ecd;
+}
+
+/* ============================================
+   ZONE DES BOUTONS
+   ============================================ */
+
+/* Zone des boutons d'action (Annuler / Supprimer ou Confirmer) */
+.modal-actions {
+  display: flex;
+  gap: 0.75rem;
+  padding: 1rem 1.5rem 1.5rem 1.5rem;
+  border-top: 1px solid rgba(16, 32, 58, 0.06); /* Séparateur visuel */
+}
+
+/* ============================================
+   BOUTONS D'ACTION
+   ============================================ */
+
+/* Bouton Annuler (bordure, fond transparent) */
+.btn-cancel {
+  flex: 1; /* Prend la moitié de l'espace disponible */
+  padding: 0.75rem 1rem;
+  border: 1.5px solid rgba(16, 32, 58, 0.12);
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  color: #577ecd;
+  background: #fff;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+/* Hover du bouton Annuler (fond bleu clair) */
+.btn-cancel:hover {
+  border-color: #577ecd; /* Bordure plus foncée */
+  color: #004ce8; /* Texte plus foncé */
+  background: #f0f4ff; /* Fond bleu clair */
+}
+
+/* Bouton Supprimer (rouge, utilisé quand isDanger=true) */
+.btn-danger {
+  flex: 1; /* Prend la moitié de l'espace disponible */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem; /* Espace entre texte et icône */
+  padding: 0.75rem 1rem;
+  border: none;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  color: #fff;
+  background: #dc3545; /* Rouge danger */
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+/* Hover du bouton Supprimer (rouge plus foncé avec élévation) */
+.btn-danger:hover {
+  background: #c82333; /* Rouge plus foncé */
+  transform: translateY(-2px); /* Légère élévation */
+  box-shadow: 0 4px 12px rgba(220, 53, 69, 0.3); /* Ombre rouge */
+}
+
+/* Bouton Confirmer (bleu, utilisé quand isDanger=false) */
+.btn-confirm {
+  flex: 1; /* Prend la moitié de l'espace disponible */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem; /* Espace entre texte et icône */
+  padding: 0.75rem 1rem;
+  border: none;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  color: #fff;
+  background: #004ce8; /* Bleu principal */
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+/* Hover du bouton Confirmer (bleu → orange avec élévation) */
+.btn-confirm:hover {
+  background: #ff7a00; /* Orange au hover */
+  transform: translateY(-2px); /* Légère élévation */
+  box-shadow: 0 4px 12px rgba(0, 76, 232, 0.3); /* Ombre bleue */
+}
+
+/* ============================================
+   RESPONSIVE - TABLETTE (max-width: 768px)
+   ============================================ */
+
+@media (max-width: 768px) {
+  /* Titre plus petit sur mobile */
+  .modal-title {
+    font-size: 18px;
+  }
+
+  /* Boutons empilés verticalement sur mobile */
+  .modal-actions {
+    flex-direction: column;
+  }
+
+  /* Boutons pleine largeur sur mobile */
+  .btn-cancel,
+  .btn-danger,
+  .btn-confirm {
+    width: 100%;
+  }
+}

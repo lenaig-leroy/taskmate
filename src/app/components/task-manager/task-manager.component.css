@@ -1,0 +1,537 @@
+/* ============================================
+   BANNER INFORMATIVE
+   ============================================ */
+
+/* Bannière d'information en haut de la page avec slogan */
+.tasks-banner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100vw;
+  padding: 0.5rem 1rem;
+  box-sizing: border-box;
+  font-size: 18px;
+  text-align: center;
+  color: #233251;
+  background-color: #cadbff;
+}
+
+/* ============================================
+   PAGE CONTENEUR
+   ============================================ */
+
+/* Conteneur principal de la page des tâches */
+.tasks-page {
+  padding: 2rem 1rem;
+}
+
+/* ============================================
+   HEADER (TITRE + COMPTEUR + BOUTON AJOUTER)
+   ============================================ */
+
+/* Conteneur de l'en-tête avec titre à gauche, bouton à droite */
+.tasks-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+/* Partie gauche du header (titre + compteur) */
+.tasks-header-left {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+}
+
+/* Titre principal "Mes tâches" */
+.tasks-title {
+  margin: 0;
+  font-size: 32px;
+  font-weight: 700;
+  color: #233251;
+}
+
+/* Compteur de tâches affichées */
+.tasks-count {
+  font-size: 16px;
+  color: #577ecd; /* Bleu moyen */
+}
+
+/* Bouton "Ajouter une tâche" (et bouton "Créer ma première tâche" dans l'état vide) */
+.btn-news {
+  padding: 0.75rem 1.25rem;
+  border: none;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 700;
+  color: #fff;
+  background-color: #004ce8; /* Bleu primaire */
+  cursor: pointer;
+  transition:
+    background-color 0.3s ease,
+    transform 0.2s ease;
+}
+
+/* Hover du bouton : passage au orange avec légère élévation */
+.btn-news:hover {
+  background-color: #ff7a00; /* Orange au hover */
+  transform: translateY(-2px);
+}
+
+/* Icône + texte dans le bouton Ajouter */
+.btn-add {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+/* ============================================
+   TOOLBAR (FILTRES + RECHERCHE)
+   ============================================ */
+
+/* Barre d'outils avec filtres à gauche, recherche à droite */
+.tasks-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+/* Conteneur des onglets de filtrage (Toutes, À faire, Faites) */
+.filter-tabs {
+  display: flex;
+  gap: 0.5rem;
+}
+
+/* Bouton de filtre (Toutes, À faire, Faites) */
+.filter-btn {
+  padding: 0.5rem 1.1rem;
+  border: 1.5px solid #004ce8; /* Bordure bleue */
+  border-radius: 20px; /* Forme arrondie */
+  font-size: 14px;
+  font-weight: 600;
+  color: #004ce8;
+  background: transparent;
+  transition:
+    background 0.15s,
+    color 0.15s;
+  cursor: pointer;
+}
+
+/* Bouton actif ou au hover : fond bleu, texte blanc */
+.filter-btn.active,
+.filter-btn:hover {
+  color: #fff;
+  background: #004ce8;
+}
+
+/* Conteneur du champ de recherche avec icône */
+.search-wrapper {
+  position: relative;
+  flex: 1 1 280px;
+  max-width: 400px;
+  min-width: 240px;
+}
+
+/* Icône de recherche bleue lorsque l'input a le focus */
+.search-wrapper:focus-within .search-icon {
+  color: #004ce8; /* Bleu au focus */
+}
+
+/* Icône de loupe dans le champ de recherche */
+.search-icon {
+  position: absolute;
+  top: 50%;
+  left: 0.85rem;
+  color: #577ecd; /* Bleu moyen */
+  transform: translateY(-50%);
+  pointer-events: none; /* Ne bloque pas les clics */
+  font-size: 14px;
+  transition: color 0.2s ease;
+}
+
+/* Champ de recherche avec padding gauche pour l'icône */
+.search-input {
+  width: 100%;
+  padding: 0.7rem 1rem 0.7rem 2.4rem; /* Padding gauche pour l'icône */
+  border: 1px solid rgba(16, 32, 58, 0.12);
+  border-radius: 10px;
+  box-sizing: border-box;
+  font-size: 14px;
+  color: #233251;
+  background-color: #cadbff; /* Fond bleu clair */
+  transition: border-color 0.2s ease;
+}
+
+/* Bordure bleue au focus */
+.search-input:focus {
+  outline: none;
+  border-color: #004ce8;
+}
+
+/* Couleur du placeholder */
+.search-input::placeholder {
+  color: #577ecd; /* Bleu moyen */
+}
+
+/* ============================================
+   ÉTAT VIDE (AUCUNE TÂCHE)
+   ============================================ */
+
+/* Conteneur de l'état vide avec icône, message et bouton */
+.tasks-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  padding: 3rem 1rem;
+  text-align: center;
+  color: #577ecd;
+}
+
+/* Icône de dossier vide (grande taille) */
+.tasks-empty-icon {
+  font-size: 52px;
+  color: #cadbff; /* Bleu très clair */
+}
+
+/* Message "Aucune tâche à afficher" */
+.tasks-empty p {
+  margin: 0;
+  font-size: 18px;
+  color: #577ecd;
+}
+
+/* ============================================
+   MODAL (OVERLAY + PANEL)
+   ============================================ */
+
+/* Overlay sombre derrière la modale */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(16, 32, 58, 0.45); /* Fond semi-transparent */
+}
+
+/* Panel de la modale (centré avec transform) */
+.modal-panel {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  z-index: 101;
+  width: calc(100% - 2rem);
+  max-width: 520px;
+  max-height: 90vh;
+  padding: 0;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 16px 48px rgba(16, 32, 58, 0.18);
+  overflow-y: auto; /* Scroll si contenu trop long */
+  transform: translate(-50%, -50%); /* Centrage parfait */
+}
+
+/* En-tête de la modale (titre + bouton fermer) */
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.25rem 1.5rem 0.75rem 1.5rem;
+  border-bottom: 1px solid rgba(16, 32, 58, 0.06); /* Séparation visuelle */
+}
+
+/* Titre de la modale ("Nouvelle tâche" ou "Modifier la tâche") */
+.modal-title {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  color: #233251;
+}
+
+/* Bouton fermer (X) dans l'en-tête de la modale */
+.modal-close {
+  padding: 0.25rem 0.5rem;
+  border: none;
+  border-radius: 6px;
+  font-size: 18px;
+  color: #577ecd;
+  background: transparent;
+  transition: color 0.15s;
+  cursor: pointer;
+}
+
+/* Hover du bouton fermer (couleur plus foncée) */
+.modal-close:hover {
+  color: #233251;
+}
+
+/* ============================================
+   RESPONSIVE - TABLETTE (max-width: 768px)
+   ============================================ */
+
+@media (max-width: 768px) {
+  .tasks-page {
+    padding: 1.5rem 0.85rem;
+  }
+
+  .tasks-header {
+    gap: 0.85rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .tasks-header-left {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.35rem;
+  }
+
+  .tasks-title {
+    font-size: 26px;
+  }
+
+  .tasks-count {
+    font-size: 14px;
+  }
+
+  .btn-news {
+    width: 100%;
+    justify-content: center;
+    padding: 0.8rem 1rem;
+    font-size: 15px;
+  }
+
+  .tasks-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.85rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .filter-tabs {
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .filter-btn {
+    flex: 1 1 auto;
+    padding: 0.6rem 0.9rem;
+    font-size: 13px;
+    min-width: fit-content;
+  }
+
+  .search-wrapper {
+    width: 100%;
+    max-width: 100%;
+    min-width: auto;
+    flex: none;
+  }
+
+  .search-icon {
+    position: absolute;
+    z-index: 1;
+    left: 0.75rem;
+  }
+
+  .search-input {
+    font-size: 15px;
+    padding: 0.7rem 0.75rem 0.7rem 2.25rem;
+  }
+
+  .modal-panel {
+    width: calc(100% - 2rem);
+    max-width: calc(100% - 2rem);
+  }
+
+  .modal-header {
+    padding: 1rem 1.25rem 0.65rem 1.25rem;
+  }
+
+  .modal-title {
+    font-size: 18px;
+  }
+}
+
+/* ============================================
+   RESPONSIVE - MOBILE (max-width: 480px)
+   ============================================ */
+
+@media (max-width: 480px) {
+  .tasks-page {
+    padding: 1.25rem 0.75rem;
+  }
+
+  .tasks-banner {
+    font-size: 16px;
+    padding: 0.45rem 0.75rem;
+  }
+
+  .tasks-header {
+    margin-bottom: 1rem;
+  }
+
+  .tasks-title {
+    font-size: 24px;
+  }
+
+  .tasks-count {
+    font-size: 13px;
+  }
+
+  .btn-news {
+    font-size: 14px;
+    padding: 0.75rem 0.85rem;
+  }
+
+  .tasks-toolbar {
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+  }
+
+  .filter-tabs {
+    gap: 0.35rem;
+  }
+
+  .filter-btn {
+    padding: 0.55rem 0.8rem;
+    font-size: 12px;
+  }
+
+  .search-input {
+    padding: 0.65rem 0.65rem 0.65rem 2.1rem;
+  }
+
+  .search-icon {
+    left: 0.65rem;
+    font-size: 14px;
+  }
+
+  .tasks-empty {
+    padding: 2.5rem 0.75rem;
+  }
+
+  .tasks-empty-icon {
+    font-size: 42px;
+  }
+
+  .tasks-empty p {
+    font-size: 16px;
+  }
+
+  .modal-panel {
+    width: calc(100% - 1rem);
+    max-width: calc(100% - 1rem);
+    max-height: 92vh;
+  }
+
+  .modal-header {
+    padding: 0.85rem 1rem 0.6rem 1rem;
+  }
+
+  .modal-title {
+    font-size: 17px;
+  }
+}
+
+/* ============================================
+   RESPONSIVE - PETIT MOBILE (max-width: 360px)
+   ============================================ */
+
+@media (max-width: 360px) {
+  .tasks-title {
+    font-size: 22px;
+  }
+
+  .filter-btn {
+    font-size: 11px;
+    padding: 0.5rem 0.7rem;
+  }
+
+  .modal-panel {
+    width: calc(100% - 1rem);
+    max-width: calc(100% - 1rem);
+    max-height: 95vh;
+    border-radius: 8px;
+  }
+}
+
+/* ============================================
+   RESPONSIVE - PETIT ÉCRAN (max-width: 640px)
+   ============================================ */
+
+@media (max-width: 640px) {
+  .tasks-page {
+    padding: 1.5rem 0.75rem;
+  }
+
+  .tasks-banner {
+    font-size: 16px;
+    padding: 0.5rem 0.75rem;
+  }
+
+  .tasks-title {
+    font-size: 26px;
+  }
+
+  .tasks-count {
+    font-size: 14px;
+  }
+
+  .tasks-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .btn-news {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .tasks-toolbar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .filter-tabs {
+    width: 100%;
+    flex-wrap: wrap;
+  }
+
+  .filter-btn {
+    font-size: 13px;
+    padding: 0.45rem 0.9rem;
+  }
+
+  .search-wrapper {
+    max-width: 100%;
+    width: 100%;
+  }
+
+  .modal-panel {
+    max-width: 95vw;
+  }
+}
+
+@media (max-width: 480px) {
+  .tasks-page {
+    padding: 1rem 0.5rem;
+  }
+
+  .tasks-title {
+    font-size: 24px;
+  }
+
+  .filter-tabs {
+    gap: 0.35rem;
+  }
+
+  .filter-btn {
+    font-size: 12px;
+    padding: 0.4rem 0.75rem;
+  }
+}

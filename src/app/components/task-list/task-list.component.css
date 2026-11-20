@@ -1,0 +1,403 @@
+/* ============================================
+   GRILLE DE TÂCHES
+   ============================================ */
+
+/* Grille responsive avec colonnes auto-remplies (min 280px par carte) */
+.task-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.25rem;
+}
+
+/* ============================================
+   CARTE DE TÂCHE
+   ============================================ */
+
+/* Carte de tâche avec ombre et transition au hover */
+.task-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1.25rem;
+  border: 1px solid rgba(16, 32, 58, 0.07);
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 4px 16px rgba(16, 32, 58, 0.07);
+  transition:
+    box-shadow 0.2s,
+    transform 0.2s;
+}
+
+/* Effet de lévitation au hover */
+.task-card:hover {
+  box-shadow: 0 8px 24px rgba(16, 32, 58, 0.12);
+  transform: translateY(-2px);
+}
+
+/* Carte de tâche terminée (fond bleu très clair, opacité réduite) */
+.task-done {
+  background: #f7f9ff;
+  opacity: 0.68;
+}
+
+/* ============================================
+   HAUT DE CARTE (CHECKBOX + BADGES)
+   ============================================ */
+
+/* Conteneur du haut de la carte (checkbox à gauche, badges à droite) */
+.task-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+/* ============================================
+   CHECKBOX PERSONNALISÉE
+   ============================================ */
+
+/* Label de la checkbox (conteneur cliquable) */
+.task-checkbox-label {
+  position: relative;
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  cursor: pointer;
+}
+
+/* Input checkbox natif masqué */
+.task-checkbox {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+/* Checkbox personnalisée (carré avec bordure bleue) */
+.checkbox-custom {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border: 2px solid #004ce8;
+  border-radius: 6px;
+  background: #fff;
+  transition:
+    background 0.15s,
+    border-color 0.15s;
+}
+
+/* Checkbox cochée : fond bleu */
+.task-checkbox:checked + .checkbox-custom {
+  border-color: #004ce8;
+  background: #004ce8;
+}
+
+/* Icone de coche blanche (pseudo-élément) */
+.task-checkbox:checked + .checkbox-custom::after {
+  content: '';
+  display: block;
+  width: 5px;
+  height: 10px;
+  border-right: 2.5px solid #fff;
+  border-bottom: 2.5px solid #fff;
+  transform: rotate(45deg) translate(-1px, -1px);
+}
+
+/* ============================================
+   BADGES DE PRIORITÉ ET STATUT
+   ============================================ */
+
+/* Conteneur des badges (alignés à droite) */
+.task-badges {
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+/* Styles communs pour les badges */
+.badge-priority,
+.badge-status {
+  padding: 0.2rem 0.6rem;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: capitalize;
+}
+
+/* Badge priorité basse (vert) */
+.priority-basse {
+  color: #1a7a42;
+  background: #d4f5e2;
+}
+
+/* Badge priorité moyenne (orange) */
+.priority-moyenne {
+  color: #8a5a00;
+  background: #fff0d4;
+}
+
+/* Badge priorité haute (rouge) */
+.priority-haute {
+  color: #c0392b;
+  background: #fde8e8;
+}
+
+/* Badge statut par défaut (bleu) */
+.badge-status {
+  color: #233251;
+  background: #cadbff;
+}
+
+/* Badge statut terminé (vert) */
+.status-done {
+  color: #1a7a42;
+  background: #d4f5e2;
+}
+
+/* ============================================
+   CORPS DE LA CARTE (TITRE + DESCRIPTION)
+   ============================================ */
+
+/* Conteneur du corps de la carte */
+.task-card-body {
+  flex: 1;
+}
+
+/* Titre de la tâche */
+.task-title {
+  margin: 0 0 0.4rem 0;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: #233251;
+}
+
+/* Titre de tâche terminée (barré, couleur bleue) */
+.task-title-done {
+  text-decoration: line-through;
+  color: #577ecd;
+}
+
+/* Description de la tâche (tronquée à 2 lignes max) */
+.task-desc {
+  display: -webkit-box;
+  -webkit-line-clamp: 2; /* Limite à 2 lignes */
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #577ecd;
+  overflow: hidden;
+}
+
+/* ============================================
+   PIED DE CARTE (DATE + ACTIONS)
+   ============================================ */
+
+/* Conteneur du pied de la carte (date à gauche, actions à droite) */
+.task-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 0.6rem;
+  border-top: 1px solid rgba(16, 32, 58, 0.06); /* Bordure de séparation */
+}
+
+/* Date limite avec icône calendrier */
+.task-date {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 12px;
+  color: #577ecd;
+}
+
+/* ============================================
+   ACTIONS (BOUTONS MODIFIER ET SUPPRIMER)
+   ============================================ */
+
+/* Conteneur des boutons d'action */
+.task-actions {
+  display: flex;
+  gap: 0.4rem;
+}
+
+/* Boutons icônes (modifier et supprimer) */
+.btn-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 8px;
+  font-size: 13px;
+  transition:
+    background 0.15s,
+    color 0.15s;
+  cursor: pointer;
+}
+
+/* Bouton Modifier (bleu) */
+.btn-edit {
+  color: #004ce8;
+  background: #cadbff;
+}
+
+/* Hover du bouton Modifier (inversion des couleurs) */
+.btn-edit:hover {
+  color: #fff;
+  background: #004ce8;
+}
+
+/* Bouton Supprimer (rouge) */
+.btn-delete {
+  color: #c0392b;
+  background: #fde8e8;
+}
+
+/* Hover du bouton Supprimer (inversion des couleurs) */
+.btn-delete:hover {
+  color: #fff;
+  background: #c0392b;
+}
+
+/* ============================================
+   RESPONSIVE - TABLETTE (max-width: 768px)
+   ============================================ */
+
+@media (max-width: 768px) {
+  /* Grille à 1 colonne sur tablette */
+  .task-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  /* Réduction du padding des cartes */
+  .task-card {
+    padding: 1.1rem;
+  }
+
+  /* Augmentation de la zone cliquable de la checkbox */
+  .task-checkbox-label {
+    padding: 0.25rem;
+  }
+
+  /* Checkbox plus grande pour faciliter le touch */
+  .checkbox-custom {
+    width: 24px;
+    height: 24px;
+  }
+
+  /* Ajustement de la taille de la coche */
+  .task-checkbox:checked + .checkbox-custom::after {
+    width: 6px;
+    height: 11px;
+  }
+
+  /* Boutons icônes plus grands pour le touch */
+  .btn-icon {
+    width: 36px;
+    height: 36px;
+    font-size: 14px;
+  }
+
+  /* Badges légèrement plus grands */
+  .badge-priority,
+  .badge-status {
+    font-size: 12px;
+    padding: 0.25rem 0.7rem;
+  }
+}
+
+/* ============================================
+   RESPONSIVE - MOBILE (max-width: 480px)
+   ============================================ */
+
+@media (max-width: 480px) {
+  /* Réduction de l'espacement entre les cartes */
+  .task-grid {
+    gap: 0.85rem;
+  }
+
+  /* Réduction du padding et gap des cartes */
+  .task-card {
+    padding: 1rem;
+    gap: 0.65rem;
+  }
+
+  /* Réduction du gap dans le haut de carte */
+  .task-card-top {
+    gap: 0.6rem;
+  }
+
+  /* Réduction de la taille du titre */
+  .task-title {
+    font-size: 15px;
+    margin-bottom: 0.3rem;
+  }
+
+  /* Ajustement de la description */
+  .task-desc {
+    font-size: 13px;
+    line-height: 1.4;
+  }
+
+  /* Réduction de la taille de la date */
+  .task-date {
+    font-size: 11px;
+    gap: 0.25rem;
+  }
+
+  /* Réduction de l'espacement entre les boutons d'action */
+  .task-actions {
+    gap: 0.3rem;
+  }
+
+  /* Pied de carte avec retour à la ligne si nécessaire */
+  .task-card-footer {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    padding-top: 0.5rem;
+  }
+}
+
+/* ============================================
+   RESPONSIVE - PETIT MOBILE (max-width: 360px)
+   ============================================ */
+
+@media (max-width: 360px) {
+  /* Padding minimal pour très petits écrans */
+  .task-card {
+    padding: 0.85rem;
+  }
+
+  /* Réduction supplémentaire de la taille du titre */
+  .task-title {
+    font-size: 14px;
+  }
+
+  /* Réduction de la taille de la description */
+  .task-desc {
+    font-size: 12px;
+  }
+
+  /* Badges encore plus compacts */
+  .badge-priority,
+  .badge-status {
+    font-size: 10px;
+    padding: 0.2rem 0.55rem;
+  }
+
+  /* Boutons icônes légèrement réduits */
+  .btn-icon {
+    width: 34px;
+    height: 34px;
+    font-size: 13px;
+  }
+}

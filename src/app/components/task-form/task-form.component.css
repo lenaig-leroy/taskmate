@@ -1,0 +1,253 @@
+/* ============================================
+   FORMULAIRE CONTENEUR
+   ============================================ */
+
+/* Conteneur principal du formulaire de tâche */
+.task-form {
+  padding: 1.25rem 1.5rem 1.5rem 1.5rem;
+}
+
+/* ============================================
+   CHAMPS DE FORMULAIRE
+   ============================================ */
+
+/* Conteneur pour chaque champ (label + input/select/textarea) */
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin-bottom: 1rem;
+}
+
+/* ============================================
+   LABELS ET CHAMPS OBLIGATOIRES
+   ============================================ */
+
+/* Labels des champs de formulaire */
+.form-field label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #233251;
+}
+
+/* Astérisque rouge pour les champs obligatoires */
+.required {
+  color: #d9534f;
+}
+
+/* ============================================
+   INPUTS ET CONTROLES DE FORMULAIRE
+   ============================================ */
+
+/* Styles communs pour tous les inputs, selects et textareas */
+.form-field input,
+.form-field textarea,
+.form-field select {
+  width: 100%;
+  padding: 0.7rem 0.75rem;
+  border: 1px solid rgba(16, 32, 58, 0.12);
+  border-radius: 8px;
+  box-sizing: border-box;
+  font-size: 14px;
+  color: #233251;
+  background-color: #cadbff;
+}
+
+/* Couleur des placeholders */
+.form-field input::placeholder,
+.form-field textarea::placeholder {
+  color: #577ecd;
+  opacity: 1;
+}
+
+/* Zone de texte (description) avec hauteur minimale et redimensionnable verticalement */
+.form-field textarea {
+  min-height: 80px;
+  resize: vertical;
+}
+
+/* ============================================
+   LIGNE DE FORMULAIRE (2 CHAMPS CÔTE À CÔTE)
+   ============================================ */
+
+/* Conteneur pour aligner 2 champs horizontalement (statut + priorité) */
+.form-row {
+  display: flex;
+  gap: 1rem;
+}
+
+/* Champs dans une ligne prennent une largeur égale */
+.form-row .form-field {
+  flex: 1;
+}
+
+/* ============================================
+   MESSAGES D'ERREUR
+   ============================================ */
+
+/* Message d'erreur de validation (ex: "Le titre est obligatoire") */
+.form-error {
+  margin: 0 0 0.75rem 0;
+  font-size: 13px;
+  color: #d9534f;
+}
+
+/* ============================================
+   ACTIONS ET BOUTONS
+   ============================================ */
+
+/* Conteneur des boutons Annuler et Créer/Enregistrer */
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+
+/* Bouton Annuler (transparent avec bordure) */
+.btn-cancel {
+  padding: 0.7rem 1.25rem;
+  border: 1.5px solid rgba(16, 32, 58, 0.12);
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #577ecd;
+  background: transparent;
+  transition: background 0.15s;
+  cursor: pointer;
+}
+
+/* Hover du bouton Annuler (fond bleu très clair) */
+.btn-cancel:hover {
+  background-color: #f0f4ff;
+}
+
+/* Bouton Créer/Enregistrer (bleu primaire) */
+.btn-submit {
+  padding: 0.7rem 1.25rem;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #fff;
+  background-color: #004ce8; /* Bleu primaire */
+  cursor: pointer;
+}
+
+/* Hover du bouton Créer/Enregistrer (bleu plus foncé) */
+.btn-submit:hover {
+  background-color: #003bb5;
+}
+
+/* ============================================
+   RESPONSIVE - TABLETTE (max-width: 768px)
+   ============================================ */
+
+@media (max-width: 768px) {
+  /* Réduction du padding du formulaire */
+  .task-form {
+    padding: 1.1rem 1.25rem 1.25rem 1.25rem;
+  }
+
+  /* form-row passe en colonne (statut et priorité empilés) */
+  .form-row {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  /* Augmentation de la taille des inputs pour faciliter la saisie tactile */
+  .form-field input,
+  .form-field textarea,
+  .form-field select {
+    padding: 0.75rem;
+    font-size: 15px;
+  }
+
+  .form-field label {
+    font-size: 14px;
+  }
+
+  /* Boutons empilés verticalement (submit en premier, cancel en second) */
+  .form-actions {
+    flex-direction: column-reverse;
+    gap: 0.65rem;
+    margin-top: 0.75rem;
+  }
+
+  /* Boutons pleine largeur sur tablette */
+  .btn-cancel,
+  .btn-submit {
+    width: 100%;
+    padding: 0.8rem 1rem;
+    font-size: 15px;
+  }
+}
+
+/* ============================================
+   RESPONSIVE - MOBILE (max-width: 480px)
+   ============================================ */
+
+@media (max-width: 480px) {
+  /* Réduction supplémentaire du padding */
+  .task-form {
+    padding: 1rem;
+  }
+
+  /* Réduction de l'espacement entre les champs */
+  .form-field {
+    margin-bottom: 0.85rem;
+  }
+
+  /* Réduction du padding des inputs */
+  .form-field input,
+  .form-field textarea,
+  .form-field select {
+    padding: 0.7rem;
+  }
+
+  /* Réduction de la hauteur minimale du textarea */
+  .form-field textarea {
+    min-height: 70px;
+  }
+
+  /* Réduction de la taille du message d'erreur */
+  .form-error {
+    font-size: 12px;
+    margin-bottom: 0.65rem;
+  }
+
+  /* Réduction de l'espacement entre les boutons */
+  .form-actions {
+    gap: 0.6rem;
+  }
+
+  /* Réduction de la taille des boutons */
+  .btn-cancel,
+  .btn-submit {
+    padding: 0.75rem 0.85rem;
+    font-size: 14px;
+  }
+}
+
+/* ============================================
+   RESPONSIVE - PETIT MOBILE (max-width: 360px)
+   ============================================ */
+
+@media (max-width: 360px) {
+  /* Padding minimal pour très petits écrans */
+  .task-form {
+    padding: 0.85rem;
+  }
+
+  /* Réduction de la taille des labels */
+  .form-field label {
+    font-size: 13px;
+  }
+
+  /* Réduction de la taille de police des inputs */
+  .form-field input,
+  .form-field textarea,
+  .form-field select {
+    font-size: 14px;
+  }
+}

@@ -1,59 +1,83 @@
-# ProjetGestionnaireDeTaches
+# TaskMate
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 20.3.1.
+Application web de gestion de tâches avec authentification.
 
-## Development server
+**Stack :** Angular 20 + Node.js/Express + PostgreSQL
 
-To start a local development server, run:
+## Installation
 
+### Prérequis
+- **Node.js** 18+ ([télécharger](https://nodejs.org/))
+- **PostgreSQL** 12+ ([télécharger](https://www.postgresql.org/download/))
+- **Angular CLI** 20+ : `npm install -g @angular/cli`
+
+### Backend
+
+**Backend**
 ```bash
-ng serve
+cd backend
+cp .env.example .env
+# Éditer .env avec vos identifiants PostgreSQL
+npm install
+npm run db:setup
+npm run db:seed
+npm start              # http://localhost:3000
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
-
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+### Frontend
 
 ```bash
-ng generate component component-name
+npm install
+npm start              # http://localhost:4200
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+## Comptes de test
 
+| Email             | Mot de passe |
+|-------------------|--------------|
+| alice@example.com | secret       |
+| bob@example.com   | secret       |
+
+## Commandes
+
+### Backend
 ```bash
-ng generate --help
+npm start              # Démarrer le serveur
+npm run dev            # Mode développement (nodemon)
+npm run db:setup       # Créer la base de données
+npm run db:seed        # Insérer les données de test
+npm run db:reset       # Réinitialiser la base
+npm run db:view        # Afficher le contenu
 ```
 
-## Building
-
-To build the project run:
-
+### Frontend
 ```bash
-ng build
+npm start              # Démarrer Angular
+npm run build          # Build de production
+npm run lint           # Vérifier le code
+npm run format         # Formater le code
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+## Structure
 
-## Running unit tests
-
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
-
-```bash
-ng test
+```
+backend/               # API REST Node.js/Express
+  ├── config/          # Configuration
+  ├── controllers/     # Logique des routes
+  ├── database/        # Scripts BDD
+  ├── middlewares/     # Auth, validation, errors
+  ├── models/          # Sequelize (User, Task)
+  ├── routes/          # Routes API
+  ├── services/        # Logique métier
+  └── server.js
+src/                   # Application Angular
+  └── app/
+      ├── auth/        # Authentification
+      ├── components/  # Composants
+      ├── services/    # Services
+      └── models/      # Interfaces TypeScript
 ```
 
-## Running end-to-end tests
+## Documentation technique
 
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+Voir [NOTE_TECHNIQUE.md](NOTE_TECHNIQUE.md) pour l'architecture détaillée.

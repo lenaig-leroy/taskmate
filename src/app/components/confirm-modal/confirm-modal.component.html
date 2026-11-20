@@ -1,0 +1,46 @@
+<!-- Modale de confirmation réutilisable -->
+
+<!-- Overlay semi-transparent cliquable pour fermer la modale -->
+<div class="modal-overlay" (click)="onCancel()"></div>
+
+<!-- Panneau modal centré -->
+<div class="modal-panel modal-confirm">
+  <!-- En-tête avec titre dynamique et bouton fermer -->
+  <div class="modal-header">
+    <!-- Titre avec icône d'avertissement (triangle exclamation) -->
+    <h3 class="modal-title"><i class="fa-solid fa-triangle-exclamation"></i> {{ title }}</h3>
+    <!-- Bouton fermer (X) qui émet l'événement cancel -->
+    <button class="modal-close" (click)="onCancel()" aria-label="Fermer">
+      <i class="fa-solid fa-xmark"></i>
+    </button>
+  </div>
+
+  <!-- Corps de la modale avec message de confirmation -->
+  <div class="modal-body">
+    <!-- Message principal (ex: "Êtes-vous sûr de vouloir supprimer cette tâche ?") -->
+    <p class="confirm-message">{{ message }}</p>
+
+    <!-- Nom de l'élément concerné (affiché conditionnellement si fourni) -->
+    @if (itemName) {
+      <p class="confirm-item-name">{{ itemName }}</p>
+    }
+
+    <!-- Texte d'avertissement (ex: "Cette action est irréversible") -->
+    <p class="confirm-warning">{{ warningText }}</p>
+  </div>
+
+  <!-- Zone des boutons d'action -->
+  <div class="modal-actions">
+    <!-- Bouton Annuler (émet l'événement cancel) -->
+    <button class="btn-cancel" (click)="onCancel()">
+      {{ cancelText }}
+    </button>
+
+    <!-- Bouton Confirmer (classe dynamique selon isDanger: rouge ou bleu) -->
+    <!-- Émet l'événement confirm au click -->
+    <button [class]="isDanger ? 'btn-danger' : 'btn-confirm'" (click)="onConfirm()">
+      <!-- Icône dynamique (ex: fa-trash pour suppression, fa-check pour confirmation) -->
+      <i [class]="'fa-solid ' + confirmIcon"></i> {{ confirmText }}
+    </button>
+  </div>
+</div>
