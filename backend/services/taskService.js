@@ -5,19 +5,17 @@ const { Task } = require('../models');
 
 class TaskService {
   // Récupère toutes les tâches d'un utilisateur
-  async getUserTasks(user_id) {
+  async getUserTasks(userId) {
     return Task.findAll({
-      where: { user_id },
+      where: { user_id: userId },
       order: [['createdAt', 'DESC']],
-      include: [{ association: 'user' }],
     });
   }
 
-  // Récupère une tâche par ID (vérifie userId) et charge aussi l'utilisateur associé (cascade)
+  // Récupère une tâche par ID, uniquement si elle appartient à l'utilisateur
   async getTaskById(taskId, userId) {
     return Task.findOne({
       where: { id: taskId, user_id: userId },
-      include: [{ association: 'user' }],
     });
   }
 
@@ -25,7 +23,7 @@ class TaskService {
   async createTask(userId, taskData) {
     const { title, description, status, priority, dueDate } = taskData;
     return Task.create({
-      userId,
+      user_id: userId,
       title,
       description: description || '',
       status: status || 'à faire',
@@ -43,6 +41,8 @@ class TaskService {
     fields.forEach((field) => {
       if (updateData[field] !== undefined) task[field] = updateData[field];
     });
+    // Une date vide envoyée par le formulaire signifie « pas de date limite »
+    if (task.dueDate === '') task.dueDate = null;
 
     await task.save();
     return task;

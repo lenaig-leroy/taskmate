@@ -1,16 +1,16 @@
 // Serveur Express - API REST gestionnaire de tâches
 
+// Chargement des variables d'environnement depuis .env (avant tout le reste)
+require('dotenv').config();
+require('./config/env').checkEnv();
+
 const express = require('express');
 const cors = require('cors');
-const dotenv = require('dotenv');
 const { testConnection } = require('./config/database');
 const { syncDatabase } = require('./models');
 const authRoutes = require('./routes/auth');
 const taskRoutes = require('./routes/tasks');
 const { errorHandler, notFoundHandler } = require('./middlewares/errorHandler');
-
-// Chargement des variables d'environnement depuis .env
-dotenv.config();
 
 const app = express();
 const PORT = process.env.PORT || 3000;

@@ -56,7 +56,7 @@ const createTaskValidation = [
   body('description').optional().trim(),
   body('status').optional().isIn(['à faire', 'faite']).withMessage('Statut invalide'),
   body('priority').optional().isIn(['basse', 'moyenne', 'haute']).withMessage('Priorité invalide'),
-  body('dueDate').optional().isISO8601().withMessage('Date invalide'),
+  body('dueDate').optional({ values: 'falsy' }).isISO8601().withMessage('Date invalide'),
   validate,
 ];
 
@@ -72,7 +72,7 @@ const updateTaskValidation = [
   body('description').optional().trim(),
   body('status').optional().isIn(['à faire', 'faite']).withMessage('Statut invalide'),
   body('priority').optional().isIn(['basse', 'moyenne', 'haute']).withMessage('Priorité invalide'),
-  body('dueDate').optional().isISO8601().withMessage('Date invalide'),
+  body('dueDate').optional({ values: 'falsy' }).isISO8601().withMessage('Date invalide'),
   validate,
 ];
 

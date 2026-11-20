@@ -18,13 +18,7 @@ Task.belongsTo(User, {
 });
 
 // Fonction utilitaire pour synchroniser la BDD
-const syncDatabase = async (force = false) => {
-  try {
-    await sequelize.sync({ force });
-  } catch (error) {
-    throw error;
-  }
-};
+const syncDatabase = (force = false) => sequelize.sync({ force });
 
 module.exports = {
   sequelize,

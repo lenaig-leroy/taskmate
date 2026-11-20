@@ -49,4 +49,11 @@ const User = sequelize.define(
   }
 );
 
+// Garde-fou : le mot de passe haché n'est jamais inclus dans les réponses JSON de l'API
+User.prototype.toJSON = function () {
+  const values = { ...this.get() };
+  delete values.password;
+  return values;
+};
+
 module.exports = User;

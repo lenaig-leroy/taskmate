@@ -6,9 +6,6 @@ const authService = require('../services/authService');
 const register = async (req, res, next) => {
   try {
     const { username, email, password } = req.body;
-    const existingUser = await authService.findUserByEmail(email);
-    if (existingUser) return res.status(409).json({ error: 'Email déjà utilisé' });
-
     const user = await authService.createUser(username, email, password);
     const token = authService.generateToken(user);
 
@@ -58,8 +55,10 @@ const changePassword = async (req, res, next) => {
 
     const user = await authService.updatePassword(req.user.id, oldPassword, newPassword);
 
+    // 400 et non 401 : l'utilisateur est bien authentifié, c'est la saisie qui est fausse
+    // (un 401 déclencherait la déconnexion automatique côté frontend)
     if (!user) {
-      return res.status(401).json({ error: 'Ancien mot de passe incorrect' });
+      return res.status(400).json({ error: 'Ancien mot de passe incorrect' });
     }
 
     res.json({ message: 'Mot de passe modifié avec succès' });
@@ -81,9 +80,6 @@ const updateProfile = async (req, res, next) => {
 
     res.json({ message: 'Profil mis à jour avec succès', user });
   } catch (error) {
-    if (error.message === 'Email déjà utilisé') {
-      return res.status(409).json({ error: error.message });
-    }
     next(error);
   }
 };

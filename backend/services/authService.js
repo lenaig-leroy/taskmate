@@ -4,6 +4,9 @@ const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
 const { User } = require('../models');
 
+// Erreur HTTP 409 Conflict : l'errorHandler utilise statusCode et message
+const conflict = (message) => Object.assign(new Error(message), { statusCode: 409 });
+
 class AuthService {
   // Génère un token JWT
   generateToken(user) {
@@ -27,7 +30,20 @@ class AuthService {
   // Crée un nouvel utilisateur avec mot de passe hashé
   async createUser(username, email, password) {
     const hashedPassword = await this.hashPassword(password);
+    await this.assertAvailable(username, email);
     return User.create({ username, email, password: hashedPassword });
+  }
+
+  // Vérifie que l'email et le nom d'utilisateur ne sont pas pris par un autre compte.
+  // Lève une erreur 409 (traitée par l'errorHandler) avec un message précis.
+  async assertAvailable(username, email, currentUserId = null) {
+    const takenBy = async (where) => {
+      const user = await User.findOne({ where });
+      return user && user.id !== currentUserId;
+    };
+
+    if (await takenBy({ email })) throw conflict('Email déjà utilisé');
+    if (await takenBy({ username })) throw conflict("Nom d'utilisateur déjà utilisé");
   }
 
   // Recherche un utilisateur par email
@@ -35,11 +51,10 @@ class AuthService {
     return User.findOne({ where: { email } });
   }
 
-  // Recherche un utilisateur par ID avec ses tâches associées (cascade)
+  // Recherche un utilisateur par ID (sans le mot de passe)
   async findUserById(id) {
     return User.findByPk(id, {
       attributes: { exclude: ['password'] },
-      include: [{ association: 'tasks' }],
     });
   }
 
@@ -68,11 +83,7 @@ class AuthService {
     const user = await User.findByPk(userId);
     if (!user) return null;
 
-    const existingUser = await User.findOne({ where: { email } });
-    if (existingUser && existingUser.id !== userId) {
-      throw new Error('Email déjà utilisé');
-    }
-
+    await this.assertAvailable(username, email, userId);
     await user.update({ username, email });
     return { id: user.id, username: user.username, email: user.email };
   }
