@@ -1,38 +1,26 @@
 // Initialisation BDD avec données de test
-// N'écrase PAS les données existantes
+// Crée les tables si besoin. N'écrase PAS les données existantes.
 // Usage: npm run db:seed
 
-const { sequelize, Task } = require('../../models');
-const authService = require('../../services/authService');
-const { sampleTasks } = require('./fixtures');
+const { sequelize, User, syncDatabase } = require('../../models');
+const { sampleUsers, insertSampleData } = require('./fixtures');
 
 (async () => {
   try {
     await sequelize.authenticate();
+    await syncDatabase(false); // Crée les tables manquantes, sans toucher aux données
 
-    // Création de 2 users (alice/bob, mdp: secret)
-    const user1 = await authService.createUser('alice', 'alice@example.com', 'secret');
-    const user2 = await authService.createUser('bob', 'bob@example.com', 'secret');
-
-    // Association des tâches aux utilisateurs
-    const tasksWithUsers = [
-      { userId: user1.id, ...sampleTasks[0] },
-      { userId: user1.id, ...sampleTasks[1] },
-      { userId: user1.id, ...sampleTasks[2] },
-      { userId: user2.id, ...sampleTasks[3] },
-      { userId: user2.id, ...sampleTasks[4] },
-    ];
-
-    await Task.bulkCreate(tasksWithUsers);
-
-    console.log('Données insérées');
-  } catch (error) {
-    // Gestion des doublons (email unique)
-    if (error.name === 'SequelizeUniqueConstraintError') {
-      console.log('Données déjà existantes');
-    } else {
-      console.error('Erreur:', error.message);
+    const alreadySeeded = await User.findOne({ where: { email: sampleUsers[0].email } });
+    if (alreadySeeded) {
+      console.log('Données de test déjà présentes, rien à faire');
+      return;
     }
+
+    const { users, tasks } = await insertSampleData();
+    console.log(`Données insérées : ${users} utilisateurs et ${tasks} tâches`);
+  } catch (error) {
+    console.error('Erreur:', error.message);
+    process.exitCode = 1;
   } finally {
     await sequelize.close();
   }

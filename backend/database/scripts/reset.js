@@ -1,39 +1,22 @@
-// Réinitialisation complète de la BDD
+// Réinitialisation complète de la BDD : supprime et recrée les tables, puis insère les données de test
 // Usage: npm run db:reset
 
-const { sequelize, Task, User } = require('../../models');
-const authService = require('../../services/authService');
-const { sampleTasks } = require('./fixtures');
+const { sequelize, syncDatabase } = require('../../models');
+const { insertSampleData } = require('./fixtures');
 
 (async () => {
   try {
     await sequelize.authenticate();
 
-    // Suppression de toutes les tâches et utilisateurs
-    await Task.destroy({ where: {}, truncate: true, cascade: true });
-    await User.destroy({ where: {}, truncate: true, cascade: true });
-
+    // force = true : supprime puis recrée les tables (et les types ENUM) d'après les modèles
+    await syncDatabase(true);
     console.log('Base de données vidée');
 
-    // Création de 2 users (alice/bob, mdp: secret)
-    const user1 = await authService.createUser('alice', 'alice@example.com', 'secret');
-    const user2 = await authService.createUser('bob', 'bob@example.com', 'secret');
-
-    // Association des tâches aux utilisateurs
-    const tasksWithUsers = [
-      { userId: user1.id, ...sampleTasks[0] },
-      { userId: user1.id, ...sampleTasks[1] },
-      { userId: user1.id, ...sampleTasks[2] },
-      { userId: user2.id, ...sampleTasks[3] },
-      { userId: user2.id, ...sampleTasks[4] },
-    ];
-
-    await Task.bulkCreate(tasksWithUsers);
-
-    console.log('Données réinitialisées avec succès');
-    console.log('2 utilisateurs et 5 tâches créés');
+    const { users, tasks } = await insertSampleData();
+    console.log(`Données réinitialisées : ${users} utilisateurs et ${tasks} tâches`);
   } catch (error) {
     console.error('Erreur:', error.message);
+    process.exitCode = 1;
   } finally {
     await sequelize.close();
   }
