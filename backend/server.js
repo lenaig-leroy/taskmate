@@ -1,7 +1,6 @@
 // Serveur Express - API REST gestionnaire de tâches
 
-// Chargement des variables d'environnement depuis .env (avant tout le reste)
-require('dotenv').config();
+// Chargement et vérification des variables d'environnement (avant tout le reste)
 require('./config/env').checkEnv();
 
 const express = require('express');

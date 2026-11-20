@@ -14,7 +14,17 @@ const errorHandler = (err, req, res, _next) => {
 
   if (err.name === 'TokenExpiredError') return res.status(401).json({ error: 'Token expiré' });
 
-  res.status(err.statusCode || 500).json({ error: err.message || 'Erreur serveur' });
+  // Corps de requête qui n'est pas du JSON valide (levé par express.json())
+  if (err.type === 'entity.parse.failed') return res.status(400).json({ error: 'JSON invalide' });
+
+  // Erreurs volontaires (ex. 409 levé par un service) : le message est destiné au client
+  if (err.statusCode && err.statusCode < 500) {
+    return res.status(err.statusCode).json({ error: err.message });
+  }
+
+  // Erreur inattendue : détails dans les logs serveur, jamais dans la réponse
+  console.error(err);
+  res.status(500).json({ error: 'Erreur serveur' });
 };
 
 // Middleware 404
