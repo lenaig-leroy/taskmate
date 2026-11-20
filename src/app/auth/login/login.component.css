@@ -1,19 +1,13 @@
-/**
- * Styles pour le composant de connexion
- */
+/* ============================================
+   MAIN CONTAINER
+   ============================================ */
 
-/* ========================================
-   Conteneur principal
-   ======================================== */
-
-/* Page d'authentification centrée */
 .auth-page {
   display: flex;
   justify-content: center;
   padding: 1.5rem 1rem;
 }
 
-/* Carte de connexion avec ombre */
 .auth-card {
   width: 100%;
   max-width: 420px;
@@ -24,11 +18,10 @@
   box-shadow: 0 8px 24px rgba(16, 32, 58, 0.06);
 }
 
-/* ========================================
-   Titres et textes
-   ======================================== */
+/* ============================================
+   TITLES AND TEXT
+   ============================================ */
 
-/* Titre principal "Connexion" */
 .auth-title {
   margin: 0 0 0.5rem 0;
   font-size: 22px;
@@ -37,18 +30,16 @@
   color: #233251;
 }
 
-/* Sous-titre */
 .auth-sub {
   margin: 0 0 1rem 0;
   text-align: center;
   color: #577ecd;
 }
 
-/* ========================================
-   Formulaire de connexion
-   ======================================== */
+/* ============================================
+   LOGIN FORM
+   ============================================ */
 
-/* Champs de saisie (email, password) */
 .auth-form input {
   width: 100%;
   padding: 0.75rem;
@@ -60,17 +51,15 @@
   background-color: #cadbff;
 }
 
-/* Placeholder des inputs */
 .auth-form input::placeholder {
   color: #577ecd;
   opacity: 1;
 }
 
-/* ========================================
-   Boutons
-   ======================================== */
+/* ============================================
+   BUTTONS
+   ============================================ */
 
-/* Bouton principal de connexion */
 .btn-news {
   width: 100%;
   padding: 0.75rem 1rem;
@@ -86,23 +75,20 @@
   cursor: pointer;
 }
 
-/* Effet hover avec translation et scaling */
 .btn-news:hover {
   background-color: #ff7a00;
   transform: translateY(-4px) scale(1.03);
 }
 
-/* ========================================
-   Champ mot de passe avec toggle
-   ======================================== */
+/* ============================================
+   PASSWORD FIELD WITH TOGGLE
+   ============================================ */
 
-/* Conteneur du champ mot de passe */
 .pw-field {
   position: relative;
   margin-bottom: 0.75rem;
 }
 
-/* Input mot de passe avec espace pour l'icône */
 .pw-field input {
   width: 100%;
   margin-bottom: 0;
@@ -110,7 +96,6 @@
   box-sizing: border-box;
 }
 
-/* Bouton toggle afficher/masquer le mot de passe */
 .pw-toggle {
   position: absolute;
   top: 50%;
@@ -124,23 +109,20 @@
   cursor: pointer;
 }
 
-/* Icône du toggle (Font Awesome) */
 .pw-toggle i {
   font-size: 1.05rem;
 }
 
-/* ========================================
-   Messages d'erreur
-   ======================================== */
+/* ============================================
+   ERROR MESSAGES
+   ============================================ */
 
-/* Message d'erreur global (authentification échouée) */
 .auth-error {
   margin-top: 0.6rem;
   text-align: center;
   color: #d9534f;
 }
 
-/* Message d'erreur par champ (validation) */
 .field-error {
   margin-top: -0.5rem;
   margin-bottom: 0.5rem;
@@ -152,18 +134,18 @@
   display: block;
 }
 
-/* ========================================
-   Liens (inscription, mot de passe oublié)
-   ======================================== */
+/* ============================================
+   LINKS
+   ============================================ */
 
 .auth-links {
   margin-top: 0.75rem;
   text-align: center;
 }
 
-/* ========================================
-   Responsive - Tablette (768px et moins)
-   ======================================== */
+/* ============================================
+   RESPONSIVE - TABLET (max-width: 768px)
+   ============================================ */
 
 @media (max-width: 768px) {
   .auth-page {
@@ -185,9 +167,9 @@
   }
 }
 
-/* ========================================
-   Responsive - Mobile (480px et moins)
-   ======================================== */
+/* ============================================
+   RESPONSIVE - MOBILE (max-width: 480px)
+   ============================================ */
 
 @media (max-width: 480px) {
   .auth-page {
@@ -229,9 +211,9 @@
   }
 }
 
-/* ========================================
-   Responsive - Petit mobile (360px et moins)
-   ======================================== */
+/* ============================================
+   RESPONSIVE - SMALL MOBILE (max-width: 360px)
+   ============================================ */
 
 @media (max-width: 360px) {
   .auth-page {

@@ -1,14 +1,10 @@
-<!-- Navbar de l'application -->
-
 <nav class="navbar navbar-dark navbar-custom">
   <div class="container d-flex justify-content-between align-items-center">
-    <!-- Logo et nom de marque -->
     <a class="navbar-brand d-flex align-items-center" routerLink="/" (click)="closeMenu()">
       <img src="assets/logo-favicon.svg" alt="Logo TaskMate" class="logo me-3" />
       <span class="brand-title">TaskMate</span>
     </a>
 
-    <!-- Bouton burger sur mobile -->
     <button
       class="navbar-toggler"
       (click)="toggleMenu()"
@@ -18,24 +14,20 @@
       <span class="navbar-toggler-icon"></span>
     </button>
 
-    <!-- Menu utilisateur connecté -->
     @if (auth.isAuthenticated()) {
       <div class="navbar-menu" [class.show]="isMenuOpen">
-        <!-- Liens de navigation -->
         <a routerLink="/" class="nav-link text-white" (click)="closeMenu()">Accueil</a>
         <a routerLink="/tasks" class="nav-link text-white" (click)="closeMenu()">Mes tâches</a>
         <a routerLink="/profile" class="nav-link text-white" (click)="closeMenu()">Mon profil</a>
-        <!-- Bouton de déconnexion -->
+
         <button class="btn btn-sm btn-auth btn-logout" (click)="logout()">Déconnexion</button>
       </div>
     }
 
-    <!-- Menu utilisateur non connecté -->
     @if (!auth.isAuthenticated()) {
       <div class="navbar-menu" [class.show]="isMenuOpen">
-        <!-- Bouton Se connecter -->
         <a routerLink="/login" class="btn btn-sm btn-auth" (click)="closeMenu()">Se connecter</a>
-        <!-- Bouton Créer un compte -->
+
         <a routerLink="/register" class="btn btn-sm btn-auth" (click)="closeMenu()"
           >Créer un compte</a
         >

@@ -1,15 +1,9 @@
-<!-- Composant de gestion du profil utilisateur -->
-
-<!-- Conteneur principal centré -->
 <div class="auth-page">
   <div class="auth-card profile-card">
-    <!-- En-tête du profil -->
     <h2 class="auth-title">Mon profil</h2>
     <p class="auth-sub">Gérez vos informations personnelles</p>
 
-    <!-- Formulaire de mise à jour du profil (username, email) -->
     <form class="auth-form" (ngSubmit)="updateProfile()">
-      <!-- Champ nom d'utilisateur avec two-way binding -->
       <input
         type="text"
         [(ngModel)]="username"
@@ -17,31 +11,26 @@
         placeholder="Nom d'utilisateur"
         required
       />
-      <!-- Champ email avec two-way binding -->
+
       <input type="email" [(ngModel)]="email" name="email" placeholder="Email" required />
-      <!-- Bouton de soumission pour mettre à jour le profil -->
+
       <button type="submit" class="btn-news">Mettre à jour le profil</button>
     </form>
 
-    <!-- Section changement de mot de passe (séparateur visuel) -->
     <div class="password-section">
-      <!-- Bouton toggle pour afficher/masquer le formulaire de mot de passe -->
       <button
         type="button"
         class="btn-toggle-password"
         (click)="showPasswordSection = !showPasswordSection"
       >
-        <!-- Icône chevron qui change selon l'état (haut/bas) -->
         <i
           [class]="showPasswordSection ? 'fa-solid fa-chevron-up' : 'fa-solid fa-chevron-down'"
         ></i>
         {{ showPasswordSection ? 'Masquer' : 'Modifier mon mot de passe' }}
       </button>
 
-      <!-- Formulaire de changement de mot de passe (affiché conditionnellement) -->
       @if (showPasswordSection) {
         <form class="auth-form password-form" (ngSubmit)="updatePassword()">
-          <!-- Ancien mot de passe -->
           <div class="pw-field">
             <input
               type="password"
@@ -51,7 +40,7 @@
               required
             />
           </div>
-          <!-- Nouveau mot de passe -->
+
           <div class="pw-field">
             <input
               type="password"
@@ -61,7 +50,7 @@
               required
             />
           </div>
-          <!-- Confirmation du nouveau mot de passe -->
+
           <div class="pw-field">
             <input
               type="password"
@@ -71,17 +60,16 @@
               required
             />
           </div>
-          <!-- Bouton de soumission pour changer le mot de passe -->
+
           <button type="submit" class="btn-news btn-password">Changer le mot de passe</button>
         </form>
       }
     </div>
 
-    <!-- Message de succès (affiché conditionnellement) -->
     @if (message) {
       <p class="auth-success">{{ message }}</p>
     }
-    <!-- Message d'erreur (affiché conditionnellement) -->
+
     @if (error) {
       <p class="auth-error">{{ error }}</p>
     }

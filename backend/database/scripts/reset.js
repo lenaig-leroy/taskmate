@@ -1,5 +1,5 @@
-// Réinitialisation complète de la BDD : supprime et recrée les tables, puis insère les données de test
-// Usage: npm run db:reset
+// npm run db:reset
+// Drops and recreates the tables (and ENUM types) from the models, then inserts the demo data.
 
 const { sequelize, syncDatabase } = require('../../models');
 const { insertSampleData } = require('./fixtures');
@@ -7,15 +7,13 @@ const { insertSampleData } = require('./fixtures');
 (async () => {
   try {
     await sequelize.authenticate();
-
-    // force = true : supprime puis recrée les tables (et les types ENUM) d'après les modèles
     await syncDatabase(true);
-    console.log('Base de données vidée');
+    console.log('Database cleared');
 
     const { users, tasks } = await insertSampleData();
-    console.log(`Données réinitialisées : ${users} utilisateurs et ${tasks} tâches`);
+    console.log(`Database reset: ${users} users and ${tasks} tasks`);
   } catch (error) {
-    console.error('Erreur:', error.message);
+    console.error('Error:', error.message);
     process.exitCode = 1;
   } finally {
     await sequelize.close();

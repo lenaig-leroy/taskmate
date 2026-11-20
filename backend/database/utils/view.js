@@ -1,48 +1,36 @@
-// Visualisation BDD
+// npm run db:view
+// Prints the users and tasks stored in the database.
 
 const { sequelize, User, Task } = require('../../models');
 
-// Récupère et affiche users/tasks
-async function viewData() {
+const PRIORITY_LABELS = { high: '[HIGH]', medium: '[MED] ', low: '[LOW] ' };
+
+(async () => {
   try {
     await sequelize.authenticate();
 
-    // Récupération de tous les utilisateurs
-    const users = await User.findAll({
-      attributes: ['id', 'username', 'email'],
-    });
-
-    console.log('\nUtilisateurs dans la base :');
-    users.forEach((user) => {
+    const users = await User.findAll({ attributes: ['id', 'username', 'email'] });
+    console.log('\nUsers:');
+    for (const user of users) {
       console.log(`   ${user.id}. ${user.username} (${user.email})`);
-    });
+    }
 
-    // Récupération de toutes les tâches avec leurs propriétaires
     const tasks = await Task.findAll({
-      include: [
-        {
-          model: User,
-          as: 'user',
-          attributes: ['username'],
-        },
-      ],
+      include: [{ model: User, as: 'user', attributes: ['username'] }],
     });
+    console.log('\nTasks:');
+    for (const task of tasks) {
+      const status = task.status === 'done' ? '[DONE]' : '[TODO]';
+      console.log(
+        `   ${status} ${PRIORITY_LABELS[task.priority]} "${task.title}" - ${task.user.username}`
+      );
+    }
 
-    console.log('\nTâches dans la base :');
-    tasks.forEach((task) => {
-      // Formatage du statut et de la priorité
-      const status = task.status === 'à faire' ? '[TODO]' : '[DONE]';
-      const priority =
-        task.priority === 'haute' ? '[HIGH]' : task.priority === 'moyenne' ? '[MED]' : '[LOW]';
-      console.log(`   ${status} ${priority} "${task.title}" - ${task.user.username}`);
-    });
-
-    console.log(`\nTotal : ${users.length} utilisateurs, ${tasks.length} tâches\n`);
+    console.log(`\nTotal: ${users.length} users, ${tasks.length} tasks\n`);
   } catch (error) {
-    console.error('Erreur:', error.message);
+    console.error('Error:', error.message);
+    process.exitCode = 1;
   } finally {
     await sequelize.close();
   }
-}
-
-viewData();
+})();

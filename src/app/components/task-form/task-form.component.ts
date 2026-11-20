@@ -1,92 +1,60 @@
-// Formulaire réutilisable pour créer ou éditer une tâche
-// Mode déterminé par taskToEdit (undefined = création)
+// Create or edit a task: edit mode when taskToEdit is set
 
-import { Component, Input, Output, EventEmitter, OnChanges, SimpleChanges } from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, Output, SimpleChanges } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Task } from '../../models/task';
 
+const emptyTask = (): Task => ({
+  title: '',
+  description: '',
+  status: 'todo',
+  priority: 'medium',
+  dueDate: '',
+});
+
 @Component({
   selector: 'app-task-form',
-  standalone: true,
   imports: [FormsModule],
   templateUrl: './task-form.component.html',
   styleUrls: ['./task-form.component.css'],
 })
 export class TaskFormComponent implements OnChanges {
-  // Tâche à éditer (undefined = mode création)
   @Input() taskToEdit?: Task;
-
-  // Erreur renvoyée par l'API (affichée sous le formulaire)
+  /** Error returned by the API, shown under the form */
   @Input() serverError = '';
 
-  // Événement lors de la création d'une tâche
   @Output() taskAdded = new EventEmitter<Task>();
-
-  // Événement lors de la modification d'une tâche
   @Output() taskModified = new EventEmitter<Task>();
-
-  // Événement lors de l'annulation du formulaire
   @Output() cancelForm = new EventEmitter<void>();
 
-  // Objet Task lié au formulaire
-  task: Task = {
-    title: '',
-    description: '',
-    status: 'à faire',
-    priority: 'moyenne',
-    dueDate: '',
-  };
-
-  // Message d'erreur de validation
+  task: Task = emptyTask();
   errorMessage = '';
 
-  // Charge les données de taskToEdit si défini
   ngOnChanges(changes: SimpleChanges) {
-    // Une nouvelle erreur serveur ne doit pas effacer la saisie en cours
+    // A new server error must not wipe out what the user typed
     if (!changes['taskToEdit']) return;
 
-    if (this.taskToEdit) {
-      this.task = { ...this.taskToEdit }; // Copie de l'objet pour éviter la mutation directe
-    } else {
-      this.resetForm();
-    }
+    // Work on a copy: the task shown in the list only changes once the API confirms
+    this.task = this.taskToEdit ? { ...this.taskToEdit } : emptyTask();
   }
 
-  // Soumet le formulaire (création ou édition)
   onSubmit() {
-    // Validation: le titre est obligatoire
-    if (!this.task.title) {
+    if (!this.task.title.trim()) {
       this.errorMessage = 'Le titre est obligatoire';
       return;
     }
-
     this.errorMessage = '';
 
-    // Émission de l'événement approprié selon le mode.
-    // Pas de réinitialisation ici : si l'API échoue, la saisie est conservée.
-    // Le formulaire est recréé à chaque ouverture de la modale.
+    // No reset here: if the API call fails, the input is kept.
+    // The form is recreated every time the modal opens.
     if (this.taskToEdit) {
-      this.taskModified.emit(this.task); // Mode édition
+      this.taskModified.emit(this.task);
     } else {
-      this.taskAdded.emit(this.task); // Mode création
+      this.taskAdded.emit(this.task);
     }
   }
 
-  // Annule le formulaire
   onCancel() {
-    this.resetForm();
-    this.errorMessage = '';
     this.cancelForm.emit();
-  }
-
-  // Réinitialise le formulaire
-  private resetForm() {
-    this.task = {
-      title: '',
-      description: '',
-      status: 'à faire',
-      priority: 'moyenne',
-      dueDate: '',
-    };
   }
 }

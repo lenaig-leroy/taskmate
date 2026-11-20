@@ -1,61 +1,49 @@
-<!-- Liste de tâches en grille responsive -->
-
 <div class="task-grid">
-  <!-- Boucle sur toutes les tâches avec track par id pour optimiser le rendu -->
   @for (task of tasks; track task.id) {
-    <!-- Carte de tâche avec classe .task-done si terminée -->
-    <div class="task-card" [class.task-done]="task.status === 'faite'">
-      <!-- Haut de la carte: checkbox + badges -->
+    <div class="task-card" [class.task-done]="task.status === 'done'">
       <div class="task-card-top">
-        <!-- Checkbox personnalisée pour marquer la tâche comme terminée -->
         <label class="task-checkbox-label" [for]="'chk-' + task.id">
           <input
             [id]="'chk-' + task.id"
             type="checkbox"
             class="task-checkbox"
-            [checked]="task.status === 'faite'"
+            [checked]="task.status === 'done'"
             (change)="onToggle(task)"
           />
           <span class="checkbox-custom"></span>
         </label>
-        <!-- Badges de priorité et statut -->
+
         <div class="task-badges">
-          <!-- Badge priorité (classe dynamique: priority-basse, priority-moyenne, priority-haute) -->
           <span class="badge-priority" [ngClass]="'priority-' + task.priority">{{
             priorityLabels[task.priority]
           }}</span>
-          <!-- Badge statut (classe .status-done si terminé) -->
-          <span class="badge-status" [class.status-done]="task.status === 'faite'">{{
+
+          <span class="badge-status" [class.status-done]="task.status === 'done'">{{
             statusLabels[task.status]
           }}</span>
         </div>
       </div>
 
-      <!-- Corps de la carte: titre + description -->
       <div class="task-card-body">
-        <!-- Titre avec classe .task-title-done si terminé (barré) -->
-        <h3 class="task-title" [class.task-title-done]="task.status === 'faite'">
+        <h3 class="task-title" [class.task-title-done]="task.status === 'done'">
           {{ task.title }}
         </h3>
-        <!-- Description tronquée à 2 lignes -->
+
         <p class="task-desc">{{ task.description }}</p>
       </div>
 
-      <!-- Pied de la carte: date limite + actions -->
       <div class="task-card-footer">
-        <!-- Date limite avec icône calendrier (affichée seulement si définie) -->
         @if (task.dueDate) {
           <span class="task-date">
             <i class="fa-regular fa-calendar"></i> {{ task.dueDate | date: 'dd/MM/yyyy' }}
           </span>
         }
-        <!-- Boutons d'action (modifier et supprimer) -->
+
         <div class="task-actions">
-          <!-- Bouton Modifier -->
           <button class="btn-icon btn-edit" (click)="onEdit(task)" title="Modifier">
             <i class="fa-solid fa-pen"></i>
           </button>
-          <!-- Bouton Supprimer -->
+
           <button class="btn-icon btn-delete" (click)="onDelete(task)" title="Supprimer">
             <i class="fa-solid fa-trash"></i>
           </button>

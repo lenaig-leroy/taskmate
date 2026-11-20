@@ -1,6 +1,5 @@
-// Initialisation BDD avec données de test
-// Crée les tables si besoin. N'écrase PAS les données existantes.
-// Usage: npm run db:seed
+// npm run db:seed
+// Creates the missing tables and inserts the demo data. Never overwrites existing data.
 
 const { sequelize, User, syncDatabase } = require('../../models');
 const { sampleUsers, insertSampleData } = require('./fixtures');
@@ -8,18 +7,18 @@ const { sampleUsers, insertSampleData } = require('./fixtures');
 (async () => {
   try {
     await sequelize.authenticate();
-    await syncDatabase(false); // Crée les tables manquantes, sans toucher aux données
+    await syncDatabase(false);
 
     const alreadySeeded = await User.findOne({ where: { email: sampleUsers[0].email } });
     if (alreadySeeded) {
-      console.log('Données de test déjà présentes, rien à faire');
+      console.log('Demo data already present, nothing to do');
       return;
     }
 
     const { users, tasks } = await insertSampleData();
-    console.log(`Données insérées : ${users} utilisateurs et ${tasks} tâches`);
+    console.log(`Demo data inserted: ${users} users and ${tasks} tasks`);
   } catch (error) {
-    console.error('Erreur:', error.message);
+    console.error('Error:', error.message);
     process.exitCode = 1;
   } finally {
     await sequelize.close();

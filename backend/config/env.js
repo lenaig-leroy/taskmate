@@ -1,20 +1,19 @@
-// Chargement et vérification des variables d'environnement.
-// Tout fichier qui a besoin de process.env importe ce module : .env est chargé une seule fois.
+// Loads .env once (every module that needs process.env requires this file)
+// and checks the configuration when the server starts.
 
-// quiet : dotenv 17+ affiche sinon un message à chaque chargement
+// quiet: since v17, dotenv logs a message every time it loads
 require('dotenv').config({ quiet: true });
 
-// Vérification au démarrage du serveur :
-// mieux vaut refuser de démarrer qu'échouer plus tard, à la première connexion
 const REQUIRED_VARS = ['JWT_SECRET', 'DB_HOST', 'DB_NAME', 'DB_USER'];
-const EXAMPLE_JWT_SECRET = 'votre_secret_jwt_super_secure_a_changer';
+const EXAMPLE_JWT_SECRET = 'replace_with_a_long_random_secret'; // Placeholder from .env.example
 const MIN_JWT_SECRET_LENGTH = 32;
 
+// Better to refuse to start than to fail later, on the first login
 const checkEnv = () => {
   const missing = REQUIRED_VARS.filter((name) => !process.env[name]);
   if (missing.length > 0) {
-    console.error(`Variables d'environnement manquantes : ${missing.join(', ')}`);
-    console.error('Copiez backend/.env.example vers backend/.env et renseignez-les.');
+    console.error(`Missing environment variables: ${missing.join(', ')}`);
+    console.error('Copy backend/.env.example to backend/.env and fill them in.');
     process.exit(1);
   }
 
@@ -24,15 +23,15 @@ const checkEnv = () => {
 
   const reason =
     secret === EXAMPLE_JWT_SECRET
-      ? "JWT_SECRET a encore sa valeur d'exemple"
-      : `JWT_SECRET doit contenir au moins ${MIN_JWT_SECRET_LENGTH} caractères`;
+      ? 'JWT_SECRET still has its example value'
+      : `JWT_SECRET must be at least ${MIN_JWT_SECRET_LENGTH} characters long`;
 
-  // En production, un secret faible permettrait de forger des tokens : on refuse de démarrer
+  // In production, a weak secret would allow forged tokens
   if (process.env.NODE_ENV === 'production') {
     console.error(`${reason}.`);
     process.exit(1);
   }
-  console.warn(`Attention : ${reason} (toléré hors production).`);
+  console.warn(`Warning: ${reason} (tolerated outside production).`);
 };
 
 module.exports = { checkEnv };

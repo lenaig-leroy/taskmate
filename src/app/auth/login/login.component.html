@@ -1,38 +1,31 @@
-<!-- Composant de connexion utilisateur -->
-
-<!-- Conteneur principal centré -->
 <div class="auth-page">
   <div class="auth-card">
-    <!-- En-tête du formulaire -->
     <h2 class="auth-title">Connexion</h2>
     <p class="auth-sub">Connectez-vous pour accéder à vos tâches</p>
 
-    <!-- Formulaire réactif avec FormGroup -->
     <form class="auth-form" [formGroup]="loginForm" (ngSubmit)="submit()">
-      <!-- Champ Email avec validation -->
       <div>
         <input type="email" formControlName="email" placeholder="Email" />
-        <!-- Messages d'erreur conditionnels (affiché si le champ est invalide et touché) -->
-        @if (email?.invalid && email?.touched) {
+
+        @if (email.invalid && email.touched) {
           <div class="field-error">
-            @if (email?.errors?.['required']) {
+            @if (email.errors?.['required']) {
               <small>L'email est requis</small>
             }
-            @if (email?.errors?.['email']) {
+            @if (email.errors?.['email']) {
               <small>L'email doit être valide</small>
             }
           </div>
         }
       </div>
 
-      <!-- Champ Mot de passe avec toggle afficher/masquer -->
       <div class="pw-field">
         <input
           [type]="showPassword ? 'text' : 'password'"
           formControlName="password"
           placeholder="Mot de passe"
         />
-        <!-- Bouton toggle (icône œil Font Awesome) -->
+
         <button
           type="button"
           class="pw-toggle"
@@ -42,28 +35,25 @@
           <i [class]="showPassword ? 'fa-solid fa-eye-slash' : 'fa-solid fa-eye'"></i>
         </button>
       </div>
-      <!-- Messages d'erreur du mot de passe -->
-      @if (password?.invalid && password?.touched) {
+
+      @if (password.invalid && password.touched) {
         <div class="field-error">
-          @if (password?.errors?.['required']) {
+          @if (password.errors?.['required']) {
             <small>Le mot de passe est requis</small>
           }
-          @if (password?.errors?.['minlength']) {
+          @if (password.errors?.['minlength']) {
             <small>Le mot de passe doit contenir au moins 6 caractères</small>
           }
         </div>
       }
 
-      <!-- Bouton de soumission -->
       <button type="submit" class="btn-news">Se connecter</button>
     </form>
 
-    <!-- Message d'erreur global (échec de connexion) -->
     @if (error) {
       <p class="auth-error">{{ error }}</p>
     }
 
-    <!-- Lien vers la page d'inscription -->
     <p class="auth-links"><a routerLink="/register">Créer un compte</a></p>
   </div>
 </div>

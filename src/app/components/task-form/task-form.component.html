@@ -1,7 +1,4 @@
-<!-- Formulaire de création/édition de tâche -->
-
 <form class="task-form" (ngSubmit)="onSubmit()">
-  <!-- Champ Titre (obligatoire) -->
   <div class="form-field">
     <label for="task-title">Titre <span class="required">*</span></label>
     <input
@@ -14,7 +11,6 @@
     />
   </div>
 
-  <!-- Champ Description (optionnel, textarea redimensionnable) -->
   <div class="form-field">
     <label for="task-desc">Description</label>
     <textarea
@@ -26,43 +22,37 @@
     ></textarea>
   </div>
 
-  <!-- Ligne avec 2 champs: Statut et Priorité -->
   <div class="form-row">
-    <!-- Statut: à faire / faite -->
     <div class="form-field">
       <label for="task-status">Statut</label>
       <select id="task-status" [(ngModel)]="task.status" name="status">
-        <option value="à faire">À faire</option>
-        <option value="faite">Faite</option>
+        <option value="todo">À faire</option>
+        <option value="done">Faite</option>
       </select>
     </div>
-    <!-- Priorité: basse / moyenne / haute -->
+
     <div class="form-field">
       <label for="task-priority">Priorité</label>
       <select id="task-priority" [(ngModel)]="task.priority" name="priority">
-        <option value="basse">Basse</option>
-        <option value="moyenne">Moyenne</option>
-        <option value="haute">Haute</option>
+        <option value="low">Basse</option>
+        <option value="medium">Moyenne</option>
+        <option value="high">Haute</option>
       </select>
     </div>
   </div>
 
-  <!-- Champ Date limite (optionnel, type date) -->
   <div class="form-field">
     <label for="task-date">Date limite</label>
     <input id="task-date" type="date" [(ngModel)]="task.dueDate" name="dueDate" />
   </div>
 
-  <!-- Message d'erreur de validation (affiché si errorMessage existe) -->
   @if (errorMessage || serverError) {
     <p class="form-error" role="alert">{{ errorMessage || serverError }}</p>
   }
 
-  <!-- Boutons Annuler et Créer/Enregistrer -->
   <div class="form-actions">
-    <!-- Bouton Annuler (type="button" pour éviter le submit) -->
     <button type="button" class="btn-cancel" (click)="onCancel()">Annuler</button>
-    <!-- Bouton Submit (texte conditionnel selon mode création/édition) -->
+
     <button type="submit" class="btn-submit">
       {{ taskToEdit ? 'Enregistrer' : 'Créer la tâche' }}
     </button>

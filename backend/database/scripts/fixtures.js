@@ -1,66 +1,65 @@
-// Données de test pour seed/reset
+// Demo data shared by db:seed and db:reset
 
 const authService = require('../../services/authService');
 const { Task } = require('../../models');
 
-// Date relative à aujourd'hui (format YYYY-MM-DD), pour que la démo reste réaliste
+// Due dates relative to today, so the demo always looks realistic
 const daysFromNow = (days) => {
   const date = new Date();
   date.setDate(date.getDate() + days);
   return date.toISOString().slice(0, 10);
 };
 
-// Comptes de démonstration (mot de passe : secret)
+// Demo accounts (password: secret)
 const sampleUsers = [
   { username: 'alice', email: 'alice@example.com', password: 'secret' },
   { username: 'bob', email: 'bob@example.com', password: 'secret' },
 ];
 
-// Tâches d'exemple, réparties entre les comptes (owner = index dans sampleUsers)
+// owner = index in sampleUsers
 const sampleTasks = [
   {
     owner: 0,
-    title: 'Finir le projet Angular',
-    description: 'Compléter toutes les fonctionnalités',
-    status: 'à faire',
-    priority: 'haute',
+    title: 'Finish the Angular project',
+    description: 'Complete all the features',
+    status: 'todo',
+    priority: 'high',
     dueDate: daysFromNow(5),
   },
   {
     owner: 0,
-    title: "Réviser pour l'examen",
-    description: 'Revoir les cours de BDD',
-    status: 'à faire',
-    priority: 'moyenne',
+    title: 'Study for the exam',
+    description: 'Review the database lessons',
+    status: 'todo',
+    priority: 'medium',
     dueDate: daysFromNow(3),
   },
   {
     owner: 0,
-    title: 'Faire les courses',
-    description: 'Acheter pain, lait, fruits',
-    status: 'faite',
-    priority: 'basse',
+    title: 'Go grocery shopping',
+    description: 'Bread, milk, fruit',
+    status: 'done',
+    priority: 'low',
     dueDate: daysFromNow(-1),
   },
   {
     owner: 1,
-    title: 'Préparer la présentation',
-    description: 'Slides pour la soutenance',
-    status: 'à faire',
-    priority: 'haute',
+    title: 'Prepare the presentation',
+    description: 'Slides for the final review',
+    status: 'todo',
+    priority: 'high',
     dueDate: daysFromNow(10),
   },
   {
     owner: 1,
-    title: 'Répondre aux emails',
-    description: 'Vérifier la boîte',
-    status: 'faite',
-    priority: 'basse',
+    title: 'Answer emails',
+    description: 'Clear the inbox',
+    status: 'done',
+    priority: 'low',
     dueDate: daysFromNow(-2),
   },
 ];
 
-// Crée les comptes de démonstration et leurs tâches
 const insertSampleData = async () => {
   const users = [];
   for (const { username, email, password } of sampleUsers) {

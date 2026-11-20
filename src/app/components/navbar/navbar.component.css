@@ -1,8 +1,7 @@
 /* ============================================
-   LOGO ET BRAND
+   LOGO AND BRAND
    ============================================ */
 
-/* Logo SVG TaskMate dans la navbar */
 .logo {
   width: 48px;
   height: auto;
@@ -10,7 +9,6 @@
   object-fit: contain;
 }
 
-/* Titre de la marque "TaskMate" */
 .brand-title {
   margin-left: 0.6rem;
   font-size: 26px;
@@ -21,26 +19,23 @@
 }
 
 /* ============================================
-   NAVBAR CONTENEUR
+   NAVBAR CONTAINER
    ============================================ */
 
-/* Navbar principale avec fond bleu foncé */
 .navbar-custom {
   position: relative;
   margin-bottom: 0;
   background-color: #003299;
 }
 
-/* Conteneur de la navbar */
 .navbar-custom .container {
   position: relative;
 }
 
 /* ============================================
-   BOUTON HAMBURGER (MOBILE)
+   HAMBURGER BUTTON (MOBILE)
    ============================================ */
 
-/* Bouton hamburger pour ouvrir/fermer le menu sur mobile */
 .navbar-toggler {
   display: none;
   padding: 0.5rem;
@@ -49,7 +44,6 @@
   cursor: pointer;
 }
 
-/* Barre centrale de l'icône hamburger */
 .navbar-toggler-icon {
   display: block;
   width: 24px;
@@ -59,7 +53,6 @@
   transition: background-color 0.3s;
 }
 
-/* Barres supérieure et inférieure de l'icône hamburger */
 .navbar-toggler-icon::before,
 .navbar-toggler-icon::after {
   content: '';
@@ -71,21 +64,18 @@
   transition: transform 0.3s;
 }
 
-/* Barre supérieure */
 .navbar-toggler-icon::before {
   top: -7px;
 }
 
-/* Barre inférieure */
 .navbar-toggler-icon::after {
   top: 7px;
 }
 
 /* ============================================
-   MENU DE NAVIGATION
+   NAVIGATION MENU
    ============================================ */
 
-/* Conteneur du menu de navigation */
 .navbar-menu {
   display: flex;
   align-items: center;
@@ -93,10 +83,9 @@
 }
 
 /* ============================================
-   LIENS DE NAVIGATION
+   NAVIGATION LINKS
    ============================================ */
 
-/* Liens de navigation (Accueil, Mes tâches, Mon profil) */
 .nav-link {
   padding: 0.5rem 0.85rem;
   border-radius: 8px;
@@ -106,16 +95,14 @@
   transition: color 0.3s ease;
 }
 
-/* Hover des liens de navigation (couleur orange) */
 .nav-link:hover {
   color: #ff7a00 !important;
 }
 
 /* ============================================
-   BOUTONS D'AUTHENTIFICATION
+   AUTH BUTTONS
    ============================================ */
 
-/* Boutons Se connecter, Créer un compte, Déconnexion */
 .btn-auth {
   display: inline-flex;
   align-items: center;
@@ -135,7 +122,6 @@
     color 300ms cubic-bezier(0.2, 0.9, 0.2, 1);
 }
 
-/* Hover des boutons d'authentification (blanc → orange avec élévation) */
 .btn-auth:hover {
   border-color: #ff7a00;
   color: #ffffff;
@@ -146,16 +132,14 @@
 }
 
 /* ============================================
-   RESPONSIVE - TABLETTE (max-width: 768px)
+   RESPONSIVE - TABLET (max-width: 768px)
    ============================================ */
 
 @media (max-width: 768px) {
-  /* Afficher le bouton hamburger sur mobile */
   .navbar-toggler {
     display: block;
   }
 
-  /* Menu mobile : menu déroulant positionné en absolu sous la navbar */
   .navbar-menu {
     display: none;
     position: absolute;
@@ -172,13 +156,11 @@
     z-index: 1000;
   }
 
-  /* Menu mobile visible quand isMenuOpen = true */
   .navbar-menu.show {
     display: flex;
     animation: slideDown 0.3s ease-out;
   }
 
-  /* Animation de descente du menu */
   @keyframes slideDown {
     from {
       opacity: 0;
@@ -190,7 +172,6 @@
     }
   }
 
-  /* Liens et boutons pleine largeur sur mobile */
   .navbar-menu .nav-link,
   .navbar-menu .btn-auth {
     width: 100%;
@@ -200,31 +181,26 @@
     font-weight: 600;
   }
 
-  /* Style spécifique pour les liens dans le menu mobile */
   .navbar-menu .nav-link {
     background-color: rgba(255, 255, 255, 0.08);
     border: 1px solid rgba(255, 255, 255, 0.1);
     transition: all 0.3s ease;
   }
 
-  /* Hover des liens dans le menu mobile */
   .navbar-menu .nav-link:hover {
     color: #ff7a00 !important;
     background-color: rgba(255, 122, 0, 0.15);
     border-color: rgba(255, 122, 0, 0.3);
   }
 
-  /* Espacement supplémentaire pour le bouton d'auth */
   .navbar-menu .btn-auth {
     margin-top: 0.5rem;
   }
 
-  /* Réduction de la taille du titre */
   .brand-title {
     font-size: 22px;
   }
 
-  /* Réduction de la taille du logo */
   .logo {
     width: 42px;
     max-height: 48px;
@@ -263,7 +239,7 @@
 }
 
 /* ============================================
-   RESPONSIVE - PETIT MOBILE (max-width: 360px)
+   RESPONSIVE - SMALL MOBILE (max-width: 360px)
    ============================================ */
 
 @media (max-width: 360px) {
@@ -292,7 +268,6 @@
    RESPONSIVE - DESKTOP (min-width: 769px)
    ============================================ */
 
-/* Espacement accru entre les items sur desktop */
 @media (min-width: 769px) {
   .navbar-menu {
     gap: 1.5rem;
@@ -300,10 +275,9 @@
 }
 
 /* ============================================
-   RESPONSIVE - GRAND ECRAN (min-width: 1200px)
+   RESPONSIVE - LARGE SCREEN (min-width: 1200px)
    ============================================ */
 
-/* Logo plus grand sur grand écran */
 @media (min-width: 1200px) {
   .logo {
     width: 64px;

@@ -1,8 +1,7 @@
 /* ============================================
-   BANNER INFORMATIVE
+   INFO BANNER
    ============================================ */
 
-/* Bannière d'information en haut de la page avec slogan */
 .tasks-banner {
   display: flex;
   align-items: center;
@@ -17,19 +16,17 @@
 }
 
 /* ============================================
-   PAGE CONTENEUR
+   PAGE CONTAINER
    ============================================ */
 
-/* Conteneur principal de la page des tâches */
 .tasks-page {
   padding: 2rem 1rem;
 }
 
 /* ============================================
-   HEADER (TITRE + COMPTEUR + BOUTON AJOUTER)
+   HEADER (TITLE, COUNTER, ADD BUTTON)
    ============================================ */
 
-/* Conteneur de l'en-tête avec titre à gauche, bouton à droite */
 .tasks-header {
   display: flex;
   flex-wrap: wrap;
@@ -39,14 +36,12 @@
   margin-bottom: 1.5rem;
 }
 
-/* Partie gauche du header (titre + compteur) */
 .tasks-header-left {
   display: flex;
   align-items: baseline;
   gap: 0.75rem;
 }
 
-/* Titre principal "Mes tâches" */
 .tasks-title {
   margin: 0;
   font-size: 32px;
@@ -54,13 +49,11 @@
   color: #233251;
 }
 
-/* Compteur de tâches affichées */
 .tasks-count {
   font-size: 16px;
-  color: #577ecd; /* Bleu moyen */
+  color: #577ecd;
 }
 
-/* Bouton "Ajouter une tâche" (et bouton "Créer ma première tâche" dans l'état vide) */
 .btn-news {
   padding: 0.75rem 1.25rem;
   border: none;
@@ -68,20 +61,18 @@
   font-size: 15px;
   font-weight: 700;
   color: #fff;
-  background-color: #004ce8; /* Bleu primaire */
+  background-color: #004ce8;
   cursor: pointer;
   transition:
     background-color 0.3s ease,
     transform 0.2s ease;
 }
 
-/* Hover du bouton : passage au orange avec légère élévation */
 .btn-news:hover {
-  background-color: #ff7a00; /* Orange au hover */
+  background-color: #ff7a00;
   transform: translateY(-2px);
 }
 
-/* Icône + texte dans le bouton Ajouter */
 .btn-add {
   display: inline-flex;
   align-items: center;
@@ -89,10 +80,9 @@
 }
 
 /* ============================================
-   TOOLBAR (FILTRES + RECHERCHE)
+   TOOLBAR (FILTERS AND SEARCH)
    ============================================ */
 
-/* Barre d'outils avec filtres à gauche, recherche à droite */
 .tasks-toolbar {
   display: flex;
   flex-wrap: wrap;
@@ -102,17 +92,15 @@
   margin-bottom: 1.5rem;
 }
 
-/* Conteneur des onglets de filtrage (Toutes, À faire, Faites) */
 .filter-tabs {
   display: flex;
   gap: 0.5rem;
 }
 
-/* Bouton de filtre (Toutes, À faire, Faites) */
 .filter-btn {
   padding: 0.5rem 1.1rem;
-  border: 1.5px solid #004ce8; /* Bordure bleue */
-  border-radius: 20px; /* Forme arrondie */
+  border: 1.5px solid #004ce8;
+  border-radius: 20px;
   font-size: 14px;
   font-weight: 600;
   color: #004ce8;
@@ -123,14 +111,12 @@
   cursor: pointer;
 }
 
-/* Bouton actif ou au hover : fond bleu, texte blanc */
 .filter-btn.active,
 .filter-btn:hover {
   color: #fff;
   background: #004ce8;
 }
 
-/* Conteneur du champ de recherche avec icône */
 .search-wrapper {
   position: relative;
   flex: 1 1 280px;
@@ -138,52 +124,46 @@
   min-width: 240px;
 }
 
-/* Icône de recherche bleue lorsque l'input a le focus */
 .search-wrapper:focus-within .search-icon {
-  color: #004ce8; /* Bleu au focus */
+  color: #004ce8;
 }
 
-/* Icône de loupe dans le champ de recherche */
 .search-icon {
   position: absolute;
   top: 50%;
   left: 0.85rem;
-  color: #577ecd; /* Bleu moyen */
+  color: #577ecd;
   transform: translateY(-50%);
-  pointer-events: none; /* Ne bloque pas les clics */
+  pointer-events: none;
   font-size: 14px;
   transition: color 0.2s ease;
 }
 
-/* Champ de recherche avec padding gauche pour l'icône */
 .search-input {
   width: 100%;
-  padding: 0.7rem 1rem 0.7rem 2.4rem; /* Padding gauche pour l'icône */
+  padding: 0.7rem 1rem 0.7rem 2.4rem;
   border: 1px solid rgba(16, 32, 58, 0.12);
   border-radius: 10px;
   box-sizing: border-box;
   font-size: 14px;
   color: #233251;
-  background-color: #cadbff; /* Fond bleu clair */
+  background-color: #cadbff;
   transition: border-color 0.2s ease;
 }
 
-/* Bordure bleue au focus */
 .search-input:focus {
   outline: none;
   border-color: #004ce8;
 }
 
-/* Couleur du placeholder */
 .search-input::placeholder {
-  color: #577ecd; /* Bleu moyen */
+  color: #577ecd;
 }
 
 /* ============================================
-   ÉTAT VIDE (AUCUNE TÂCHE)
+   EMPTY STATE (NO TASKS)
    ============================================ */
 
-/* Conteneur de l'état vide avec icône, message et bouton */
 .tasks-empty {
   display: flex;
   flex-direction: column;
@@ -195,13 +175,11 @@
   color: #577ecd;
 }
 
-/* Icône de dossier vide (grande taille) */
 .tasks-empty-icon {
   font-size: 52px;
-  color: #cadbff; /* Bleu très clair */
+  color: #cadbff;
 }
 
-/* Message "Aucune tâche à afficher" */
 .tasks-empty p {
   margin: 0;
   font-size: 18px;
@@ -209,18 +187,16 @@
 }
 
 /* ============================================
-   MODAL (OVERLAY + PANEL)
+   MODAL (OVERLAY AND PANEL)
    ============================================ */
 
-/* Overlay sombre derrière la modale */
 .modal-overlay {
   position: fixed;
   inset: 0;
   z-index: 100;
-  background: rgba(16, 32, 58, 0.45); /* Fond semi-transparent */
+  background: rgba(16, 32, 58, 0.45);
 }
 
-/* Panel de la modale (centré avec transform) */
 .modal-panel {
   position: fixed;
   top: 50%;
@@ -233,20 +209,18 @@
   border-radius: 12px;
   background: #fff;
   box-shadow: 0 16px 48px rgba(16, 32, 58, 0.18);
-  overflow-y: auto; /* Scroll si contenu trop long */
-  transform: translate(-50%, -50%); /* Centrage parfait */
+  overflow-y: auto;
+  transform: translate(-50%, -50%);
 }
 
-/* En-tête de la modale (titre + bouton fermer) */
 .modal-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
   padding: 1.25rem 1.5rem 0.75rem 1.5rem;
-  border-bottom: 1px solid rgba(16, 32, 58, 0.06); /* Séparation visuelle */
+  border-bottom: 1px solid rgba(16, 32, 58, 0.06);
 }
 
-/* Titre de la modale ("Nouvelle tâche" ou "Modifier la tâche") */
 .modal-title {
   margin: 0;
   font-size: 20px;
@@ -254,7 +228,6 @@
   color: #233251;
 }
 
-/* Bouton fermer (X) dans l'en-tête de la modale */
 .modal-close {
   padding: 0.25rem 0.5rem;
   border: none;
@@ -266,13 +239,12 @@
   cursor: pointer;
 }
 
-/* Hover du bouton fermer (couleur plus foncée) */
 .modal-close:hover {
   color: #233251;
 }
 
 /* ============================================
-   RESPONSIVE - TABLETTE (max-width: 768px)
+   RESPONSIVE - TABLET (max-width: 768px)
    ============================================ */
 
 @media (max-width: 768px) {
@@ -439,7 +411,7 @@
 }
 
 /* ============================================
-   RESPONSIVE - PETIT MOBILE (max-width: 360px)
+   RESPONSIVE - SMALL MOBILE (max-width: 360px)
    ============================================ */
 
 @media (max-width: 360px) {
@@ -461,7 +433,7 @@
 }
 
 /* ============================================
-   RESPONSIVE - PETIT ÉCRAN (max-width: 640px)
+   RESPONSIVE - SMALL SCREEN (max-width: 640px)
    ============================================ */
 
 @media (max-width: 640px) {

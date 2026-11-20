@@ -1,15 +1,13 @@
 /* ============================================
-   CONTENEUR PRINCIPAL
+   MAIN CONTAINER
    ============================================ */
 
-/* Page profil - Centrage du contenu */
 .auth-page {
   display: flex;
   justify-content: center;
   padding: 1.5rem 1rem;
 }
 
-/* Carte profil - Conteneur principal du formulaire */
 .profile-card {
   width: 100%;
   max-width: 480px;
@@ -21,10 +19,9 @@
 }
 
 /* ============================================
-   TITRES ET TEXTES
+   TITLES AND TEXT
    ============================================ */
 
-/* Titre principal "Mon Profil" */
 .auth-title {
   margin: 0 0 0.5rem 0;
   font-size: 22px;
@@ -33,7 +30,6 @@
   color: #233251;
 }
 
-/* Sous-titre descriptif */
 .auth-sub {
   margin: 0 0 1.25rem 0;
   text-align: center;
@@ -41,10 +37,9 @@
 }
 
 /* ============================================
-   CHAMPS DE FORMULAIRE
+   FORM FIELDS
    ============================================ */
 
-/* Champs input (username, email, mot de passe) */
 .auth-form input {
   width: 100%;
   padding: 0.75rem;
@@ -56,17 +51,15 @@
   background-color: #cadbff;
 }
 
-/* Placeholder des inputs */
 .auth-form input::placeholder {
   color: #577ecd;
   opacity: 1;
 }
 
 /* ============================================
-   BOUTONS
+   BUTTONS
    ============================================ */
 
-/* Bouton principal "Enregistrer les modifications" / "Modifier le mot de passe" */
 .btn-news {
   width: 100%;
   margin-bottom: 0.25rem;
@@ -82,17 +75,15 @@
     transform 0.2s ease;
 }
 
-/* Hover bleu → orange avec légère élévation */
 .btn-news:hover {
   background-color: #ff7a00;
   transform: translateY(-2px);
 }
 
 /* ============================================
-   MESSAGES DE FEEDBACK
+   FEEDBACK MESSAGES
    ============================================ */
 
-/* Message de succès (vert) */
 .auth-success {
   margin-top: 0.75rem;
   font-weight: 600;
@@ -100,7 +91,6 @@
   color: #1a7a42;
 }
 
-/* Message d'erreur (rouge) */
 .auth-error {
   margin-top: 0.5rem;
   text-align: center;
@@ -108,17 +98,15 @@
 }
 
 /* ============================================
-   SECTION CHANGEMENT DE MOT DE PASSE
+   CHANGE PASSWORD SECTION
    ============================================ */
 
-/* Séparateur visuel entre infos profil et mot de passe */
 .password-section {
   margin-top: 1.5rem;
   padding-top: 1.5rem;
   border-top: 1px solid rgba(16, 32, 58, 0.1);
 }
 
-/* Bouton toggle pour afficher/masquer le formulaire de mot de passe */
 .btn-toggle-password {
   display: flex;
   align-items: center;
@@ -136,46 +124,39 @@
   transition: all 0.3s ease;
 }
 
-/* Hover : remplissage bleu */
 .btn-toggle-password:hover {
   color: #fff;
   background-color: #004ce8;
 }
 
-/* Icône chevron dans le bouton toggle */
 .btn-toggle-password i {
   font-size: 12px;
 }
 
-/* Formulaire de changement de mot de passe (affiché conditionnellement) */
 .password-form {
   margin-top: 1rem;
   padding-top: 1rem;
 }
 
-/* Conteneur pour champ mot de passe (permet positionnement du bouton toggle) */
 .pw-field {
   position: relative;
   margin-bottom: 0.75rem;
 }
 
-/* Input dans pw-field (override margin-bottom) */
 .pw-field input {
   width: 100%;
   margin-bottom: 0;
   box-sizing: border-box;
 }
 
-/* Bouton de soumission du changement de mot de passe */
 .btn-password {
   margin-top: 0.5rem;
 }
 
 /* ============================================
-   RESPONSIVE - TABLETTE (max-width: 768px)
+   RESPONSIVE - TABLET (max-width: 768px)
    ============================================ */
 
-/* Responsive Mobile */
 @media (max-width: 768px) {
   .auth-page {
     padding: 1.25rem 0.85rem;
@@ -241,7 +222,7 @@
 }
 
 /* ============================================
-   RESPONSIVE - PETIT MOBILE (max-width: 360px)
+   RESPONSIVE - SMALL MOBILE (max-width: 360px)
    ============================================ */
 
 @media (max-width: 360px) {

@@ -1,23 +1,17 @@
-<!-- Bannière informative avec slogan de productivité -->
 <div class="home-banner">
   Votre compagnon de productivité, pour gérer vos tâches et vos projets au quotidien.
 </div>
 
-<!-- Section hero principale avec contenu et image -->
 <section class="home-hero container">
-  <!-- Partie gauche : Contenu textuel et newsletter -->
   <div class="hero-left">
     <div class="hero-content">
-      <!-- Titre principal et slogan -->
       <h1>Organisez-vous. Priorisez vos tâches. Accomplissez vos projets.</h1>
       <p class="lead">Toujours à vos côtés pour accomplir plus, plus vite.</p>
 
-      <!-- Section newsletter -->
       <div class="newsletter">
-        <!-- Séparateur décoratif -->
         <div class="separator-horizontal" aria-hidden="true"></div>
         <div class="newsletter-title">Recevez notre newsletter :</div>
-        <!-- Formulaire d'inscription (preventDefault car non fonctionnel) -->
+        <!-- Decorative only: the newsletter is not implemented -->
         <form class="newsletter-form" (submit)="$event.preventDefault()">
           <input type="email" name="email" placeholder="Votre adresse e-mail" aria-label="Email" />
           <button type="submit" class="btn-news">S'inscrire</button>
@@ -26,10 +20,8 @@
     </div>
   </div>
 
-  <!-- Partie droite : Image mockup mobile -->
   <div class="hero-right" role="img" aria-label="Illustration tâches">
     <div class="hero-media">
-      <!-- Image responsive avec fallback PNG -->
       <picture>
         <source srcset="assets/mock-up.webp" type="image/webp" />
         <img

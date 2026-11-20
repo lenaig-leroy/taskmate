@@ -1,28 +1,11 @@
-// Export des modèles et associations
-
 const { sequelize } = require('../config/database');
 const User = require('./User');
 const Task = require('./Task');
 
-// Un utilisateur possède plusieurs tâches
-User.hasMany(Task, {
-  foreignKey: 'user_id',
-  as: 'tasks',
-  onDelete: 'CASCADE',
-});
+User.hasMany(Task, { foreignKey: 'user_id', as: 'tasks', onDelete: 'CASCADE' });
+Task.belongsTo(User, { foreignKey: 'user_id', as: 'user' });
 
-// Une tâche appartient à un utilisateur
-Task.belongsTo(User, {
-  foreignKey: 'user_id',
-  as: 'user',
-});
-
-// Fonction utilitaire pour synchroniser la BDD
+// force = true drops and recreates the tables (used by db:reset)
 const syncDatabase = (force = false) => sequelize.sync({ force });
 
-module.exports = {
-  sequelize,
-  User,
-  Task,
-  syncDatabase,
-};
+module.exports = { sequelize, User, Task, syncDatabase };

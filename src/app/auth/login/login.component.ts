@@ -1,86 +1,60 @@
-// Formulaire de connexion avec validation
-
 import { Component, inject } from '@angular/core';
-import { ReactiveFormsModule, FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { AuthService } from '../auth.service';
 import { ApiError } from '../../interceptors/error.interceptor';
-import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-login',
-  standalone: true,
   imports: [ReactiveFormsModule, RouterLink],
   templateUrl: './login.component.html',
   styleUrls: ['./login.component.css'],
 })
 export class LoginComponent {
-  // Injection de dépendances avec inject()
-  private auth = inject(AuthService);
-  private router = inject(Router);
-  private fb = inject(FormBuilder);
+  private readonly auth = inject(AuthService);
+  private readonly router = inject(Router);
 
-  // Formulaire réactif avec validation
-  loginForm: FormGroup;
+  loginForm = inject(FormBuilder).nonNullable.group({
+    email: ['', [Validators.required, Validators.email]],
+    password: ['', [Validators.required, Validators.minLength(6)]],
+  });
 
-  // Message d'erreur affiché si la connexion échoue
   error = '';
-
-  // État du toggle afficher/masquer le mot de passe
   showPassword = false;
 
   constructor() {
-    // Initialisation du formulaire avec validateurs
-    // email: requis + format email valide
-    // password: requis + minimum 6 caractères
-    this.loginForm = this.fb.group({
-      email: ['', [Validators.required, Validators.email]],
-      password: ['', [Validators.required, Validators.minLength(6)]],
-    });
-
-    // Redirection depuis l'errorInterceptor après expiration de la session
+    // Set by the errorInterceptor when the session has expired
     if (inject(ActivatedRoute).snapshot.queryParamMap.has('sessionExpired')) {
       this.error = 'Votre session a expiré, veuillez vous reconnecter.';
     }
   }
 
-  // Accès au contrôle email
   get email() {
-    return this.loginForm.get('email');
+    return this.loginForm.controls.email;
   }
 
-  // Accès au contrôle password
   get password() {
-    return this.loginForm.get('password');
+    return this.loginForm.controls.password;
   }
 
-  // Toggle affichage password
   toggleShowPassword() {
     this.showPassword = !this.showPassword;
   }
 
-  // Soumet le formulaire de connexion
   submit() {
-    // Validation du formulaire
     if (this.loginForm.invalid) {
-      this.loginForm.markAllAsTouched(); // Affiche les erreurs de validation
+      this.loginForm.markAllAsTouched(); // Shows the validation errors
       return;
     }
 
-    // Réinitialisation du message d'erreur
     this.error = '';
-    const { email, password } = this.loginForm.value;
+    const { email, password } = this.loginForm.getRawValue();
 
-    // Appel à l'API de connexion
     this.auth.login(email, password).subscribe({
-      // Succès : redirection vers la page des tâches
-      next: () => {
-        this.loginForm.reset();
-        this.router.navigate(['/tasks']);
-      },
-      // Erreur : affichage du message d'erreur et réinitialisation du mot de passe
+      next: () => this.router.navigate(['/tasks']),
       error: (err: ApiError) => {
         this.error = err.error || 'Email ou mot de passe incorrect';
-        this.loginForm.patchValue({ password: '' }); // Vide le champ mot de passe
+        this.loginForm.controls.password.reset();
       },
     });
   }

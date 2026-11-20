@@ -1,27 +1,16 @@
-// Middleware JWT : vérifie le token et injecte req.user
-
 const jwt = require('jsonwebtoken');
 
-// Protection des routes authentifiées
+// Checks the JWT and exposes the authenticated user as req.user.
+// An invalid or expired token makes jwt.verify throw: the error is handled by the errorHandler.
 const authMiddleware = (req, res, next) => {
-  try {
-    const authHeader = req.headers.authorization;
-    if (!authHeader || !authHeader.startsWith('Bearer ')) {
-      return res.status(401).json({ error: 'Token manquant' });
-    }
-
-    const token = authHeader.substring(7);
-
-    const decoded = jwt.verify(token, process.env.JWT_SECRET);
-
-    req.user = { id: decoded.id, username: decoded.username, email: decoded.email };
-    next();
-  } catch (error) {
-    if (error.name === 'JsonWebTokenError')
-      return res.status(401).json({ error: 'Token invalide' });
-    if (error.name === 'TokenExpiredError') return res.status(401).json({ error: 'Token expiré' });
-    return res.status(500).json({ error: 'Erreur auth' });
+  const authHeader = req.headers.authorization;
+  if (!authHeader?.startsWith('Bearer ')) {
+    return res.status(401).json({ error: 'Token manquant' });
   }
+
+  const decoded = jwt.verify(authHeader.slice('Bearer '.length), process.env.JWT_SECRET);
+  req.user = { id: decoded.id, username: decoded.username, email: decoded.email };
+  next();
 };
 
 module.exports = authMiddleware;

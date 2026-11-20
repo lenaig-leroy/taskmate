@@ -1,15 +1,13 @@
 /* ============================================
-   CONTENEUR PRINCIPAL
+   MAIN CONTAINER
    ============================================ */
 
-/* Page inscription - Centrage du contenu */
 .auth-page {
   display: flex;
   justify-content: center;
   padding: 1.5rem 1rem;
 }
 
-/* Carte inscription - Conteneur principal du formulaire */
 .auth-card {
   width: 100%;
   max-width: 520px;
@@ -21,10 +19,9 @@
 }
 
 /* ============================================
-   TITRES ET TEXTES
+   TITLES AND TEXT
    ============================================ */
 
-/* Titre principal "Inscription" */
 .auth-title {
   margin: 0 0 0.5rem 0;
   font-size: 22px;
@@ -33,7 +30,6 @@
   color: #233251;
 }
 
-/* Sous-titre descriptif */
 .auth-sub {
   margin: 0 0 1rem 0;
   text-align: center;
@@ -41,10 +37,9 @@
 }
 
 /* ============================================
-   CHAMPS DE FORMULAIRE
+   FORM FIELDS
    ============================================ */
 
-/* Champs input (username, email, mot de passe) */
 .auth-form input {
   width: 100%;
   padding: 0.75rem;
@@ -56,17 +51,15 @@
   background-color: #cadbff;
 }
 
-/* Placeholder des inputs */
 .auth-form input::placeholder {
   color: #577ecd;
   opacity: 1;
 }
 
 /* ============================================
-   BOUTONS
+   BUTTONS
    ============================================ */
 
-/* Bouton principal "S'inscrire" */
 .btn-news {
   width: 100%;
   padding: 0.75rem 1rem;
@@ -82,24 +75,21 @@
   cursor: pointer;
 }
 
-/* Hover bleu → orange avec élévation et légère mise à l'échelle */
 .btn-news:hover {
   background-color: #ff7a00;
   transform: translateY(-4px) scale(1.03);
 }
 
 /* ============================================
-   MESSAGES DE FEEDBACK
+   FEEDBACK MESSAGES
    ============================================ */
 
-/* Message de succès (vert) */
 .auth-success {
   margin-top: 0.5rem;
   text-align: center;
   color: #198754;
 }
 
-/* Message d'erreur (rouge) */
 .auth-error {
   margin-top: 0.6rem;
   text-align: center;
@@ -107,26 +97,23 @@
 }
 
 /* ============================================
-   LIENS
+   LINKS
    ============================================ */
 
-/* Lien "Déjà un compte ? Se connecter" */
 .auth-links {
   margin-top: 0.75rem;
   text-align: center;
 }
 
 /* ============================================
-   CHAMP MOT DE PASSE AVEC TOGGLE
+   PASSWORD FIELD WITH TOGGLE
    ============================================ */
 
-/* Conteneur pour champ mot de passe (permet positionnement du bouton toggle) */
 .pw-field {
   position: relative;
   margin-bottom: 0.75rem;
 }
 
-/* Input dans pw-field (padding-right pour l'icône) */
 .pw-field input {
   width: 100%;
   margin-bottom: 0;
@@ -134,7 +121,6 @@
   box-sizing: border-box;
 }
 
-/* Bouton toggle afficher/masquer le mot de passe (icône œil) */
 .pw-toggle {
   position: absolute;
   top: 50%;
@@ -148,16 +134,14 @@
   cursor: pointer;
 }
 
-/* Icône Font Awesome dans le toggle */
 .pw-toggle i {
   font-size: 1.05rem;
 }
 
 /* ============================================
-   MESSAGES D'ERREUR DE VALIDATION
+   VALIDATION ERRORS
    ============================================ */
 
-/* Messages d'erreur sous les champs (validation Angular) */
 .field-error {
   margin-top: -0.5rem;
   margin-bottom: 0.5rem;
@@ -165,13 +149,12 @@
   color: #d9534f;
 }
 
-/* Chaque erreur sur une ligne séparée */
 .field-error small {
   display: block;
 }
 
 /* ============================================
-   RESPONSIVE - TABLETTE (max-width: 768px)
+   RESPONSIVE - TABLET (max-width: 768px)
    ============================================ */
 
 @media (max-width: 768px) {
@@ -239,7 +222,7 @@
 }
 
 /* ============================================
-   RESPONSIVE - PETIT MOBILE (max-width: 360px)
+   RESPONSIVE - SMALL MOBILE (max-width: 360px)
    ============================================ */
 
 @media (max-width: 360px) {

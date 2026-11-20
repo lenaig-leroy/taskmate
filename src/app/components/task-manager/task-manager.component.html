@@ -1,21 +1,15 @@
-<!-- Page de gestion des tâches -->
-
-<!-- Bannière d'information avec slogan -->
 <div class="tasks-banner">Gérez vos tâches, priorisez vos objectifs, accomplissez vos projets.</div>
 
-<!-- Section principale de la page des tâches -->
 <section class="tasks-page container">
-  <!-- Header: titre + compteur + bouton Ajouter -->
   <div class="tasks-header">
     <div class="tasks-header-left">
-      <!-- Titre principal -->
       <h1 class="tasks-title">Mes tâches</h1>
-      <!-- Compteur de tâches affichées (avec pluriel conditionnel) -->
+
       <span class="tasks-count">
         {{ filteredTasks.length }} tâche{{ filteredTasks.length !== 1 ? 's' : '' }}
       </span>
     </div>
-    <!-- Bouton pour ouvrir la modale d'ajout -->
+
     <button class="btn-news btn-add" (click)="openAddModal()">
       <i class="fa-solid fa-plus"></i>&nbsp; Ajouter une tâche
     </button>
@@ -28,36 +22,33 @@
     </div>
   }
 
-  <!-- Toolbar: filtres + recherche -->
   <div class="tasks-toolbar">
-    <!-- Onglets de filtrage par statut -->
     <div class="filter-tabs" role="group" aria-label="Filtrer les tâches">
-      <!-- Filtre "Toutes" -->
       <button
         class="filter-btn"
-        [class.active]="filterStatus === 'toutes'"
-        (click)="onFilterChange('toutes')"
+        [class.active]="filterStatus === 'all'"
+        (click)="onFilterChange('all')"
       >
         Toutes
       </button>
-      <!-- Filtre "À faire" -->
+
       <button
         class="filter-btn"
-        [class.active]="filterStatus === 'à faire'"
-        (click)="onFilterChange('à faire')"
+        [class.active]="filterStatus === 'todo'"
+        (click)="onFilterChange('todo')"
       >
         À faire
       </button>
-      <!-- Filtre "Faites" -->
+
       <button
         class="filter-btn"
-        [class.active]="filterStatus === 'faite'"
-        (click)="onFilterChange('faite')"
+        [class.active]="filterStatus === 'done'"
+        (click)="onFilterChange('done')"
       >
         Faites
       </button>
     </div>
-    <!-- Champ de recherche avec icône loupe -->
+
     <div class="search-wrapper">
       <i class="fa-solid fa-magnifying-glass search-icon"></i>
       <input
@@ -71,16 +62,13 @@
     </div>
   </div>
 
-  <!-- Affichage conditionnel selon le nombre de tâches filtrées -->
   @if (filteredTasks.length === 0) {
-    <!-- État vide: aucune tâche à afficher -->
     <div class="tasks-empty">
       <i class="fa-regular fa-folder-open tasks-empty-icon"></i>
       <p>Aucune tâche à afficher.</p>
       <button class="btn-news" (click)="openAddModal()">Créer ma première tâche</button>
     </div>
   } @else {
-    <!-- Liste des tâches avec gestion des événements (supprimer, éditer, toggle) -->
     <app-task-list
       [tasks]="filteredTasks"
       (deleteTask)="onDelete($event)"
@@ -91,21 +79,17 @@
   }
 </section>
 
-<!-- Modale de création/édition de tâche (affichée si showModal = true) -->
 @if (showModal) {
-  <!-- Overlay sombre cliquable pour fermer la modale -->
   <div class="modal-overlay" (click)="closeModal()"></div>
 
-  <!-- Panel de la modale centré -->
   <div class="modal-panel">
-    <!-- Header de la modale avec titre conditionnel et bouton fermer -->
     <div class="modal-header">
       <h3 class="modal-title">{{ taskToEdit ? 'Modifier la tâche' : 'Nouvelle tâche' }}</h3>
       <button class="modal-close" (click)="closeModal()" aria-label="Fermer">
         <i class="fa-solid fa-xmark"></i>
       </button>
     </div>
-    <!-- Formulaire de tâche (création ou édition selon taskToEdit) -->
+
     <app-task-form
       [taskToEdit]="taskToEdit"
       [serverError]="formError"
@@ -117,7 +101,6 @@
   </div>
 }
 
-<!-- Modale de confirmation de suppression (affichée si showDeleteModal = true) -->
 @if (showDeleteModal) {
   <app-confirm-modal
     title="Confirmation"
