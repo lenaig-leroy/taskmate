@@ -1,12 +1,10 @@
 const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
 const { User } = require('../models');
+const { ERRORS, httpError } = require('../errors');
 
 const BCRYPT_ROUNDS = 10;
 const TOKEN_LIFETIME = '7d';
-
-// 409 Conflict, turned into a response by the errorHandler
-const conflict = (message) => Object.assign(new Error(message), { statusCode: 409 });
 
 class AuthService {
   generateToken(user) {
@@ -30,8 +28,8 @@ class AuthService {
       return user && user.id !== currentUserId;
     };
 
-    if (await takenByAnotherUser({ email })) throw conflict('Email déjà utilisé');
-    if (await takenByAnotherUser({ username })) throw conflict("Nom d'utilisateur déjà utilisé");
+    if (await takenByAnotherUser({ email })) throw httpError(409, ERRORS.EMAIL_TAKEN);
+    if (await takenByAnotherUser({ username })) throw httpError(409, ERRORS.USERNAME_TAKEN);
   }
 
   async findUserById(id) {

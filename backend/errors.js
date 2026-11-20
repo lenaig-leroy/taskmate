@@ -1,0 +1,46 @@
+// Error codes returned by the API, as { "error": "<CODE>" }.
+// The API never sends sentences: the frontend translates each code into the user's language.
+
+const ERRORS = {
+  // Validation (400)
+  USERNAME_REQUIRED: 'USERNAME_REQUIRED',
+  USERNAME_LENGTH: 'USERNAME_LENGTH',
+  EMAIL_REQUIRED: 'EMAIL_REQUIRED',
+  EMAIL_INVALID: 'EMAIL_INVALID',
+  PASSWORD_REQUIRED: 'PASSWORD_REQUIRED',
+  PASSWORD_TOO_SHORT: 'PASSWORD_TOO_SHORT',
+  OLD_PASSWORD_REQUIRED: 'OLD_PASSWORD_REQUIRED',
+  TITLE_REQUIRED: 'TITLE_REQUIRED',
+  TITLE_TOO_LONG: 'TITLE_TOO_LONG',
+  INVALID_STATUS: 'INVALID_STATUS',
+  INVALID_PRIORITY: 'INVALID_PRIORITY',
+  INVALID_DATE: 'INVALID_DATE',
+  INVALID_DATA: 'INVALID_DATA',
+  INVALID_JSON: 'INVALID_JSON',
+  BAD_REQUEST: 'BAD_REQUEST',
+  WRONG_OLD_PASSWORD: 'WRONG_OLD_PASSWORD',
+
+  // Authentication (401)
+  INVALID_CREDENTIALS: 'INVALID_CREDENTIALS',
+  TOKEN_MISSING: 'TOKEN_MISSING',
+  TOKEN_INVALID: 'TOKEN_INVALID',
+  TOKEN_EXPIRED: 'TOKEN_EXPIRED',
+
+  // Not found (404)
+  USER_NOT_FOUND: 'USER_NOT_FOUND',
+  TASK_NOT_FOUND: 'TASK_NOT_FOUND',
+  ROUTE_NOT_FOUND: 'ROUTE_NOT_FOUND',
+
+  // Conflict (409)
+  EMAIL_TAKEN: 'EMAIL_TAKEN',
+  USERNAME_TAKEN: 'USERNAME_TAKEN',
+  CONFLICT: 'CONFLICT',
+
+  // Server (500)
+  SERVER_ERROR: 'SERVER_ERROR',
+};
+
+// Error with an HTTP status, turned into { error: code } by the errorHandler
+const httpError = (statusCode, code) => Object.assign(new Error(code), { statusCode, code });
+
+module.exports = { ERRORS, httpError };
