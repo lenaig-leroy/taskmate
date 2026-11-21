@@ -9,10 +9,10 @@
 >
   <div class="modal-header">
     <h3 class="modal-title" id="confirm-title">
-      <i class="fa-solid fa-triangle-exclamation"></i> {{ title | translate }}
+      <fa-icon [icon]="icons.warning" /> {{ title | translate }}
     </h3>
     <button class="modal-close" (click)="onCancel()" [attr.aria-label]="'common.close' | translate">
-      <i class="fa-solid fa-xmark"></i>
+      <fa-icon [icon]="icons.close" />
     </button>
   </div>
 
@@ -38,7 +38,7 @@
       [disabled]="busy"
       [attr.aria-busy]="busy"
     >
-      <i [class]="'fa-solid ' + confirmIcon"></i> {{ confirmText | translate }}
+      <fa-icon [icon]="confirmIcon" /> {{ confirmText | translate }}
     </button>
   </div>
 </div>

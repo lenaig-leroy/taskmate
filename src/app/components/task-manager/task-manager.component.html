@@ -10,13 +10,13 @@
     </div>
 
     <button class="btn-news btn-add" (click)="openAddModal()">
-      <i class="fa-solid fa-plus"></i>&nbsp; {{ 'tasks.add' | translate }}
+      <fa-icon [icon]="icons.add" />&nbsp; {{ 'tasks.add' | translate }}
     </button>
   </div>
 
   @if (errorMessage) {
     <div class="alert alert-danger alert-dismissible" role="alert">
-      <i class="fa-solid fa-circle-exclamation"></i>&nbsp; {{ errorMessage | translate }}
+      <fa-icon [icon]="icons.error" />&nbsp; {{ errorMessage | translate }}
       <button
         type="button"
         class="btn-close"
@@ -41,7 +41,7 @@
     </div>
 
     <div class="search-wrapper">
-      <i class="fa-solid fa-magnifying-glass search-icon"></i>
+      <fa-icon class="search-icon" [icon]="icons.search" />
       <input
         type="text"
         class="search-input"
@@ -55,7 +55,7 @@
 
   @if (filteredTasks.length === 0) {
     <div class="tasks-empty">
-      <i class="fa-regular fa-folder-open tasks-empty-icon"></i>
+      <fa-icon class="tasks-empty-icon" [icon]="icons.empty" />
       <p>{{ 'tasks.empty' | translate }}</p>
       <button class="btn-news" (click)="openAddModal()">
         {{ 'tasks.createFirst' | translate }}
@@ -85,7 +85,7 @@
         (click)="closeModal()"
         [attr.aria-label]="'common.close' | translate"
       >
-        <i class="fa-solid fa-xmark"></i>
+        <fa-icon [icon]="icons.close" />
       </button>
     </div>
 
@@ -108,7 +108,7 @@
     [itemName]="taskToDelete?.title"
     warningText="tasks.deleteDialog.warning"
     confirmText="tasks.deleteDialog.submit"
-    confirmIcon="fa-trash"
+    [confirmIcon]="icons.delete"
     [isDanger]="true"
     [busy]="deleting"
     (confirm)="confirmDelete()"

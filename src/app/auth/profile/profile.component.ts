@@ -2,6 +2,8 @@
 
 import { Component, OnInit, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { FaIconComponent } from '@fortawesome/angular-fontawesome';
+import { faChevronDown, faChevronUp } from '@fortawesome/free-solid-svg-icons';
 import { TranslatePipe } from '@ngx-translate/core';
 import { finalize } from 'rxjs';
 import { AuthService } from '../auth.service';
@@ -11,11 +13,13 @@ const MESSAGE_DURATION_MS = 4000;
 
 @Component({
   selector: 'app-profile',
-  imports: [FormsModule, TranslatePipe],
+  imports: [FormsModule, TranslatePipe, FaIconComponent],
   templateUrl: './profile.component.html',
   styleUrls: ['./profile.component.css'],
 })
 export class ProfileComponent implements OnInit {
+  protected readonly icons = { expand: faChevronDown, collapse: faChevronUp };
+
   private readonly auth = inject(AuthService);
 
   protected readonly minPasswordLength = 6;

@@ -24,12 +24,6 @@ export class TaskService {
     return this.http.get<TasksResponse>(this.apiUrl).pipe(map((response) => response.tasks));
   }
 
-  getTaskById(id: number): Observable<Task> {
-    return this.http
-      .get<TaskResponse>(`${this.apiUrl}/${id}`)
-      .pipe(map((response) => response.task));
-  }
-
   createTask(task: Task): Observable<Task> {
     return this.http.post<TaskResponse>(this.apiUrl, task).pipe(map((response) => response.task));
   }

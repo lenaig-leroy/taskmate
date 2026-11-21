@@ -7,6 +7,8 @@ import {
   Validators,
 } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
+import { FaIconComponent } from '@fortawesome/angular-fontawesome';
+import { faEye, faEyeSlash } from '@fortawesome/free-solid-svg-icons';
 import { TranslatePipe } from '@ngx-translate/core';
 import { AuthService } from '../auth.service';
 import { ApiError } from '../../interceptors/error.interceptor';
@@ -21,11 +23,13 @@ const REDIRECT_DELAY_MS = 1500;
 
 @Component({
   selector: 'app-register',
-  imports: [ReactiveFormsModule, RouterLink, TranslatePipe],
+  imports: [ReactiveFormsModule, RouterLink, TranslatePipe, FaIconComponent],
   templateUrl: './register.component.html',
   styleUrls: ['./register.component.css'],
 })
 export class RegisterComponent {
+  protected readonly icons = { show: faEye, hide: faEyeSlash };
+
   private readonly auth = inject(AuthService);
   private readonly router = inject(Router);
 

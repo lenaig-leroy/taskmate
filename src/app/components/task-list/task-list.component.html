@@ -34,7 +34,7 @@
       <div class="task-card-footer">
         @if (task.dueDate) {
           <span class="task-date">
-            <i class="fa-regular fa-calendar"></i>
+            <fa-icon [icon]="icons.dueDate" />
             {{ task.dueDate | date: 'mediumDate' : undefined : language.current() }}
           </span>
         }
@@ -46,7 +46,7 @@
             [title]="'tasks.edit' | translate"
             [attr.aria-label]="'tasks.edit' | translate"
           >
-            <i class="fa-solid fa-pen"></i>
+            <fa-icon [icon]="icons.edit" />
           </button>
           <button
             class="btn-icon btn-delete"
@@ -54,7 +54,7 @@
             [title]="'tasks.delete' | translate"
             [attr.aria-label]="'tasks.delete' | translate"
           >
-            <i class="fa-solid fa-trash"></i>
+            <fa-icon [icon]="icons.delete" />
           </button>
         </div>
       </div>

@@ -32,9 +32,7 @@
         (click)="showPasswordSection = !showPasswordSection"
         [attr.aria-expanded]="showPasswordSection"
       >
-        <i
-          [class]="showPasswordSection ? 'fa-solid fa-chevron-up' : 'fa-solid fa-chevron-down'"
-        ></i>
+        <fa-icon [icon]="showPasswordSection ? icons.collapse : icons.expand" />
         {{ (showPasswordSection ? 'profile.hidePassword' : 'profile.changePassword') | translate }}
       </button>
 

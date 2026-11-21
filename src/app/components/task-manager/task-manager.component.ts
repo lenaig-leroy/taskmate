@@ -1,6 +1,15 @@
 // Tasks page: filters, search, and the create / edit / delete modals
 
 import { Component, HostListener, inject } from '@angular/core';
+import { FaIconComponent } from '@fortawesome/angular-fontawesome';
+import { faFolderOpen } from '@fortawesome/free-regular-svg-icons';
+import {
+  faCircleExclamation,
+  faMagnifyingGlass,
+  faPlus,
+  faTrash,
+  faXmark,
+} from '@fortawesome/free-solid-svg-icons';
 import { TranslatePipe } from '@ngx-translate/core';
 import { Observable, finalize } from 'rxjs';
 import { FormsModule } from '@angular/forms';
@@ -22,11 +31,21 @@ export type StatusFilter = 'all' | TaskStatus;
     TaskFormComponent,
     TaskListComponent,
     ConfirmModalComponent,
+    FaIconComponent,
   ],
   templateUrl: './task-manager.component.html',
   styleUrls: ['./task-manager.component.css'],
 })
 export class TaskManagerComponent {
+  protected readonly icons = {
+    add: faPlus,
+    error: faCircleExclamation,
+    search: faMagnifyingGlass,
+    empty: faFolderOpen,
+    close: faXmark,
+    delete: faTrash,
+  };
+
   private readonly taskService = inject(TaskService);
   private readonly language = inject(LanguageService);
 
@@ -60,10 +79,7 @@ export class TaskManagerComponent {
 
   loadTasks() {
     this.taskService.getTasks().subscribe({
-      next: (tasks) => {
-        this.tasks = tasks;
-        this.applyFilter();
-      },
+      next: (tasks) => this.setTasks(tasks),
       error: (err: ApiError) => this.showError(err, 'tasks.errors.load'),
     });
   }
@@ -93,23 +109,28 @@ export class TaskManagerComponent {
     this.applyFilter();
   }
 
-  // On error, the modal stays open so the user doesn't lose their input
+  // The list is updated with the task returned by the API: no need to reload every task.
+  // On error, the modal stays open so the user doesn't lose their input.
   onTaskAdded(task: Task) {
-    this.saveTask(this.taskService.createTask(task), 'tasks.errors.create');
+    this.saveTask(this.taskService.createTask(task), 'tasks.errors.create', (created) =>
+      this.setTasks([created, ...this.tasks])
+    );
   }
 
   onTaskModified(task: Task) {
-    this.saveTask(this.taskService.updateTask(task), 'tasks.errors.update');
+    this.saveTask(this.taskService.updateTask(task), 'tasks.errors.update', (updated) =>
+      this.replaceTask(updated)
+    );
   }
 
-  private saveTask(request: Observable<Task>, errorKey: string) {
+  private saveTask(request: Observable<Task>, errorKey: string, onSaved: (task: Task) => void) {
     if (this.saving) return;
     this.saving = true;
     this.formError = '';
 
     request.pipe(finalize(() => (this.saving = false))).subscribe({
-      next: () => {
-        this.loadTasks();
+      next: (saved) => {
+        onSaved(saved);
         this.closeModal();
       },
       error: (err: ApiError) => (this.formError = err.error || errorKey),
@@ -132,7 +153,7 @@ export class TaskManagerComponent {
       .pipe(finalize(() => (this.deleting = false)))
       .subscribe({
         next: () => {
-          this.loadTasks();
+          this.setTasks(this.tasks.filter((t) => t.id !== id));
           this.closeDeleteModal();
         },
         error: (err: ApiError) => {
@@ -207,9 +228,13 @@ export class TaskManagerComponent {
     this.errorMessage = err.error || fallback;
   }
 
-  // Replaces a task without mutating the array, then re-applies the filters
-  private replaceTask(task: Task) {
-    this.tasks = this.tasks.map((t) => (t.id === task.id ? task : t));
+  // The task list is never mutated: it is replaced, then the filters are re-applied
+  private setTasks(tasks: Task[]) {
+    this.tasks = tasks;
     this.applyFilter();
+  }
+
+  private replaceTask(task: Task) {
+    this.setTasks(this.tasks.map((t) => (t.id === task.id ? task : t)));
   }
 }

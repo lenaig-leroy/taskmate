@@ -38,7 +38,7 @@
           [attr.aria-label]="'auth.showPassword' | translate"
           [attr.aria-pressed]="showPassword"
         >
-          <i [class]="showPassword ? 'fa-solid fa-eye-slash' : 'fa-solid fa-eye'"></i>
+          <fa-icon [icon]="showPassword ? icons.hide : icons.show" />
         </button>
       </div>
 
