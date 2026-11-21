@@ -18,6 +18,8 @@ const username = () =>
     .isLength({ min: 3, max: 50 })
     .withMessage(ERRORS.USERNAME_LENGTH);
 
+// Lowercased so that "Alice@Example.com" and "alice@example.com" are the same account.
+// Not normalizeEmail(): it rewrites Gmail addresses (removes dots and "+tags").
 const email = () =>
   body('email')
     .trim()
@@ -25,7 +27,7 @@ const email = () =>
     .withMessage(ERRORS.EMAIL_REQUIRED)
     .isEmail()
     .withMessage(ERRORS.EMAIL_INVALID)
-    .normalizeEmail();
+    .toLowerCase();
 
 const newPassword = (field) =>
   body(field)

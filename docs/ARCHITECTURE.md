@@ -85,6 +85,10 @@ Two tables, created from the Sequelize models (`snake_case` columns).
 
 A user has many tasks; deleting a user deletes their tasks. Every task query is filtered by `user_id`, so a user can never read or change someone else's tasks.
 
+**Index**: `tasks (user_id, created_at)` matches the main query (a user's tasks, newest first). PostgreSQL does not index foreign keys automatically.
+
+**Emails** are trimmed and lowercased before being stored or compared, so `Alice@Example.com` and `alice@example.com` are the same account.
+
 ## REST API
 
 Base URL: `http://localhost:3000/api`. Authenticated routes expect an `Authorization: Bearer <token>` header.

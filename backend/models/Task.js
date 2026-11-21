@@ -49,6 +49,11 @@ const Task = sequelize.define(
     tableName: 'tasks',
     timestamps: true,
     underscored: true, // snake_case columns: user_id, due_date, created_at...
+    indexes: [
+      // Matches the main query: a user's tasks, newest first (see taskService.getUserTasks).
+      // PostgreSQL does not index foreign keys automatically.
+      { name: 'tasks_user_id_created_at', fields: ['user_id', 'created_at'] },
+    ],
   }
 );
 
