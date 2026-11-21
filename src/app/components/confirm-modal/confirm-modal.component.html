@@ -29,8 +29,15 @@
   </div>
 
   <div class="modal-actions">
-    <button class="btn-cancel" (click)="onCancel()">{{ cancelText | translate }}</button>
-    <button [class]="isDanger ? 'btn-danger' : 'btn-confirm'" (click)="onConfirm()">
+    <button #cancelButton class="btn-cancel" (click)="onCancel()" [disabled]="busy">
+      {{ cancelText | translate }}
+    </button>
+    <button
+      [class]="isDanger ? 'btn-danger' : 'btn-confirm'"
+      (click)="onConfirm()"
+      [disabled]="busy"
+      [attr.aria-busy]="busy"
+    >
       <i [class]="'fa-solid ' + confirmIcon"></i> {{ confirmText | translate }}
     </button>
   </div>

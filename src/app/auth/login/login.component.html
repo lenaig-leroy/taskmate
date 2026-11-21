@@ -56,7 +56,9 @@
         </div>
       }
 
-      <button type="submit" class="btn-news">{{ 'login.submit' | translate }}</button>
+      <button type="submit" class="btn-news" [disabled]="submitting" [attr.aria-busy]="submitting">
+        {{ (submitting ? 'common.loading' : 'login.submit') | translate }}
+      </button>
     </form>
 
     @if (error) {

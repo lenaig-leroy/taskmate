@@ -73,7 +73,7 @@
 </section>
 
 @if (showModal) {
-  <div class="modal-overlay" (click)="closeModal()"></div>
+  <div class="modal-overlay" (click)="requestCloseModal()"></div>
 
   <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="task-modal-title">
     <div class="modal-header">
@@ -92,6 +92,7 @@
     <app-task-form
       [taskToEdit]="taskToEdit"
       [serverError]="formError"
+      [saving]="saving"
       (taskAdded)="onTaskAdded($event)"
       (taskModified)="onTaskModified($event)"
       (cancelForm)="closeModal()"
@@ -109,6 +110,7 @@
     confirmText="tasks.deleteDialog.submit"
     confirmIcon="fa-trash"
     [isDanger]="true"
+    [busy]="deleting"
     (confirm)="confirmDelete()"
     (cancel)="closeDeleteModal()"
   >

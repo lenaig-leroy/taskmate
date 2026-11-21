@@ -4,6 +4,7 @@
       >{{ 'task.form.title' | translate }} <span class="required">*</span></label
     >
     <input
+      #titleInput
       id="task-title"
       type="text"
       [placeholder]="'task.form.titlePlaceholder' | translate"
@@ -54,11 +55,13 @@
   }
 
   <div class="form-actions">
-    <button type="button" class="btn-cancel" (click)="onCancel()">
+    <button type="button" class="btn-cancel" (click)="onCancel()" [disabled]="saving">
       {{ 'common.cancel' | translate }}
     </button>
-    <button type="submit" class="btn-submit">
-      {{ (taskToEdit ? 'task.form.save' : 'task.form.create') | translate }}
+    <button type="submit" class="btn-submit" [disabled]="saving" [attr.aria-busy]="saving">
+      {{
+        (saving ? 'common.saving' : taskToEdit ? 'task.form.save' : 'task.form.create') | translate
+      }}
     </button>
   </div>
 </form>

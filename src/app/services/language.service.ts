@@ -2,6 +2,7 @@
 // Order: the user's last choice, then the browser language, then English.
 
 import { DOCUMENT, Injectable, computed, inject } from '@angular/core';
+import { Meta } from '@angular/platform-browser';
 import { TranslateService } from '@ngx-translate/core';
 import { Observable } from 'rxjs';
 
@@ -22,6 +23,17 @@ const isLanguage = (value: string | null | undefined): value is Language =>
 export class LanguageService {
   private readonly translate = inject(TranslateService);
   private readonly document = inject(DOCUMENT);
+  private readonly meta = inject(Meta);
+
+  constructor() {
+    // Page description (search engines, link previews) follows the language
+    this.translate.onLangChange.subscribe(() =>
+      this.meta.updateTag({
+        name: 'description',
+        content: this.translate.instant('meta.description'),
+      })
+    );
+  }
 
   readonly current = computed<Language>(() => {
     const lang = this.translate.currentLang();

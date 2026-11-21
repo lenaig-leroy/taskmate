@@ -6,7 +6,7 @@ import { LoginComponent } from './auth/login/login.component';
 import { RegisterComponent } from './auth/register/register.component';
 import { ProfileComponent } from './auth/profile/profile.component';
 import { TaskManagerComponent } from './components/task-manager/task-manager.component';
-import { authGuard } from './auth/auth.guard';
+import { authGuard, guestGuard } from './auth/auth.guard';
 
 @Component({
   selector: 'app-not-found',
@@ -20,11 +20,27 @@ import { authGuard } from './auth/auth.guard';
 })
 export class NotFoundComponent {}
 
+// `title` is a translation key, see PageTitleStrategy
 export const routes: Routes = [
   { path: '', component: HomeComponent },
-  { path: 'login', component: LoginComponent },
-  { path: 'register', component: RegisterComponent },
-  { path: 'tasks', component: TaskManagerComponent, canActivate: [authGuard] },
-  { path: 'profile', component: ProfileComponent, canActivate: [authGuard] },
-  { path: '**', component: NotFoundComponent }, // Must stay last
+  { path: 'login', component: LoginComponent, canActivate: [guestGuard], title: 'login.title' },
+  {
+    path: 'register',
+    component: RegisterComponent,
+    canActivate: [guestGuard],
+    title: 'register.title',
+  },
+  {
+    path: 'tasks',
+    component: TaskManagerComponent,
+    canActivate: [authGuard],
+    title: 'tasks.title',
+  },
+  {
+    path: 'profile',
+    component: ProfileComponent,
+    canActivate: [authGuard],
+    title: 'profile.title',
+  },
+  { path: '**', component: NotFoundComponent, title: 'notFound.title' }, // Must stay last
 ];

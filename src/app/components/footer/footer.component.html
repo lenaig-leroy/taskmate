@@ -1,5 +1,5 @@
 <footer class="app-footer">
-  <div class="container d-flex justify-content-between align-items-center">
+  <div class="container">
     <div class="footer-left">
       <img
         src="assets/logo-favicon.svg"
@@ -8,26 +8,7 @@
       />
       <span class="footer-brand">TaskMate</span>
       <span class="footer-sep">&nbsp;&middot;&nbsp;</span>
-      <small class="footer-copy">© 2026 TaskMate</small>
-    </div>
-
-    <nav class="footer-nav d-flex" aria-label="Footer">
-      <span class="footer-item">{{ 'footer.about' | translate }}</span>
-      <span class="footer-item">{{ 'footer.contact' | translate }}</span>
-      <span class="footer-item">{{ 'footer.terms' | translate }}</span>
-      <span class="footer-item">{{ 'footer.privacy' | translate }}</span>
-    </nav>
-
-    <div
-      class="footer-social d-flex align-items-center"
-      [attr.aria-label]="'footer.social' | translate"
-    >
-      <span class="social-item" aria-hidden="true">
-        <i class="fa-brands fa-instagram" aria-hidden="true"></i>
-      </span>
-      <span class="social-item" aria-hidden="true">
-        <i class="fa-brands fa-linkedin" aria-hidden="true"></i>
-      </span>
+      <small class="footer-copy">© {{ year }} TaskMate</small>
     </div>
   </div>
 </footer>

@@ -89,50 +89,23 @@
 }
 
 /* ============================================
-   NEWSLETTER SECTION
+   CALL TO ACTION
    ============================================ */
 
-.newsletter {
-  margin-top: 1.5rem;
-}
-
-.newsletter-title {
-  margin-bottom: 0.75rem;
-  font-size: 26px;
-  font-weight: 600;
-  color: #233251;
-}
-
-.newsletter-form {
-  display: flex;
+.hero-cta {
+  display: inline-flex;
   align-items: center;
-  gap: 0.75rem;
-  width: 100%;
+  gap: 0.6rem;
+  margin-top: 0.5rem;
+  padding: 0.85rem 1.6rem;
+  font-size: 18px;
+  text-decoration: none;
 }
 
-.newsletter-form input[type='email'] {
-  flex: 1 1 auto;
-  min-width: 0;
-  padding: 0.75rem;
-  border: 1px solid rgba(16, 32, 58, 0.12);
-  border-radius: 8px;
-  font-size: 14px;
-  color: #233251;
-  background-color: #cadbff;
+.hero-cta:hover,
+.hero-cta:focus-visible {
+  color: #fff;
 }
-
-.newsletter-form .btn-news {
-  flex: 0 0 auto;
-}
-
-.newsletter-form input[type='email']::placeholder {
-  color: #577ecd;
-  opacity: 1;
-}
-
-/* ============================================
-   NEWSLETTER BUTTON
-   ============================================ */
 
 .btn-news {
   padding: 0.75rem 1rem;
@@ -179,19 +152,11 @@
     margin: 0 auto 1rem auto;
   }
 
-  .newsletter-form {
-    justify-content: center;
-  }
-
   .home-hero h1 {
     font-size: 32px;
   }
 
   .home-hero .lead {
-    font-size: 22px;
-  }
-
-  .newsletter-title {
     font-size: 22px;
   }
 }
@@ -215,10 +180,6 @@
   }
 
   .home-hero .lead {
-    font-size: 20px;
-  }
-
-  .newsletter-title {
     font-size: 20px;
   }
 
@@ -251,31 +212,6 @@
     margin-bottom: 1.25rem;
   }
 
-  .newsletter {
-    margin-top: 1.25rem;
-  }
-
-  .newsletter-title {
-    font-size: 18px;
-    margin-bottom: 0.65rem;
-  }
-
-  .newsletter-form {
-    flex-direction: column;
-    gap: 0.65rem;
-  }
-
-  .newsletter-form input[type='email'] {
-    padding: 0.7rem;
-    font-size: 15px;
-  }
-
-  .newsletter-form .btn-news {
-    width: 100%;
-    padding: 0.75rem 0.85rem;
-    font-size: 14px;
-  }
-
   .hero-image {
     width: 240px;
   }
@@ -301,14 +237,6 @@
 
   .home-hero .lead {
     font-size: 17px;
-  }
-
-  .newsletter-title {
-    font-size: 17px;
-  }
-
-  .newsletter-form input[type='email'] {
-    font-size: 14px;
   }
 
   .hero-image {

@@ -3,7 +3,9 @@
     "close": "Close",
     "cancel": "Cancel",
     "confirm": "Confirm",
-    "logoAlt": "TaskMate logo"
+    "logoAlt": "TaskMate logo",
+    "saving": "Saving...",
+    "loading": "Please wait..."
   },
   "lang": {
     "label": "Language"
@@ -17,22 +19,13 @@
     "register": "Sign up",
     "toggleMenu": "Open or close the menu"
   },
-  "footer": {
-    "about": "About",
-    "contact": "Contact us",
-    "terms": "Terms of use",
-    "privacy": "Privacy policy",
-    "social": "Social networks"
-  },
   "home": {
     "banner": "Your productivity companion, to manage your tasks and projects every day.",
     "title": "Get organized. Prioritize your tasks. Achieve your projects.",
     "lead": "Always by your side to get more done, faster.",
-    "newsletterTitle": "Get our newsletter:",
-    "newsletterPlaceholder": "Your email address",
-    "newsletterSubmit": "Subscribe",
-    "illustration": "Task management illustration",
-    "mockupAlt": "TaskMate on a mobile phone"
+    "mockupAlt": "TaskMate on a mobile phone",
+    "ctaTasks": "Go to my tasks",
+    "ctaLogin": "Log in"
   },
   "auth": {
     "username": "Username",
@@ -189,5 +182,8 @@
     "USERNAME_TAKEN": "This username is already taken",
     "CONFLICT": "This resource already exists",
     "SERVER_ERROR": "Server error"
+  },
+  "meta": {
+    "description": "TaskMate: a simple task manager to create, prioritize and track your tasks."
   }
 }

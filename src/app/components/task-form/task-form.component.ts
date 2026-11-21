@@ -1,6 +1,16 @@
 // Create or edit a task: edit mode when taskToEdit is set
 
-import { Component, EventEmitter, Input, OnChanges, Output, SimpleChanges } from '@angular/core';
+import {
+  AfterViewInit,
+  Component,
+  ElementRef,
+  EventEmitter,
+  Input,
+  OnChanges,
+  Output,
+  SimpleChanges,
+  viewChild,
+} from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { TranslatePipe } from '@ngx-translate/core';
 import { TASK_PRIORITIES, TASK_STATUSES, Task } from '../../models/task';
@@ -19,10 +29,12 @@ const emptyTask = (): Task => ({
   templateUrl: './task-form.component.html',
   styleUrls: ['./task-form.component.css'],
 })
-export class TaskFormComponent implements OnChanges {
+export class TaskFormComponent implements OnChanges, AfterViewInit {
   @Input() taskToEdit?: Task;
   /** Error returned by the API, shown under the form */
   @Input() serverError = '';
+  /** True while the parent is saving: the buttons are disabled */
+  @Input() saving = false;
 
   @Output() taskAdded = new EventEmitter<Task>();
   @Output() taskModified = new EventEmitter<Task>();
@@ -30,6 +42,8 @@ export class TaskFormComponent implements OnChanges {
 
   protected readonly statuses = TASK_STATUSES;
   protected readonly priorities = TASK_PRIORITIES;
+
+  private readonly titleInput = viewChild.required<ElementRef<HTMLInputElement>>('titleInput');
 
   task: Task = emptyTask();
   /** Translation key of the local validation error */
@@ -43,7 +57,13 @@ export class TaskFormComponent implements OnChanges {
     this.task = this.taskToEdit ? { ...this.taskToEdit } : emptyTask();
   }
 
+  // The form opens in a modal: the title field gets the focus right away
+  ngAfterViewInit() {
+    this.titleInput().nativeElement.focus();
+  }
+
   onSubmit() {
+    if (this.saving) return;
     if (!this.task.title.trim()) {
       this.errorMessage = 'task.form.titleRequired';
       return;

@@ -1,4 +1,13 @@
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import {
+  AfterViewInit,
+  Component,
+  ElementRef,
+  EventEmitter,
+  HostListener,
+  Input,
+  Output,
+  viewChild,
+} from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
 
 // Reusable confirmation dialog: the parent decides what happens on confirm or cancel.
@@ -9,7 +18,7 @@ import { TranslatePipe } from '@ngx-translate/core';
   templateUrl: './confirm-modal.component.html',
   styleUrls: ['./confirm-modal.component.css'],
 })
-export class ConfirmModalComponent {
+export class ConfirmModalComponent implements AfterViewInit {
   @Input() title = 'common.confirm';
   @Input() message = '';
   /** Name of the item concerned (user data, not translated), highlighted under the message */
@@ -21,16 +30,26 @@ export class ConfirmModalComponent {
   @Input() cancelText = 'common.cancel';
   /** Red confirm button for destructive actions */
   @Input() isDanger = false;
+  /** True while the parent processes the confirmation: the buttons are disabled */
+  @Input() busy = false;
 
   @Output() confirm = new EventEmitter<void>();
-  /** Emitted by the cancel button, the close button and a click on the overlay */
+  /** Emitted by the cancel button, the close button, Escape and a click on the overlay */
   @Output() cancel = new EventEmitter<void>();
 
-  onConfirm() {
-    this.confirm.emit();
+  private readonly cancelButton = viewChild.required<ElementRef<HTMLButtonElement>>('cancelButton');
+
+  // The safe choice gets the focus: pressing Enter by reflex does not delete anything
+  ngAfterViewInit() {
+    this.cancelButton().nativeElement.focus();
   }
 
+  @HostListener('document:keydown.escape')
   onCancel() {
-    this.cancel.emit();
+    if (!this.busy) this.cancel.emit();
+  }
+
+  onConfirm() {
+    if (!this.busy) this.confirm.emit();
   }
 }

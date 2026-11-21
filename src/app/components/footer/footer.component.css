@@ -14,7 +14,7 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
+  justify-content: center;
   gap: 1rem;
 }
 
@@ -43,68 +43,6 @@
 
 .footer-copy {
   color: #cfe3ff;
-}
-
-/* ============================================
-   CENTER SECTION (NAVIGATION)
-   ============================================ */
-
-.footer-nav {
-  display: flex;
-  flex: 1 1 auto;
-  justify-content: center;
-  align-items: center;
-  gap: 0.75rem;
-  flex-wrap: wrap;
-  max-width: 720px;
-  margin: 0 auto;
-}
-
-.footer-nav .footer-item {
-  padding: 0.25rem 0.5rem;
-  border-radius: 8px;
-  color: #ffffff;
-  transition: transform 180ms ease;
-  cursor: default;
-  user-select: none;
-}
-
-.footer-nav .footer-item:hover {
-  transform: translateY(-2px);
-}
-
-/* ============================================
-   RIGHT SECTION (SOCIAL LINKS)
-   ============================================ */
-
-.footer-social {
-  display: flex;
-  flex: 0 0 auto;
-  align-items: center;
-  gap: 0.6rem;
-}
-
-.social-item {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0.08rem;
-  transition:
-    transform 160ms ease,
-    opacity 160ms ease;
-  cursor: default;
-  user-select: none;
-}
-
-.social-item:hover {
-  opacity: 0.95;
-  transform: translateY(-2px);
-}
-
-.social-item i {
-  display: block;
-  font-size: 20px;
-  color: #ffffff;
 }
 
 /* ============================================
@@ -138,25 +76,6 @@
   .footer-copy {
     font-size: 0.9rem;
   }
-
-  .footer-nav {
-    flex-wrap: wrap;
-    gap: 0.5rem;
-    max-width: 100%;
-  }
-
-  .footer-nav .footer-item {
-    padding: 0.35rem 0.65rem;
-    font-size: 0.9rem;
-  }
-
-  .footer-social {
-    gap: 0.8rem;
-  }
-
-  .social-item i {
-    font-size: 22px;
-  }
 }
 
 /* ============================================
@@ -184,23 +103,6 @@
   .footer-copy {
     font-size: 0.85rem;
   }
-
-  .footer-nav {
-    gap: 0.4rem;
-  }
-
-  .footer-nav .footer-item {
-    padding: 0.3rem 0.55rem;
-    font-size: 0.85rem;
-  }
-
-  .footer-social {
-    gap: 0.7rem;
-  }
-
-  .social-item i {
-    font-size: 20px;
-  }
 }
 
 /* ============================================
@@ -218,14 +120,5 @@
 
   .footer-copy {
     font-size: 0.8rem;
-  }
-
-  .footer-nav .footer-item {
-    padding: 0.25rem 0.5rem;
-    font-size: 0.8rem;
-  }
-
-  .social-item i {
-    font-size: 18px;
   }
 }

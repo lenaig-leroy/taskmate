@@ -3,7 +3,9 @@
     "close": "Fermer",
     "cancel": "Annuler",
     "confirm": "Confirmer",
-    "logoAlt": "Logo TaskMate"
+    "logoAlt": "Logo TaskMate",
+    "saving": "Enregistrement...",
+    "loading": "Veuillez patienter..."
   },
   "lang": {
     "label": "Langue"
@@ -17,22 +19,13 @@
     "register": "Créer un compte",
     "toggleMenu": "Ouvrir ou fermer le menu"
   },
-  "footer": {
-    "about": "À propos",
-    "contact": "Nous contacter",
-    "terms": "Conditions d'utilisation",
-    "privacy": "Politique de confidentialité",
-    "social": "Réseaux sociaux"
-  },
   "home": {
     "banner": "Votre compagnon de productivité, pour gérer vos tâches et vos projets au quotidien.",
     "title": "Organisez-vous. Priorisez vos tâches. Accomplissez vos projets.",
     "lead": "Toujours à vos côtés pour accomplir plus, plus vite.",
-    "newsletterTitle": "Recevez notre newsletter :",
-    "newsletterPlaceholder": "Votre adresse e-mail",
-    "newsletterSubmit": "S'inscrire",
-    "illustration": "Illustration de gestion de tâches",
-    "mockupAlt": "TaskMate sur un téléphone mobile"
+    "mockupAlt": "TaskMate sur un téléphone mobile",
+    "ctaTasks": "Voir mes tâches",
+    "ctaLogin": "Se connecter"
   },
   "auth": {
     "username": "Nom d'utilisateur",
@@ -189,5 +182,8 @@
     "USERNAME_TAKEN": "Ce nom d'utilisateur est déjà pris",
     "CONFLICT": "Cette ressource existe déjà",
     "SERVER_ERROR": "Erreur serveur"
+  },
+  "meta": {
+    "description": "TaskMate : un gestionnaire de tâches simple pour créer, prioriser et suivre vos tâches."
   }
 }

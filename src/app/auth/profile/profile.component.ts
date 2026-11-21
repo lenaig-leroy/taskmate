@@ -3,6 +3,7 @@
 import { Component, OnInit, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { TranslatePipe } from '@ngx-translate/core';
+import { finalize } from 'rxjs';
 import { AuthService } from '../auth.service';
 import { ApiError } from '../../interceptors/error.interceptor';
 
@@ -30,6 +31,8 @@ export class ProfileComponent implements OnInit {
   // Translation keys or API message, displayed with the translate pipe
   message = '';
   error = '';
+  /** True while a request is pending: the submit buttons are disabled */
+  submitting = false;
 
   ngOnInit() {
     const user = this.auth.getUser();
@@ -40,19 +43,25 @@ export class ProfileComponent implements OnInit {
   }
 
   updateProfile() {
+    if (this.submitting) return;
     this.clearMessages();
     if (!this.username || !this.email) {
       this.error = 'profile.errors.required';
       return;
     }
 
-    this.auth.updateUser(this.username, this.email).subscribe({
-      next: () => this.showSuccess('profile.updated'),
-      error: (err: ApiError) => (this.error = err.error || 'profile.errors.updateFailed'),
-    });
+    this.submitting = true;
+    this.auth
+      .updateUser(this.username, this.email)
+      .pipe(finalize(() => (this.submitting = false)))
+      .subscribe({
+        next: () => this.showSuccess('profile.updated'),
+        error: (err: ApiError) => (this.error = err.error || 'profile.errors.updateFailed'),
+      });
   }
 
   updatePassword() {
+    if (this.submitting) return;
     this.clearMessages();
     if (!this.oldPassword || !this.newPassword || !this.confirmPassword) {
       this.error = 'profile.errors.allPasswordFields';
@@ -67,14 +76,18 @@ export class ProfileComponent implements OnInit {
       return;
     }
 
-    this.auth.changePassword(this.oldPassword, this.newPassword).subscribe({
-      next: () => {
-        this.oldPassword = this.newPassword = this.confirmPassword = '';
-        this.showPasswordSection = false;
-        this.showSuccess('profile.passwordChanged');
-      },
-      error: (err: ApiError) => (this.error = err.error || 'profile.errors.passwordFailed'),
-    });
+    this.submitting = true;
+    this.auth
+      .changePassword(this.oldPassword, this.newPassword)
+      .pipe(finalize(() => (this.submitting = false)))
+      .subscribe({
+        next: () => {
+          this.oldPassword = this.newPassword = this.confirmPassword = '';
+          this.showPasswordSection = false;
+          this.showSuccess('profile.passwordChanged');
+        },
+        error: (err: ApiError) => (this.error = err.error || 'profile.errors.passwordFailed'),
+      });
   }
 
   private clearMessages() {

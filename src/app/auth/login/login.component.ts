@@ -23,6 +23,8 @@ export class LoginComponent {
   /** Translation key or API message */
   error = '';
   showPassword = false;
+  /** True while the request is pending: the button is disabled */
+  submitting = false;
 
   constructor() {
     // Set by the errorInterceptor when the session has expired
@@ -44,17 +46,20 @@ export class LoginComponent {
   }
 
   submit() {
+    if (this.submitting) return;
     if (this.loginForm.invalid) {
       this.loginForm.markAllAsTouched(); // Shows the validation errors
       return;
     }
 
     this.error = '';
+    this.submitting = true;
     const { email, password } = this.loginForm.getRawValue();
 
     this.auth.login(email, password).subscribe({
       next: () => this.router.navigate(['/tasks']),
       error: (err: ApiError) => {
+        this.submitting = false;
         this.error = err.error || 'login.failed';
         this.loginForm.controls.password.reset();
       },

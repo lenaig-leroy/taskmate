@@ -43,6 +43,8 @@ export class RegisterComponent {
   // Translation keys or API message, displayed with the translate pipe
   message = '';
   error = '';
+  /** True while the request is pending, and during the redirect after success */
+  submitting = false;
 
   get username() {
     return this.registerForm.controls.username;
@@ -65,12 +67,14 @@ export class RegisterComponent {
   }
 
   submit() {
+    if (this.submitting) return;
     if (this.registerForm.invalid) {
       this.registerForm.markAllAsTouched(); // Shows the validation errors
       return;
     }
 
     this.error = '';
+    this.submitting = true;
     const { username, email, password } = this.registerForm.getRawValue();
 
     this.auth.register(username, email, password).subscribe({
@@ -79,6 +83,7 @@ export class RegisterComponent {
         setTimeout(() => this.router.navigate(['/tasks']), REDIRECT_DELAY_MS);
       },
       error: (err: ApiError) => {
+        this.submitting = false;
         this.error = err.error || 'register.failed';
         this.message = '';
       },

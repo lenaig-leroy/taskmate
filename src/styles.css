@@ -73,3 +73,12 @@ app-footer {
     font-size: 14px;
   }
 }
+
+/* Disabled buttons (pending requests): no hover effect */
+button:disabled,
+button:disabled:hover {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+  filter: none;
+}

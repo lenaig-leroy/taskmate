@@ -161,18 +161,27 @@ Angular 21 with standalone components, `inject()`, the built-in control flow (`@
 
 | Folder (`src/app/`) | Content                                                                            |
 | ------------------- | ---------------------------------------------------------------------------------- |
-| `auth/`             | Login, register and profile pages, `AuthService`, `authGuard`                      |
+| `auth/`             | Login, register and profile pages, `AuthService`, `authGuard` and `guestGuard`     |
 | `components/`       | Navbar, footer, task page (`task-manager`), list, form, confirmation dialog        |
 | `home/`             | Home page                                                                          |
 | `interceptors/`     | Adds the JWT; turns HTTP errors into translation keys and handles expired sessions |
 | `models/`           | `Task` and `User` interfaces, task values                                          |
-| `services/`         | `TaskService` (API calls), `LanguageService` (FR/EN)                               |
+| `services/`         | `TaskService` (API calls), `LanguageService` (FR/EN), `PageTitleStrategy`          |
 
 Notable behaviors:
 
 - **Optimistic update** when a task is checked: the UI changes right away and is rolled back if the API call fails.
 - **No lost input**: if saving a task fails, the dialog stays open with the error and the user's input.
+- **No double submissions**: buttons are disabled while a request is pending.
 - **No mutation of `@Input()` data**: child components emit copies, the task page owns the state.
+- **Route guards**: `authGuard` sends logged-out users to the login page, `guestGuard` sends logged-in users from the login and sign-up pages to their tasks.
+- **Tab titles**: each route declares a translation key, turned into "My tasks · TaskMate" by a custom `TitleStrategy`.
+
+Accessibility:
+
+- Dialogs have `role="dialog"` / `role="alertdialog"`, close with **Escape**, and give the focus back to the element that opened them.
+- The task form focuses its title field; the delete dialog focuses **Cancel**, so pressing Enter by reflex deletes nothing.
+- Inputs without a visible label have a translated `aria-label`; toggle buttons expose `aria-pressed`, pending buttons `aria-busy`.
 
 ## Internationalization (FR/EN)
 

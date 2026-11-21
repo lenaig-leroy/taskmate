@@ -20,7 +20,9 @@
         [attr.aria-label]="'auth.email' | translate"
         required
       />
-      <button type="submit" class="btn-news">{{ 'profile.update' | translate }}</button>
+      <button type="submit" class="btn-news" [disabled]="submitting">
+        {{ 'profile.update' | translate }}
+      </button>
     </form>
 
     <div class="password-section">
@@ -68,7 +70,7 @@
               required
             />
           </div>
-          <button type="submit" class="btn-news btn-password">
+          <button type="submit" class="btn-news btn-password" [disabled]="submitting">
             {{ 'profile.submitPassword' | translate }}
           </button>
         </form>

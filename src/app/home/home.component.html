@@ -6,24 +6,23 @@
       <h1>{{ 'home.title' | translate }}</h1>
       <p class="lead">{{ 'home.lead' | translate }}</p>
 
-      <div class="newsletter">
-        <div class="separator-horizontal" aria-hidden="true"></div>
-        <div class="newsletter-title">{{ 'home.newsletterTitle' | translate }}</div>
-        <!-- Decorative only: the newsletter is not implemented -->
-        <form class="newsletter-form" (submit)="$event.preventDefault()">
-          <input
-            type="email"
-            name="email"
-            [placeholder]="'home.newsletterPlaceholder' | translate"
-            [attr.aria-label]="'home.newsletterPlaceholder' | translate"
-          />
-          <button type="submit" class="btn-news">{{ 'home.newsletterSubmit' | translate }}</button>
-        </form>
-      </div>
+      <div class="separator-horizontal" aria-hidden="true"></div>
+
+      @if (auth.isAuthenticated()) {
+        <a routerLink="/tasks" class="btn-news hero-cta">
+          {{ 'home.ctaTasks' | translate }}
+          <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+        </a>
+      } @else {
+        <a routerLink="/login" class="btn-news hero-cta">
+          {{ 'home.ctaLogin' | translate }}
+          <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+        </a>
+      }
     </div>
   </div>
 
-  <div class="hero-right" role="img" [attr.aria-label]="'home.illustration' | translate">
+  <div class="hero-right">
     <div class="hero-media">
       <picture>
         <source srcset="assets/mock-up.webp" type="image/webp" />
