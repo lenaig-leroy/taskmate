@@ -88,10 +88,10 @@ Then open <http://localhost:4200>.
 
 ## Demo accounts
 
-| Email               | Password |
-| ------------------- | -------- |
-| `alice@example.com` | `secret` |
-| `bob@example.com`   | `secret` |
+| Email              | Password |
+| ------------------ | -------- |
+| `john@example.com` | `secret` |
+| `mary@example.com` | `secret` |
 
 ## Scripts
 

@@ -88,10 +88,10 @@ Ouvrez ensuite <http://localhost:4200>.
 
 ## Comptes de démonstration
 
-| Email               | Mot de passe |
-| ------------------- | ------------ |
-| `alice@example.com` | `secret`     |
-| `bob@example.com`   | `secret`     |
+| Email              | Mot de passe |
+| ------------------ | ------------ |
+| `john@example.com` | `secret`     |
+| `mary@example.com` | `secret`     |
 
 ## Commandes
 

@@ -1,5 +1,3 @@
-// No try/catch needed: Express 5 forwards errors from async handlers to the errorHandler
-
 const authService = require('../services/authService');
 const { ERRORS } = require('../errors');
 
@@ -50,8 +48,7 @@ const changePassword = async (req, res) => {
   const { oldPassword, newPassword } = req.body;
   const user = await authService.updatePassword(req.user.id, oldPassword, newPassword);
 
-  // 400, not 401: the user is authenticated, only the input is wrong
-  // (a 401 would trigger the automatic logout on the frontend)
+  // 400 and not 401, otherwise the frontend would log the user out
   if (!user) return res.status(400).json({ error: ERRORS.WRONG_OLD_PASSWORD });
 
   res.json({ message: 'Password changed' });

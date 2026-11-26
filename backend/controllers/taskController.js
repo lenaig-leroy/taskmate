@@ -1,5 +1,3 @@
-// No try/catch needed: Express 5 forwards errors from async handlers to the errorHandler
-
 const taskService = require('../services/taskService');
 const { ERRORS } = require('../errors');
 

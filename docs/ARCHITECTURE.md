@@ -1,6 +1,6 @@
 # TaskMate – Architecture
 
-Technical overview of TaskMate: how the code is organized and why. For installation, see the [README](../README.md).
+Technical overview of TaskMate. For installation, see the [README](../README.md).
 
 ## Contents
 
@@ -160,7 +160,7 @@ A wrong current password returns **400**, not 401: the user is authenticated, on
 
 ## Frontend
 
-Angular 21 with standalone components, `inject()`, the built-in control flow (`@if`, `@for`) and typed reactive forms. Styling with Bootstrap 5 and component CSS.
+Angular 21 with standalone components, `inject()`, the built-in control flow (`@if`, `@for`), typed reactive forms (login, sign-up) and template-driven forms (task form, profile). Styling with Bootstrap 5 (only the modules in use, see `src/bootstrap.scss`) and component CSS. Icons are Font Awesome SVGs, imported one by one.
 
 | Folder (`src/app/`) | Content                                                                            |
 | ------------------- | ---------------------------------------------------------------------------------- |
@@ -207,7 +207,7 @@ Integration tests: each test sends real HTTP requests to the Express app and che
 - **Tools**: the Node.js test runner (`node:test`, no framework to install) and **supertest**, which calls the app without starting a server (hence the split between `app.js` and `server.js`).
 - **Separate database**: `taskmate_test` (or `TEST_DB_NAME`), created if missing. Its tables are recreated when a test file starts and emptied before each test, so every test starts from a clean state. The development database is never used.
 - **One file at a time** (`--test-concurrency=1`): the test files share the same database.
-- **What is covered**: sign-up and login (passwords never returned, emails kept as typed, duplicates), JWT checks (missing, invalid, expired), profile and password change, task validation, partial updates, and isolation between users.
+- **What is covered**: sign-up and login (passwords never returned, emails lowercased but dots and `+tags` kept, duplicates), JWT checks (missing, invalid, expired), profile and password change, task validation, partial updates, and isolation between users.
 
 ```bash
 cd backend
@@ -229,7 +229,6 @@ npm run test:watch   # re-run on every change
 ## Code quality
 
 - **Continuous integration** (`.github/workflows/ci.yml`): on every pull request and every push to `main`, GitHub Actions runs two jobs in parallel. The frontend job runs the linter, the Prettier check, the unit tests and the production build. The API job starts a throwaway PostgreSQL 18 database and runs the integration tests. A pull request whose checks fail should not be merged.
-
-- **ESLint** (with `typescript-eslint`) and **Prettier** for the whole repository: `npm run lint`, `npm run format`.
+- **ESLint** (with `typescript-eslint`) and **Prettier** for the whole repository: `npm run lint`, `npm run format`. In the backend, `no-undef` catches variables used without being declared (TypeScript does it for the frontend).
 - **Line endings** normalized to LF by `.gitattributes`.
-- **Node.js version** declared in `.nvmrc` and in the `engines` field of both `package.json` files.
+- **Node.js and npm versions** declared in `.nvmrc` (Node 22) and in the `engines` field of both `package.json` files (npm 11 or later: older versions write incomplete lock files).

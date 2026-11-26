@@ -47,10 +47,9 @@
           @if (password.errors?.['required']) {
             <small>{{ 'auth.errors.passwordRequired' | translate }}</small>
           }
-          @if (password.errors?.['minlength']) {
+          @if (password.errors?.['minlength']; as minLength) {
             <small>{{
-              'auth.errors.passwordMin'
-                | translate: { min: password.errors?.['minlength'].requiredLength }
+              'auth.errors.passwordMin' | translate: { min: minLength.requiredLength }
             }}</small>
           }
         </div>

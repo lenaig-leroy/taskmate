@@ -4,7 +4,7 @@ const { ERRORS } = require('../errors');
 const KNOWN_ERRORS = {
   SequelizeValidationError: [400, ERRORS.INVALID_DATA],
   SequelizeUniqueConstraintError: [409, ERRORS.CONFLICT],
-  SequelizeDatabaseError: [400, ERRORS.BAD_REQUEST], // e.g. /api/tasks/abc
+  SequelizeDatabaseError: [400, ERRORS.BAD_REQUEST],
   JsonWebTokenError: [401, ERRORS.TOKEN_INVALID],
   TokenExpiredError: [401, ERRORS.TOKEN_EXPIRED],
 };

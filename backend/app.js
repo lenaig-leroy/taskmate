@@ -1,5 +1,3 @@
-// Express application, without starting the server: the tests import it directly
-
 const express = require('express');
 const cors = require('cors');
 const authRoutes = require('./routes/auth');
@@ -16,7 +14,7 @@ app.get('/api/health', (req, res) => res.json({ status: 'OK' }));
 app.use('/api/auth', authRoutes);
 app.use('/api/tasks', taskRoutes);
 
-// Must stay last: unknown routes, then centralized error handling
+// keep these two last
 app.use(notFoundHandler);
 app.use(errorHandler);
 

@@ -17,16 +17,14 @@
             @if (username.errors?.['required']) {
               <small>{{ 'auth.errors.usernameRequired' | translate }}</small>
             }
-            @if (username.errors?.['minlength']) {
+            @if (username.errors?.['minlength']; as minLength) {
               <small>{{
-                'auth.errors.usernameMin'
-                  | translate: { min: username.errors?.['minlength'].requiredLength }
+                'auth.errors.usernameMin' | translate: { min: minLength.requiredLength }
               }}</small>
             }
-            @if (username.errors?.['maxlength']) {
+            @if (username.errors?.['maxlength']; as maxLength) {
               <small>{{
-                'auth.errors.usernameMax'
-                  | translate: { max: username.errors?.['maxlength'].requiredLength }
+                'auth.errors.usernameMax' | translate: { max: maxLength.requiredLength }
               }}</small>
             }
           </div>
@@ -76,10 +74,9 @@
           @if (password.errors?.['required']) {
             <small>{{ 'auth.errors.passwordRequired' | translate }}</small>
           }
-          @if (password.errors?.['minlength']) {
+          @if (password.errors?.['minlength']; as minLength) {
             <small>{{
-              'auth.errors.passwordMin'
-                | translate: { min: password.errors?.['minlength'].requiredLength }
+              'auth.errors.passwordMin' | translate: { min: minLength.requiredLength }
             }}</small>
           }
         </div>

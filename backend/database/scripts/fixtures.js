@@ -12,8 +12,8 @@ const daysFromNow = (days) => {
 
 // Demo accounts (password: secret)
 const sampleUsers = [
-  { username: 'alice', email: 'alice@example.com', password: 'secret' },
-  { username: 'bob', email: 'bob@example.com', password: 'secret' },
+  { username: 'john', email: 'john@example.com', password: 'secret' },
+  { username: 'mary', email: 'mary@example.com', password: 'secret' },
 ];
 
 // owner = index in sampleUsers
