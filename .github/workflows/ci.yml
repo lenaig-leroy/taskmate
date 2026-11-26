@@ -28,10 +28,6 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
 
-      # Node 22 ships with npm 10, which rejects lock files written by npm 11
-      - name: Use npm 11 (same as local development)
-        run: npm install -g npm@11
-
       - name: Install dependencies
         run: npm ci
 
@@ -87,10 +83,6 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
           cache-dependency-path: backend/package-lock.json
-
-      # Node 22 ships with npm 10, which rejects lock files written by npm 11
-      - name: Use npm 11 (same as local development)
-        run: npm install -g npm@11
 
       - name: Install dependencies
         run: npm ci

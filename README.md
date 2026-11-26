@@ -5,8 +5,8 @@
 A full-stack task manager: create, prioritize and track your tasks, in French or English.
 
 [![CI](https://github.com/lenaig-leroy/taskmate/actions/workflows/ci.yml/badge.svg)](https://github.com/lenaig-leroy/taskmate/actions/workflows/ci.yml)
-![Angular](https://img.shields.io/badge/Angular-21-DD0031?logo=angular&logoColor=white)
-![Node.js](https://img.shields.io/badge/Node.js-22-5FA04E?logo=nodedotjs&logoColor=white)
+![Angular](https://img.shields.io/badge/Angular-22-DD0031?logo=angular&logoColor=white)
+![Node.js](https://img.shields.io/badge/Node.js-26-5FA04E?logo=nodedotjs&logoColor=white)
 ![Express](https://img.shields.io/badge/Express-5-000000?logo=express&logoColor=white)
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?logo=postgresql&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)
@@ -39,8 +39,8 @@ A full-stack task manager: create, prioritize and track your tasks, in French or
 
 | Layer    | Technologies                                                     |
 | -------- | ---------------------------------------------------------------- |
-| Frontend | Angular 21, TypeScript, RxJS, ngx-translate, Bootstrap 5         |
-| Backend  | Node.js 22, Express 5, Sequelize, express-validator, JWT, bcrypt |
+| Frontend | Angular 22, TypeScript, RxJS, ngx-translate, Bootstrap 5         |
+| Backend  | Node.js 26, Express 5, Sequelize, express-validator, JWT, bcrypt |
 | Database | PostgreSQL                                                       |
 | Tooling  | ESLint, Prettier, Git / GitHub (pull requests)                   |
 
@@ -48,7 +48,7 @@ A full-stack task manager: create, prioritize and track your tasks, in French or
 
 ### Prerequisites
 
-- [Node.js](https://nodejs.org/) 22 or later (see `.nvmrc`)
+- [Node.js](https://nodejs.org/) 26 or later (see `.nvmrc`)
 - [PostgreSQL](https://www.postgresql.org/download/) 12 or later, running
 
 ### Installation

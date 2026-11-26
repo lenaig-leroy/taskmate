@@ -1,4 +1,11 @@
-import { Component, EventEmitter, Input, Output, inject } from '@angular/core';
+import {
+  Component,
+  EventEmitter,
+  Input,
+  Output,
+  inject,
+  ChangeDetectionStrategy,
+} from '@angular/core';
 import { DatePipe, NgClass } from '@angular/common';
 import { FaIconComponent } from '@fortawesome/angular-fontawesome';
 import { faCalendar } from '@fortawesome/free-regular-svg-icons';
@@ -11,6 +18,7 @@ import { LanguageService } from '../../services/language.service';
   selector: 'app-task-list',
   imports: [NgClass, DatePipe, TranslatePipe, FaIconComponent],
   templateUrl: './task-list.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./task-list.component.css'],
 })
 export class TaskListComponent {

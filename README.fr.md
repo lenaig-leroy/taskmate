@@ -5,8 +5,8 @@
 Un gestionnaire de tâches full-stack : créez, priorisez et suivez vos tâches, en français ou en anglais.
 
 [![CI](https://github.com/lenaig-leroy/taskmate/actions/workflows/ci.yml/badge.svg)](https://github.com/lenaig-leroy/taskmate/actions/workflows/ci.yml)
-![Angular](https://img.shields.io/badge/Angular-21-DD0031?logo=angular&logoColor=white)
-![Node.js](https://img.shields.io/badge/Node.js-22-5FA04E?logo=nodedotjs&logoColor=white)
+![Angular](https://img.shields.io/badge/Angular-22-DD0031?logo=angular&logoColor=white)
+![Node.js](https://img.shields.io/badge/Node.js-26-5FA04E?logo=nodedotjs&logoColor=white)
 ![Express](https://img.shields.io/badge/Express-5-000000?logo=express&logoColor=white)
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?logo=postgresql&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)
@@ -39,8 +39,8 @@ Un gestionnaire de tâches full-stack : créez, priorisez et suivez vos tâches,
 
 | Couche          | Technologies                                                     |
 | --------------- | ---------------------------------------------------------------- |
-| Frontend        | Angular 21, TypeScript, RxJS, ngx-translate, Bootstrap 5         |
-| Backend         | Node.js 22, Express 5, Sequelize, express-validator, JWT, bcrypt |
+| Frontend        | Angular 22, TypeScript, RxJS, ngx-translate, Bootstrap 5         |
+| Backend         | Node.js 26, Express 5, Sequelize, express-validator, JWT, bcrypt |
 | Base de données | PostgreSQL                                                       |
 | Outils          | ESLint, Prettier, Git / GitHub (pull requests)                   |
 
@@ -48,7 +48,7 @@ Un gestionnaire de tâches full-stack : créez, priorisez et suivez vos tâches,
 
 ### Prérequis
 
-- [Node.js](https://nodejs.org/) 22 ou plus (voir `.nvmrc`)
+- [Node.js](https://nodejs.org/) 26 ou plus (voir `.nvmrc`)
 - [PostgreSQL](https://www.postgresql.org/download/) 12 ou plus, démarré
 
 ### Mise en place

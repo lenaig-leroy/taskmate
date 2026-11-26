@@ -10,6 +10,7 @@ import {
   Output,
   SimpleChanges,
   viewChild,
+  ChangeDetectionStrategy,
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { TranslatePipe } from '@ngx-translate/core';
@@ -27,6 +28,7 @@ const emptyTask = (): Task => ({
   selector: 'app-task-form',
   imports: [FormsModule, TranslatePipe],
   templateUrl: './task-form.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./task-form.component.css'],
 })
 export class TaskFormComponent implements OnChanges, AfterViewInit {

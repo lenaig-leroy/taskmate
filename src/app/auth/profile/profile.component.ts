@@ -1,6 +1,6 @@
 // Profile page: update username / email, and change password
 
-import { Component, OnInit, inject } from '@angular/core';
+import { Component, OnInit, inject, ChangeDetectionStrategy } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { FaIconComponent } from '@fortawesome/angular-fontawesome';
 import { faChevronDown, faChevronUp } from '@fortawesome/free-solid-svg-icons';
@@ -15,6 +15,7 @@ const MESSAGE_DURATION_MS = 4000;
   selector: 'app-profile',
   imports: [FormsModule, TranslatePipe, FaIconComponent],
   templateUrl: './profile.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./profile.component.css'],
 })
 export class ProfileComponent implements OnInit {

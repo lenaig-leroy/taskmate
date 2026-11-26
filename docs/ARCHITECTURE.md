@@ -19,7 +19,7 @@ Technical overview of TaskMate. For installation, see the [README](../README.md)
 
 ```text
 ┌──────────────────────┐   HTTP + JSON (JWT)   ┌──────────────────────┐   SQL   ┌────────────┐
-│  Angular 21 (SPA)    │ ────────────────────▶ │  Express 5 REST API  │ ──────▶ │ PostgreSQL │
+│  Angular 22 (SPA)    │ ────────────────────▶ │  Express 5 REST API  │ ──────▶ │ PostgreSQL │
 │  localhost:4200      │ ◀──────────────────── │  localhost:3000/api  │ ◀────── │            │
 └──────────────────────┘                       └──────────────────────┘         └────────────┘
 ```
@@ -28,7 +28,7 @@ The frontend and the backend are two separate applications that only talk throug
 
 ## Backend
 
-Node.js 22, Express 5, Sequelize 6 (ORM), express-validator, JSON Web Tokens, bcrypt.
+Node.js 26, Express 5, Sequelize 6 (ORM), express-validator, JSON Web Tokens, bcrypt.
 
 ### Layers
 
@@ -160,7 +160,7 @@ A wrong current password returns **400**, not 401: the user is authenticated, on
 
 ## Frontend
 
-Angular 21 with standalone components, `inject()`, the built-in control flow (`@if`, `@for`), typed reactive forms (login, sign-up) and template-driven forms (task form, profile). Styling with Bootstrap 5 (only the modules in use, see `src/bootstrap.scss`) and component CSS. Icons are Font Awesome SVGs, imported one by one.
+Angular 22 with standalone components, `inject()`, the built-in control flow (`@if`, `@for`), typed reactive forms (login, sign-up) and template-driven forms (task form, profile). Styling with Bootstrap 5 (only the modules in use, see `src/bootstrap.scss`) and component CSS. Icons are Font Awesome SVGs, imported one by one.
 
 | Folder (`src/app/`) | Content                                                                            |
 | ------------------- | ---------------------------------------------------------------------------------- |
@@ -231,4 +231,4 @@ npm run test:watch   # re-run on every change
 - **Continuous integration** (`.github/workflows/ci.yml`): on every pull request and every push to `main`, GitHub Actions runs two jobs in parallel. The frontend job runs the linter, the Prettier check, the unit tests and the production build. The API job starts a throwaway PostgreSQL 18 database and runs the integration tests. A pull request whose checks fail should not be merged.
 - **ESLint** (with `typescript-eslint`) and **Prettier** for the whole repository: `npm run lint`, `npm run format`. In the backend, `no-undef` catches variables used without being declared (TypeScript does it for the frontend).
 - **Line endings** normalized to LF by `.gitattributes`.
-- **Node.js and npm versions** declared in `.nvmrc` (Node 22) and in the `engines` field of both `package.json` files (npm 11 or later: older versions write incomplete lock files).
+- **Node.js and npm versions** declared in `.nvmrc` (Node 26) and in the `engines` field of both `package.json` files (npm 11 or later, bundled with Node 26: older versions write incomplete lock files).

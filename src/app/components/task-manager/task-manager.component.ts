@@ -1,6 +1,6 @@
 // Tasks page: filters, search, and the create / edit / delete modals
 
-import { Component, HostListener, inject } from '@angular/core';
+import { Component, HostListener, inject, ChangeDetectionStrategy } from '@angular/core';
 import { FaIconComponent } from '@fortawesome/angular-fontawesome';
 import { faFolderOpen } from '@fortawesome/free-regular-svg-icons';
 import {
@@ -34,6 +34,7 @@ export type StatusFilter = 'all' | TaskStatus;
     FaIconComponent,
   ],
   templateUrl: './task-manager.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./task-manager.component.css'],
 })
 export class TaskManagerComponent {

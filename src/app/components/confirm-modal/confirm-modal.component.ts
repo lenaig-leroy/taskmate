@@ -7,6 +7,7 @@ import {
   Input,
   Output,
   viewChild,
+  ChangeDetectionStrategy,
 } from '@angular/core';
 import { FaIconComponent } from '@fortawesome/angular-fontawesome';
 import { IconDefinition } from '@fortawesome/fontawesome-svg-core';
@@ -19,6 +20,7 @@ import { TranslatePipe } from '@ngx-translate/core';
   selector: 'app-confirm-modal',
   imports: [TranslatePipe, FaIconComponent],
   templateUrl: './confirm-modal.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./confirm-modal.component.css'],
 })
 export class ConfirmModalComponent implements AfterViewInit {

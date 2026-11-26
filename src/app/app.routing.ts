@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { RouterLink, Routes } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 import { HomeComponent } from './home/home.component';
@@ -16,6 +16,7 @@ import { authGuard, guestGuard } from './auth/auth.guard';
     <p class="text-muted">{{ 'notFound.text' | translate }}</p>
     <a routerLink="/" class="btn btn-primary mt-3">{{ 'notFound.back' | translate }}</a>
   </div>`,
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [RouterLink, TranslatePipe],
 })
 export class NotFoundComponent {}
