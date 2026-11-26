@@ -33,6 +33,8 @@ module.exports = [
     },
     rules: {
       'no-console': 'off',
+      // Catches variables used without being declared (TypeScript does it for the frontend)
+      'no-undef': 'error',
       'no-unused-vars': ['warn', { argsIgnorePattern: '^_' }],
       'prefer-const': 'error',
       'no-var': 'error',
