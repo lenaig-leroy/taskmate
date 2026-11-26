@@ -1,5 +1,4 @@
-/* Configuration TypeScript principale pour Angular */
-/* Définit les règles de compilation strictes et les options du compilateur Angular */
+/* Main TypeScript configuration: strict compiler and Angular template checks */
 {
   "compileOnSave": false,
   "compilerOptions": {
@@ -27,6 +26,9 @@
   "references": [
     {
       "path": "./tsconfig.app.json"
+    },
+    {
+      "path": "./tsconfig.spec.json"
     }
   ]
 }

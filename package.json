@@ -5,6 +5,8 @@
     "ng": "ng",
     "start": "ng serve",
     "build": "ng build",
+    "test": "ng test --watch=false",
+    "test:watch": "ng test",
     "watch": "ng build --watch --configuration development",
     "format": "prettier --write \"**/*.{ts,js,html,css,scss,json}\"",
     "format:check": "prettier --check \"**/*.{ts,js,html,css,scss,json}\"",
@@ -41,8 +43,10 @@
     "@typescript-eslint/parser": "^8.60.0",
     "eslint": "^10.4.0",
     "eslint-config-prettier": "^10.1.8",
+    "jsdom": "^29.1.1",
     "prettier": "^3.8.3",
-    "typescript": "~5.9.2"
+    "typescript": "~5.9.2",
+    "vitest": "^4.1.12"
   },
   "engines": {
     "node": ">=22.12.0"

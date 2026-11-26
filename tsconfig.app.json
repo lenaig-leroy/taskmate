@@ -1,5 +1,4 @@
-/* Configuration TypeScript pour l'application (frontend) */
-/* Exclut les fichiers de test, utilisé pour la compilation de l'app */
+/* TypeScript configuration for the application build (test files excluded) */
 {
   "extends": "./tsconfig.json",
   "compilerOptions": {

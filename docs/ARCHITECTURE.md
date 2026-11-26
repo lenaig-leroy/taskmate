@@ -214,6 +214,18 @@ cd backend
 npm test
 ```
 
+### Frontend (`src/**/*.spec.ts`)
+
+Unit tests, next to the code they test. The API is replaced by test doubles: no backend needed.
+
+- **Tools**: **Vitest** through the Angular CLI (`@angular/build:unit-test`, the default since Angular 21), **jsdom** as the browser environment, and Angular's `TestBed` and `HttpTestingController`.
+- **What is covered**: the session (`AuthService`), the route guards, both HTTP interceptors (JWT header, error codes turned into translation keys, logout on an expired session), the language choice, and the main components: filters and search, list updates without reloading, optimistic toggle with rollback, plural rules per language, the task form (validation, editing a copy, input kept on a server error) and the confirmation dialog (focus, Escape, busy state).
+
+```bash
+npm test             # run once
+npm run test:watch   # re-run on every change
+```
+
 ## Code quality
 
 - **ESLint** (with `typescript-eslint`) and **Prettier** for the whole repository: `npm run lint`, `npm run format`.

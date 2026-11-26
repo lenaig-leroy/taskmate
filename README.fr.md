@@ -108,12 +108,13 @@ Ouvrez ensuite <http://localhost:4200>.
 
 **Frontend** (racine du projet)
 
-| Commande         | Description                                |
-| ---------------- | ------------------------------------------ |
-| `npm start`      | Lancer l'application en développement      |
-| `npm run build`  | Build de production                        |
-| `npm run lint`   | Vérifier le code du frontend et du backend |
-| `npm run format` | Formater tout le projet avec Prettier      |
+| Commande         | Description                                     |
+| ---------------- | ----------------------------------------------- |
+| `npm start`      | Lancer l'application en développement           |
+| `npm run build`  | Build de production                             |
+| `npm test`       | Lancer les tests unitaires du frontend (Vitest) |
+| `npm run lint`   | Vérifier le code du frontend et du backend      |
+| `npm run format` | Formater tout le projet avec Prettier           |
 
 ## Structure du projet
 
