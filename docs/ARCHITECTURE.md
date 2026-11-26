@@ -12,6 +12,7 @@ Technical overview of TaskMate: how the code is organized and why. For installat
 - [Authentication](#authentication)
 - [Frontend](#frontend)
 - [Internationalization (FR/EN)](#internationalization-fren)
+- [Tests](#tests)
 - [Code quality](#code-quality)
 
 ## Overview
@@ -39,7 +40,8 @@ Route → Middlewares (auth, validation) → Controller → Service → Model �
 
 | Folder / file  | Responsibility                                                                    |
 | -------------- | --------------------------------------------------------------------------------- |
-| `server.js`    | Entry point: middlewares, routes, error handling, startup                         |
+| `app.js`       | Express app: middlewares, routes, error handling (imported by the tests)          |
+| `server.js`    | Entry point: checks the environment, connects to the database, starts the server  |
 | `config/`      | Environment variables (loaded and checked once), database connection              |
 | `routes/`      | Endpoints and the middlewares applied to each of them                             |
 | `middlewares/` | JWT check, input validation, centralized error handling                           |
@@ -48,6 +50,7 @@ Route → Middlewares (auth, validation) → Controller → Service → Model �
 | `models/`      | Sequelize models, associations, and `taskValues.js` (allowed statuses/priorities) |
 | `errors.js`    | Every error code returned by the API                                              |
 | `database/`    | `setup`, `seed`, `reset` and `view` scripts                                       |
+| `test/`        | API tests                                                                         |
 
 ### Design choices
 
@@ -194,6 +197,22 @@ Built with [ngx-translate](https://github.com/ngx-translate/core).
 - **API errors**: the error interceptor turns a code into a key (`EMAIL_TAKEN` → `apiErrors.EMAIL_TAKEN`). Unknown codes fall back to a generic message for the HTTP status.
 
 To add a language: create `src/assets/i18n/<lang>.json` with the same keys, then add the language to `LANGUAGES` in `language.service.ts`.
+
+## Tests
+
+### API (`backend/test/`)
+
+Integration tests: each test sends real HTTP requests to the Express app and checks the responses, down to a real PostgreSQL database.
+
+- **Tools**: the Node.js test runner (`node:test`, no framework to install) and **supertest**, which calls the app without starting a server (hence the split between `app.js` and `server.js`).
+- **Separate database**: `taskmate_test` (or `TEST_DB_NAME`), created if missing. Its tables are recreated when a test file starts and emptied before each test, so every test starts from a clean state. The development database is never used.
+- **One file at a time** (`--test-concurrency=1`): the test files share the same database.
+- **What is covered**: sign-up and login (passwords never returned, emails kept as typed, duplicates), JWT checks (missing, invalid, expired), profile and password change, task validation, partial updates, and isolation between users.
+
+```bash
+cd backend
+npm test
+```
 
 ## Code quality
 

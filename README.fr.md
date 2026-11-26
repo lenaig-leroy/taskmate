@@ -104,6 +104,7 @@ Ouvrez ensuite <http://localhost:4200>.
 | `npm run db:seed`  | Créer les tables et insérer les données de démo     |
 | `npm run db:reset` | ⚠️ Effacer toutes les données et recréer la démo    |
 | `npm run db:view`  | Afficher les utilisateurs et les tâches             |
+| `npm test`         | Lancer les tests de l'API (base de test séparée)    |
 
 **Frontend** (racine du projet)
 
@@ -125,8 +126,10 @@ backend/                 API REST Express
 ├── models/              Modèles Sequelize (User, Task)
 ├── routes/              Points d'entrée de l'API
 ├── services/            Logique métier
+├── test/                Tests de l'API (node:test + supertest)
+├── app.js               Application Express : middlewares, routes, erreurs
 ├── errors.js            Codes d'erreur de l'API
-└── server.js            Point d'entrée
+└── server.js            Point d'entrée : connexion à la base, puis démarrage
 
 src/                     Application Angular
 ├── app/
