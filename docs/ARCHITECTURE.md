@@ -228,6 +228,8 @@ npm run test:watch   # re-run on every change
 
 ## Code quality
 
+- **Continuous integration** (`.github/workflows/ci.yml`): on every pull request and every push to `main`, GitHub Actions runs two jobs in parallel. The frontend job runs the linter, the Prettier check, the unit tests and the production build. The API job starts a throwaway PostgreSQL 18 database and runs the integration tests. A pull request whose checks fail should not be merged.
+
 - **ESLint** (with `typescript-eslint`) and **Prettier** for the whole repository: `npm run lint`, `npm run format`.
 - **Line endings** normalized to LF by `.gitattributes`.
 - **Node.js version** declared in `.nvmrc` and in the `engines` field of both `package.json` files.

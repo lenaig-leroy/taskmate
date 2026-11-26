@@ -1,0 +1,99 @@
+# Continuous integration: every push to main and every pull request is checked.
+# Two jobs run in parallel: the Angular frontend and the API (with a PostgreSQL database).
+
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+# A new push on the same branch cancels the run still in progress
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  frontend:
+    name: Frontend (lint, format, tests, build)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      # Node 22 ships with npm 10, which rejects lock files written by npm 11
+      - name: Use npm 11 (same as local development)
+        run: npm install -g npm@11
+
+      - name: Install dependencies
+        run: npm ci
+
+      # The linter and Prettier cover the whole repository, backend included
+      - name: Lint
+        run: npm run lint
+
+      - name: Check formatting
+        run: npm run format:check
+
+      - name: Unit tests
+        run: npm test
+
+      - name: Production build
+        run: npm run build
+
+  api:
+    name: API (integration tests)
+    runs-on: ubuntu-latest
+
+    # Throwaway PostgreSQL database, started before the steps
+    services:
+      postgres:
+        image: postgres:18
+        env:
+          POSTGRES_USER: taskmate
+          POSTGRES_PASSWORD: taskmate
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+
+    defaults:
+      run:
+        working-directory: backend
+
+    # No .env file in CI: the tests read these variables
+    env:
+      DB_HOST: localhost
+      DB_PORT: 5432
+      DB_USER: taskmate
+      DB_PASSWORD: taskmate
+      TEST_DB_NAME: taskmate_test
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: backend/package-lock.json
+
+      # Node 22 ships with npm 10, which rejects lock files written by npm 11
+      - name: Use npm 11 (same as local development)
+        run: npm install -g npm@11
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Integration tests
+        run: npm test
