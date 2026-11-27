@@ -18,6 +18,7 @@ A full-stack task manager: create, prioritize and track your tasks.
 - [Project structure](#project-structure)
 - [Design](#design)
 - [Documentation](#documentation)
+- [License](#license)
 
 ## Features
 
@@ -151,3 +152,7 @@ The interface was designed before development. Home page mockup:
 ## Documentation
 
 See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the architecture, the database schema, the REST API, the error codes and the internationalization.
+
+## License
+
+© 2026 Lenaïg Leroy. All rights reserved. The code is published to be read, not to be reused.

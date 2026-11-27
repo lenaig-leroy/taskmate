@@ -22,8 +22,7 @@
     "postgresql",
     "jwt"
   ],
-  "author": "",
-  "license": "ISC",
+  "license": "UNLICENSED",
   "dependencies": {
     "bcryptjs": "^3.0.3",
     "cors": "^2.8.5",
@@ -42,5 +41,8 @@
   "private": true,
   "devDependencies": {
     "supertest": "^7.3.2"
+  },
+  "overrides": {
+    "uuid": "^11.1.1"
   }
 }

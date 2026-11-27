@@ -12,7 +12,7 @@ module.exports = [
       'backend/database/backups/**',
     ],
   },
-  // Configuration pour le backend (JavaScript)
+  // Backend (JavaScript, Node.js)
   {
     files: ['backend/**/*.js'],
     languageOptions: {
@@ -40,7 +40,7 @@ module.exports = [
       'no-var': 'error',
     },
   },
-  // Configuration pour le frontend (TypeScript)
+  // Frontend and end-to-end tests (TypeScript)
   {
     files: ['src/**/*.ts', 'e2e/**/*.ts', 'playwright.config.ts'],
     languageOptions: {

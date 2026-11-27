@@ -18,6 +18,7 @@ Un gestionnaire de tâches full-stack : créez, priorisez et suivez vos tâches.
 - [Structure du projet](#structure-du-projet)
 - [Conception](#conception)
 - [Documentation](#documentation)
+- [Licence](#licence)
 
 ## Fonctionnalités
 
@@ -152,3 +153,7 @@ L'interface a été maquettée avant le développement. Maquette de la page d'ac
 ## Documentation
 
 La documentation technique, en anglais, se trouve dans [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) : architecture, schéma de la base de données, API REST, codes d'erreur et traduction.
+
+## Licence
+
+© 2026 Lenaïg Leroy. Tous droits réservés. Le code est publié pour être consulté, pas pour être réutilisé.
