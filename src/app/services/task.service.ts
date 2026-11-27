@@ -1,5 +1,3 @@
-// The JWT is added to every request by the authInterceptor
-
 import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable, map } from 'rxjs';

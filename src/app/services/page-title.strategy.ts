@@ -1,6 +1,3 @@
-// Browser tab title: "<translated page title> · TaskMate", updated when the language changes.
-// Each route declares a translation key in its `title` (see app.routing.ts).
-
 import { Injectable, inject } from '@angular/core';
 import { Title } from '@angular/platform-browser';
 import { RouterStateSnapshot, TitleStrategy } from '@angular/router';

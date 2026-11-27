@@ -1,4 +1,4 @@
-import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import {
   AbstractControl,
   FormBuilder,
@@ -13,7 +13,6 @@ import { TranslatePipe } from '@ngx-translate/core';
 import { AuthService } from '../auth.service';
 import { ApiError } from '../../interceptors/error.interceptor';
 
-// Form-level validator: password and confirmPassword must match
 const passwordsMatch = (form: AbstractControl): ValidationErrors | null =>
   form.get('password')?.value === form.get('confirmPassword')?.value
     ? null
@@ -25,8 +24,8 @@ const REDIRECT_DELAY_MS = 1500;
   selector: 'app-register',
   imports: [ReactiveFormsModule, RouterLink, TranslatePipe, FaIconComponent],
   templateUrl: './register.component.html',
-  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['../auth-form.css', './register.component.css'],
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class RegisterComponent {
   protected readonly icons = { show: faEye, hide: faEyeSlash };
@@ -44,12 +43,10 @@ export class RegisterComponent {
     { validators: passwordsMatch }
   );
 
-  showPassword = false;
-  // Translation keys or API message, displayed with the translate pipe
-  message = '';
-  error = '';
-  /** True while the request is pending, and during the redirect after success */
-  submitting = false;
+  readonly showPassword = signal(false);
+  readonly message = signal('');
+  readonly error = signal('');
+  readonly submitting = signal(false);
 
   get username() {
     return this.registerForm.controls.username;
@@ -67,30 +64,26 @@ export class RegisterComponent {
     return this.registerForm.controls.confirmPassword;
   }
 
-  toggleShowPassword() {
-    this.showPassword = !this.showPassword;
-  }
-
   submit() {
-    if (this.submitting) return;
+    if (this.submitting()) return;
     if (this.registerForm.invalid) {
-      this.registerForm.markAllAsTouched(); // Shows the validation errors
+      this.registerForm.markAllAsTouched();
       return;
     }
 
-    this.error = '';
-    this.submitting = true;
+    this.error.set('');
+    this.submitting.set(true);
     const { username, email, password } = this.registerForm.getRawValue();
 
     this.auth.register(username, email, password).subscribe({
       next: () => {
-        this.message = 'register.success';
+        this.message.set('register.success');
         setTimeout(() => this.router.navigate(['/tasks']), REDIRECT_DELAY_MS);
       },
       error: (err: ApiError) => {
-        this.submitting = false;
-        this.error = err.error || 'register.failed';
-        this.message = '';
+        this.submitting.set(false);
+        this.error.set(err.error || 'register.failed');
+        this.message.set('');
       },
     });
   }

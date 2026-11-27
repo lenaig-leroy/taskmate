@@ -1,0 +1,9 @@
+/* TypeScript configuration for the end-to-end tests (Playwright, run by Node.js) */
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "types": ["node"]
+  },
+  "include": ["playwright.config.ts", "e2e/**/*.ts"]
+}

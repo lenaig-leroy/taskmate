@@ -15,7 +15,6 @@ describe('Route guards', () => {
     TestBed.configureTestingModule({ providers: [provideRouter([])] });
   });
 
-  // Guards use inject(): they must run inside Angular's injection context
   const run = (guard: CanActivateFn) =>
     TestBed.runInInjectionContext(() =>
       guard({} as ActivatedRouteSnapshot, {} as RouterStateSnapshot)

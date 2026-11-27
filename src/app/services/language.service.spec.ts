@@ -7,7 +7,6 @@ describe('LanguageService', () => {
   let service: LanguageService;
   let translate: TranslateService;
 
-  // Simulates the language of the visitor's browser
   const browserLanguage = (lang: string | undefined) =>
     vi.spyOn(translate, 'getBrowserLang').mockReturnValue(lang);
 

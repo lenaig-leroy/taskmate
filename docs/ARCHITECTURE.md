@@ -160,7 +160,7 @@ A wrong current password returns **400**, not 401: the user is authenticated, on
 
 ## Frontend
 
-Angular 22 with standalone components, `inject()`, the built-in control flow (`@if`, `@for`), typed reactive forms (login, sign-up) and template-driven forms (task form, profile). Styling with Bootstrap 5 (only the modules in use, see `src/bootstrap.scss`) and component CSS. Icons are Font Awesome SVGs, imported one by one.
+Angular 22 with standalone components, **signals** (`signal`, `computed`, `linkedSignal`, `input()`, `output()`), `OnPush` change detection on every component and **no zone.js** (zoneless), `inject()`, the built-in control flow (`@if`, `@for`), typed reactive forms (login, sign-up) and template-driven forms (task form, profile). Styling with Bootstrap 5 (only the modules in use, see `src/bootstrap.scss`) and component CSS. Icons are Font Awesome SVGs, imported one by one.
 
 Styles:
 
@@ -179,6 +179,8 @@ Styles:
 | `services/`         | `TaskService` (API calls), `LanguageService` (FR/EN), `PageTitleStrategy`          |
 
 Notable behaviors:
+
+- **Signals everywhere**: the session lives in `AuthService` signals, so the navbar and the pages update as soon as the user logs in or out; the filtered task list and the task count are `computed()` from the tasks, the status filter and the search.
 
 - **Optimistic update** when a task is checked: the UI changes right away and is rolled back if the API call fails.
 - **No lost input**: if saving a task fails, the dialog stays open with the error and the user's input.

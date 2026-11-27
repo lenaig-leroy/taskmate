@@ -1,15 +1,8 @@
 # TaskMate
 
-🇬🇧 English | [🇫🇷 Français](README.fr.md)
+English | [Français](README.fr.md)
 
-A full-stack task manager: create, prioritize and track your tasks, in French or English.
-
-[![CI](https://github.com/lenaig-leroy/taskmate/actions/workflows/ci.yml/badge.svg)](https://github.com/lenaig-leroy/taskmate/actions/workflows/ci.yml)
-![Angular](https://img.shields.io/badge/Angular-22-DD0031?logo=angular&logoColor=white)
-![Node.js](https://img.shields.io/badge/Node.js-26-5FA04E?logo=nodedotjs&logoColor=white)
-![Express](https://img.shields.io/badge/Express-5-000000?logo=express&logoColor=white)
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?logo=postgresql&logoColor=white)
-![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)
+A full-stack task manager: create, prioritize and track your tasks.
 
 <p align="center">
   <img src="src/assets/mock-up.png" alt="TaskMate task page on a mobile phone" width="300" />
@@ -97,15 +90,15 @@ Then open <http://localhost:4200>.
 
 **Backend** (in `backend/`)
 
-| Command            | Description                                   |
-| ------------------ | --------------------------------------------- |
-| `npm start`        | Start the API                                 |
-| `npm run dev`      | Start the API and restart it on file changes  |
-| `npm run db:setup` | Create the database                           |
-| `npm run db:seed`  | Create the tables and insert the demo data    |
-| `npm run db:reset` | ⚠️ Delete all data and recreate the demo data |
-| `npm run db:view`  | Print the users and tasks                     |
-| `npm test`         | Run the API tests (separate test database)    |
+| Command            | Description                                    |
+| ------------------ | ---------------------------------------------- |
+| `npm start`        | Start the API                                  |
+| `npm run dev`      | Start the API and restart it on file changes   |
+| `npm run db:setup` | Create the database                            |
+| `npm run db:seed`  | Create the tables and insert the demo data     |
+| `npm run db:reset` | **Delete all data** and recreate the demo data |
+| `npm run db:view`  | Print the users and tasks                      |
+| `npm test`         | Run the API tests (separate test database)     |
 
 **Frontend** (project root)
 

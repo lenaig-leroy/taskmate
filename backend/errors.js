@@ -1,6 +1,3 @@
-// Error codes returned by the API, as { "error": "<CODE>" }.
-// The API never sends sentences: the frontend translates each code into the user's language.
-
 const ERRORS = {
   // Validation (400)
   USERNAME_REQUIRED: 'USERNAME_REQUIRED',
@@ -40,7 +37,6 @@ const ERRORS = {
   SERVER_ERROR: 'SERVER_ERROR',
 };
 
-// Error with an HTTP status, turned into { error: code } by the errorHandler
 const httpError = (statusCode, code) => Object.assign(new Error(code), { statusCode, code });
 
 module.exports = { ERRORS, httpError };

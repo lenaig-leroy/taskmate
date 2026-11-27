@@ -1,5 +1,3 @@
-// Allowed task values: single source of truth for the model, the validators and the service
-
 const TASK_STATUSES = ['todo', 'done'];
 const TASK_PRIORITIES = ['low', 'medium', 'high'];
 

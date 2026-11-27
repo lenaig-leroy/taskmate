@@ -8,7 +8,7 @@
       id="task-title"
       type="text"
       [placeholder]="'task.form.titlePlaceholder' | translate"
-      [(ngModel)]="task.title"
+      [(ngModel)]="task().title"
       name="title"
       required
     />
@@ -19,7 +19,7 @@
     <textarea
       id="task-desc"
       [placeholder]="'task.form.descriptionPlaceholder' | translate"
-      [(ngModel)]="task.description"
+      [(ngModel)]="task().description"
       name="description"
       rows="3"
     ></textarea>
@@ -28,7 +28,7 @@
   <div class="form-row">
     <div class="form-field">
       <label for="task-status">{{ 'task.form.status' | translate }}</label>
-      <select id="task-status" [(ngModel)]="task.status" name="status">
+      <select id="task-status" [(ngModel)]="task().status" name="status">
         @for (status of statuses; track status) {
           <option [value]="status">{{ 'task.status.' + status | translate }}</option>
         }
@@ -37,7 +37,7 @@
 
     <div class="form-field">
       <label for="task-priority">{{ 'task.form.priority' | translate }}</label>
-      <select id="task-priority" [(ngModel)]="task.priority" name="priority">
+      <select id="task-priority" [(ngModel)]="task().priority" name="priority">
         @for (priority of priorities; track priority) {
           <option [value]="priority">{{ 'task.priority.' + priority | translate }}</option>
         }
@@ -47,20 +47,21 @@
 
   <div class="form-field">
     <label for="task-date">{{ 'task.form.dueDate' | translate }}</label>
-    <input id="task-date" type="date" [(ngModel)]="task.dueDate" name="dueDate" />
+    <input id="task-date" type="date" [(ngModel)]="task().dueDate" name="dueDate" />
   </div>
 
-  @if (errorMessage || serverError) {
-    <p class="form-error" role="alert">{{ errorMessage || serverError | translate }}</p>
+  @if (errorMessage() || serverError()) {
+    <p class="form-error" role="alert">{{ errorMessage() || serverError() | translate }}</p>
   }
 
   <div class="form-actions">
-    <button type="button" class="btn-cancel" (click)="onCancel()" [disabled]="saving">
+    <button type="button" class="btn-cancel" (click)="cancelForm.emit()" [disabled]="saving()">
       {{ 'common.cancel' | translate }}
     </button>
-    <button type="submit" class="btn-submit" [disabled]="saving" [attr.aria-busy]="saving">
+    <button type="submit" class="btn-submit" [disabled]="saving()" [attr.aria-busy]="saving()">
       {{
-        (saving ? 'common.saving' : taskToEdit ? 'task.form.save' : 'task.form.create') | translate
+        (saving() ? 'common.saving' : taskToEdit() ? 'task.form.save' : 'task.form.create')
+          | translate
       }}
     </button>
   </div>

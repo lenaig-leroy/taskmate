@@ -1,6 +1,3 @@
-// Picks the UI language and keeps <html lang> in sync.
-// Order: the user's last choice, then the browser language, then English.
-
 import { DOCUMENT, Injectable, computed, inject } from '@angular/core';
 import { Meta } from '@angular/platform-browser';
 import { TranslateService } from '@ngx-translate/core';
@@ -11,7 +8,6 @@ export type Language = (typeof LANGUAGES)[number];
 
 export const DEFAULT_LANGUAGE: Language = 'en';
 
-// Shown in their own language, whatever the current UI language
 export const LANGUAGE_NAMES: Record<Language, string> = { en: 'English', fr: 'Français' };
 
 const STORAGE_KEY = 'lang';
@@ -26,7 +22,6 @@ export class LanguageService {
   private readonly meta = inject(Meta);
 
   constructor() {
-    // Page description (search engines, link previews) follows the language
     this.translate.onLangChange.subscribe(() =>
       this.meta.updateTag({
         name: 'description',
@@ -40,7 +35,6 @@ export class LanguageService {
     return isLanguage(lang) ? lang : DEFAULT_LANGUAGE;
   });
 
-  // Called once at startup (see app.config.ts): the app is shown when the translations are loaded
   init(): Observable<unknown> {
     const saved = localStorage.getItem(STORAGE_KEY);
     const browser = this.translate.getBrowserLang();
@@ -48,7 +42,6 @@ export class LanguageService {
     return this.apply(lang);
   }
 
-  // Explicit choice from the FR | EN switch: remembered for the next visits
   select(lang: Language): void {
     localStorage.setItem(STORAGE_KEY, lang);
     this.apply(lang);

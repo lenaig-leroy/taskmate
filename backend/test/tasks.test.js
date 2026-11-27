@@ -117,7 +117,6 @@ describe('Tasks', () => {
       const list = await api().get('/api/tasks').set(bob.auth).expect(200);
       assert.deepEqual(list.body.tasks, []);
 
-      // 404 rather than 403: Bob can't even tell that the task exists
       await api().get(`/api/tasks/${task.id}`).set(bob.auth).expect(404);
       await api().put(`/api/tasks/${task.id}`).set(bob.auth).send({ status: 'done' }).expect(404);
       await api().delete(`/api/tasks/${task.id}`).set(bob.auth).expect(404);

@@ -21,7 +21,6 @@ class AuthService {
     return User.create({ username, email, password: hashedPassword });
   }
 
-  // Throws a 409 if the email or username belongs to another account
   async assertAvailable(username, email, currentUserId = null) {
     const takenByAnotherUser = async (where) => {
       const user = await User.findOne({ where });
@@ -36,14 +35,12 @@ class AuthService {
     return User.findByPk(id, { attributes: { exclude: ['password'] } });
   }
 
-  // Returns the user, or null if the email or password is wrong
   async authenticateUser(email, password) {
     const user = await User.findOne({ where: { email } });
     if (!user || !(await bcrypt.compare(password, user.password))) return null;
     return user;
   }
 
-  // Returns null if the old password is wrong
   async updatePassword(userId, oldPassword, newPassword) {
     const user = await User.findByPk(userId);
     if (!user || !(await bcrypt.compare(oldPassword, user.password))) return null;

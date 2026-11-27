@@ -1,5 +1,3 @@
-// Every query is filtered by user_id: a user can only see and change their own tasks
-
 const { Task } = require('../models');
 const { DEFAULT_STATUS, DEFAULT_PRIORITY } = require('../models/taskValues');
 
@@ -14,7 +12,6 @@ class TaskService {
     return Task.findOne({ where: { id: taskId, user_id: userId } });
   }
 
-  // taskData = {}: with Express 5, req.body is undefined when the request has no body
   async createTask(userId, taskData = {}) {
     const { title, description, status, priority, dueDate } = taskData;
     return Task.create({
@@ -27,7 +24,6 @@ class TaskService {
     });
   }
 
-  // Partial update: only the fields present in updateData are changed
   async updateTask(taskId, userId, updateData = {}) {
     const task = await this.getTaskById(taskId, userId);
     if (!task) return null;
@@ -35,7 +31,6 @@ class TaskService {
     for (const field of EDITABLE_FIELDS) {
       if (updateData[field] !== undefined) task[field] = updateData[field];
     }
-    // The form sends an empty string when there is no due date
     if (task.dueDate === '') task.dueDate = null;
 
     await task.save();

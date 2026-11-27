@@ -1,6 +1,3 @@
-// TaskMate REST API: connects to the database, then starts the server
-
-// Must run first: loads and checks the environment variables
 require('./config/env').checkEnv();
 
 const app = require('./app');
@@ -12,7 +9,7 @@ const PORT = process.env.PORT || 3000;
 (async () => {
   try {
     await testConnection();
-    await syncDatabase(false); // Creates missing tables, keeps existing data
+    await syncDatabase(false);
     app.listen(PORT, () => console.log(`Server: http://localhost:${PORT}`));
   } catch (error) {
     console.error('Server startup error:', error.message);

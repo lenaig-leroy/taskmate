@@ -21,7 +21,6 @@ const User = sequelize.define(
       unique: true,
       validate: { isEmail: true, notEmpty: true },
     },
-    // bcrypt hash, never the plain password
     password: {
       type: DataTypes.STRING(255),
       allowNull: false,
@@ -35,7 +34,6 @@ const User = sequelize.define(
   }
 );
 
-// Safeguard: the password hash is never serialized into an API response
 User.prototype.toJSON = function () {
   const values = { ...this.get() };
   delete values.password;

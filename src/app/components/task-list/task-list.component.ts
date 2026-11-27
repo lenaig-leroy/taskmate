@@ -1,11 +1,4 @@
-import {
-  Component,
-  EventEmitter,
-  Input,
-  Output,
-  inject,
-  ChangeDetectionStrategy,
-} from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, input, output } from '@angular/core';
 import { DatePipe, NgClass } from '@angular/common';
 import { FaIconComponent } from '@fortawesome/angular-fontawesome';
 import { faCalendar } from '@fortawesome/free-regular-svg-icons';
@@ -18,30 +11,20 @@ import { LanguageService } from '../../services/language.service';
   selector: 'app-task-list',
   imports: [NgClass, DatePipe, TranslatePipe, FaIconComponent],
   templateUrl: './task-list.component.html',
-  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./task-list.component.css'],
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class TaskListComponent {
   protected readonly icons = { dueDate: faCalendar, edit: faPen, delete: faTrash };
 
-  // Used by the date pipe: due dates follow the UI language (e.g. "Nov 21, 2026" / "21 nov. 2026")
   protected readonly language = inject(LanguageService);
 
-  @Input() tasks: Task[] = [];
+  readonly tasks = input<Task[]>([]);
 
-  @Output() deleteTask = new EventEmitter<Task>();
-  @Output() editTask = new EventEmitter<Task>();
-  @Output() toggleTask = new EventEmitter<Task>();
+  readonly deleteTask = output<Task>();
+  readonly editTask = output<Task>();
+  readonly toggleTask = output<Task>();
 
-  onDelete(task: Task) {
-    this.deleteTask.emit(task);
-  }
-
-  onEdit(task: Task) {
-    this.editTask.emit(task);
-  }
-
-  // Emits a copy with the opposite status: the @Input is never mutated, the parent owns the state
   onToggle(task: Task) {
     this.toggleTask.emit({ ...task, status: task.status === 'todo' ? 'done' : 'todo' });
   }

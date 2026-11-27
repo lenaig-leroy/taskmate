@@ -1,6 +1,3 @@
-// npm run db:view
-// Prints the users and tasks stored in the database.
-
 const { sequelize, User, Task } = require('../../models');
 
 const PRIORITY_LABELS = { high: '[HIGH]', medium: '[MED] ', low: '[LOW] ' };

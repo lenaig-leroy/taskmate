@@ -37,7 +37,6 @@ describe('TaskFormComponent', () => {
     element = fixture.nativeElement;
   });
 
-  // Creates the form, optionally in edit mode, and waits for ngModel to be ready
   const render = async (taskToEdit?: Task) => {
     if (taskToEdit) fixture.componentRef.setInput('taskToEdit', taskToEdit);
     fixture.detectChanges();
@@ -101,7 +100,7 @@ describe('TaskFormComponent', () => {
     fixture.componentRef.setInput('serverError', 'apiErrors.SERVER_ERROR');
     fixture.detectChanges();
 
-    expect(component.task.title).toBe('My task');
+    expect(component.task().title).toBe('My task');
     expect(element.querySelector('[role="alert"]')?.textContent).toContain(
       'apiErrors.SERVER_ERROR'
     );

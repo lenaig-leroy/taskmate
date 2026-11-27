@@ -1,9 +1,5 @@
-// Shared by every test file. Must be required before anything else:
-// it switches to a separate test database, which is emptied between tests.
-
 require('../config/env');
 
-// Never the development database: its tables are dropped when the tests start
 process.env.DB_NAME = process.env.TEST_DB_NAME || 'taskmate_test';
 process.env.JWT_SECRET ||= 'test_secret_used_only_by_the_automated_tests';
 
@@ -14,13 +10,11 @@ const { createDatabaseIfMissing } = require('../database/utils/createDatabase');
 
 const api = () => request(app);
 
-// Once per test file: creates the database if needed, then recreates the tables
 const setupDatabase = async () => {
   await createDatabaseIfMissing();
   await syncDatabase(true);
 };
 
-// Before each test: empty tables, ids starting from 1 again
 const clearDatabase = () => sequelize.query('TRUNCATE TABLE tasks, users RESTART IDENTITY CASCADE');
 
 const closeDatabase = () => sequelize.close();

@@ -14,7 +14,6 @@ app.get('/api/health', (req, res) => res.json({ status: 'OK' }));
 app.use('/api/auth', authRoutes);
 app.use('/api/tasks', taskRoutes);
 
-// keep these two last
 app.use(notFoundHandler);
 app.use(errorHandler);
 

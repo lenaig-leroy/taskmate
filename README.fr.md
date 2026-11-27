@@ -1,15 +1,8 @@
 # TaskMate
 
-[🇬🇧 English](README.md) | 🇫🇷 Français
+[English](README.md) | Français
 
-Un gestionnaire de tâches full-stack : créez, priorisez et suivez vos tâches, en français ou en anglais.
-
-[![CI](https://github.com/lenaig-leroy/taskmate/actions/workflows/ci.yml/badge.svg)](https://github.com/lenaig-leroy/taskmate/actions/workflows/ci.yml)
-![Angular](https://img.shields.io/badge/Angular-22-DD0031?logo=angular&logoColor=white)
-![Node.js](https://img.shields.io/badge/Node.js-26-5FA04E?logo=nodedotjs&logoColor=white)
-![Express](https://img.shields.io/badge/Express-5-000000?logo=express&logoColor=white)
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?logo=postgresql&logoColor=white)
-![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)
+Un gestionnaire de tâches full-stack : créez, priorisez et suivez vos tâches.
 
 <p align="center">
   <img src="src/assets/mock-up.png" alt="Page des tâches de TaskMate sur un téléphone" width="300" />
@@ -71,7 +64,8 @@ npm install
 
 ### Lancement
 
-Le backend et le frontend se lancent dans **deux terminaux**. Démarrez le backend en premier.
+Le backend et le frontend se lancent dans **deux terminaux**. Démarrez le
+backend en premier.
 
 ```bash
 # Terminal 1
@@ -103,7 +97,7 @@ Ouvrez ensuite <http://localhost:4200>.
 | `npm run dev`      | Démarrer l'API et la relancer à chaque modification |
 | `npm run db:setup` | Créer la base de données                            |
 | `npm run db:seed`  | Créer les tables et insérer les données de démo     |
-| `npm run db:reset` | ⚠️ Effacer toutes les données et recréer la démo    |
+| `npm run db:reset` | **Effacer toutes les données** et recréer la démo   |
 | `npm run db:view`  | Afficher les utilisateurs et les tâches             |
 | `npm test`         | Lancer les tests de l'API (base de test séparée)    |
 

@@ -1,5 +1,3 @@
-/* Shared by the task dialog (task-manager) and the confirmation dialog (confirm-modal) */
-
 .modal-overlay {
   position: fixed;
   inset: 0;

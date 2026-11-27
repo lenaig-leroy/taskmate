@@ -5,18 +5,18 @@
     <div class="tasks-header-left">
       <h1 class="tasks-title">{{ 'tasks.title' | translate }}</h1>
       <span class="tasks-count" aria-live="polite">
-        {{ taskCountKey() | translate: { count: filteredTasks.length } }}
+        {{ taskCountKey() | translate: { count: filteredTasks().length } }}
       </span>
     </div>
 
-    <button class="btn-main btn-add" (click)="openAddModal()">
+    <button class="btn-main btn-add" (click)="openModal()">
       <fa-icon [icon]="icons.add" />&nbsp; {{ 'tasks.add' | translate }}
     </button>
   </div>
 
-  @if (errorMessage) {
+  @if (errorMessage()) {
     <div class="alert alert-danger alert-dismissible" role="alert">
-      <fa-icon [icon]="icons.error" />&nbsp; {{ errorMessage | translate }}
+      <fa-icon [icon]="icons.error" />&nbsp; {{ errorMessage() | translate }}
       <button
         type="button"
         class="btn-close"
@@ -31,9 +31,9 @@
       @for (filter of statusFilters; track filter) {
         <button
           class="filter-btn"
-          [class.active]="filterStatus === filter"
-          [attr.aria-pressed]="filterStatus === filter"
-          (click)="onFilterChange(filter)"
+          [class.active]="filterStatus() === filter"
+          [attr.aria-pressed]="filterStatus() === filter"
+          (click)="filterStatus.set(filter)"
         >
           {{ 'tasks.filters.' + filter | translate }}
         </button>
@@ -46,39 +46,39 @@
         type="text"
         class="search-input"
         [placeholder]="'tasks.search' | translate"
-        [(ngModel)]="searchText"
-        (input)="onSearchChange(searchText)"
+        [ngModel]="searchText()"
+        (ngModelChange)="searchText.set($event)"
         [attr.aria-label]="'tasks.searchLabel' | translate"
       />
     </div>
   </div>
 
-  @if (filteredTasks.length === 0) {
+  @if (filteredTasks().length === 0) {
     <div class="tasks-empty">
       <fa-icon class="tasks-empty-icon" [icon]="icons.empty" />
       <p>{{ 'tasks.empty' | translate }}</p>
-      <button class="btn-main" (click)="openAddModal()">
+      <button class="btn-main" (click)="openModal()">
         {{ 'tasks.createFirst' | translate }}
       </button>
     </div>
   } @else {
     <app-task-list
-      [tasks]="filteredTasks"
+      [tasks]="filteredTasks()"
       (deleteTask)="onDelete($event)"
-      (editTask)="openEditModal($event)"
+      (editTask)="openModal($event)"
       (toggleTask)="onToggle($event)"
     >
     </app-task-list>
   }
 </section>
 
-@if (showModal) {
+@if (showModal()) {
   <div class="modal-overlay" (click)="requestCloseModal()"></div>
 
   <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="task-modal-title">
     <div class="modal-header">
       <h3 class="modal-title" id="task-modal-title">
-        {{ (taskToEdit ? 'tasks.editTask' : 'tasks.newTask') | translate }}
+        {{ (taskToEdit() ? 'tasks.editTask' : 'tasks.newTask') | translate }}
       </h3>
       <button
         class="modal-close"
@@ -90,9 +90,9 @@
     </div>
 
     <app-task-form
-      [taskToEdit]="taskToEdit"
-      [serverError]="formError"
-      [saving]="saving"
+      [taskToEdit]="taskToEdit()"
+      [serverError]="formError()"
+      [saving]="saving()"
       (taskAdded)="onTaskAdded($event)"
       (taskModified)="onTaskModified($event)"
       (cancelForm)="closeModal()"
@@ -101,16 +101,16 @@
   </div>
 }
 
-@if (showDeleteModal) {
+@if (taskToDelete(); as task) {
   <app-confirm-modal
     title="tasks.deleteDialog.title"
     message="tasks.deleteDialog.message"
-    [itemName]="taskToDelete?.title"
+    [itemName]="task.title"
     warningText="tasks.deleteDialog.warning"
     confirmText="tasks.deleteDialog.submit"
     [confirmIcon]="icons.delete"
     [isDanger]="true"
-    [busy]="deleting"
+    [busy]="deleting()"
     (confirm)="confirmDelete()"
     (cancel)="closeDeleteModal()"
   >

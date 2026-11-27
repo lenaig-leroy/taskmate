@@ -10,13 +10,12 @@ const daysFromNow = (days) => {
   return date.toISOString().slice(0, 10);
 };
 
-// Demo accounts (password: secret)
+// Demo accounts
 const sampleUsers = [
   { username: 'john', email: 'john@example.com', password: 'secret' },
   { username: 'mary', email: 'mary@example.com', password: 'secret' },
 ];
 
-// owner = index in sampleUsers
 const sampleTasks = [
   {
     owner: 0,

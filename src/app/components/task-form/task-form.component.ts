@@ -1,16 +1,13 @@
-// Create or edit a task: edit mode when taskToEdit is set
-
 import {
   AfterViewInit,
+  ChangeDetectionStrategy,
   Component,
   ElementRef,
-  EventEmitter,
-  Input,
-  OnChanges,
-  Output,
-  SimpleChanges,
+  input,
+  linkedSignal,
+  output,
+  signal,
   viewChild,
-  ChangeDetectionStrategy,
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { TranslatePipe } from '@ngx-translate/core';
@@ -28,60 +25,46 @@ const emptyTask = (): Task => ({
   selector: 'app-task-form',
   imports: [FormsModule, TranslatePipe],
   templateUrl: './task-form.component.html',
-  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./task-form.component.css'],
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class TaskFormComponent implements OnChanges, AfterViewInit {
-  @Input() taskToEdit?: Task;
-  /** Error returned by the API, shown under the form */
-  @Input() serverError = '';
-  /** True while the parent is saving: the buttons are disabled */
-  @Input() saving = false;
+export class TaskFormComponent implements AfterViewInit {
+  readonly taskToEdit = input<Task>();
+  readonly serverError = input('');
+  readonly saving = input(false);
 
-  @Output() taskAdded = new EventEmitter<Task>();
-  @Output() taskModified = new EventEmitter<Task>();
-  @Output() cancelForm = new EventEmitter<void>();
+  readonly taskAdded = output<Task>();
+  readonly taskModified = output<Task>();
+  readonly cancelForm = output();
 
   protected readonly statuses = TASK_STATUSES;
   protected readonly priorities = TASK_PRIORITIES;
 
   private readonly titleInput = viewChild.required<ElementRef<HTMLInputElement>>('titleInput');
 
-  task: Task = emptyTask();
-  /** Translation key of the local validation error */
-  errorMessage = '';
+  readonly task = linkedSignal(() => {
+    const toEdit = this.taskToEdit();
+    return toEdit ? { ...toEdit } : emptyTask();
+  });
 
-  ngOnChanges(changes: SimpleChanges) {
-    // A new server error must not wipe out what the user typed
-    if (!changes['taskToEdit']) return;
+  readonly errorMessage = signal('');
 
-    // Work on a copy: the task shown in the list only changes once the API confirms
-    this.task = this.taskToEdit ? { ...this.taskToEdit } : emptyTask();
-  }
-
-  // The form opens in a modal: the title field gets the focus right away
   ngAfterViewInit() {
     this.titleInput().nativeElement.focus();
   }
 
   onSubmit() {
-    if (this.saving) return;
-    if (!this.task.title.trim()) {
-      this.errorMessage = 'task.form.titleRequired';
+    if (this.saving()) return;
+    if (!this.task().title.trim()) {
+      this.errorMessage.set('task.form.titleRequired');
       return;
     }
-    this.errorMessage = '';
+    this.errorMessage.set('');
 
-    // No reset here: if the API call fails, the input is kept.
-    // The form is recreated every time the modal opens.
-    if (this.taskToEdit) {
-      this.taskModified.emit(this.task);
+    if (this.taskToEdit()) {
+      this.taskModified.emit(this.task());
     } else {
-      this.taskAdded.emit(this.task);
+      this.taskAdded.emit(this.task());
     }
-  }
-
-  onCancel() {
-    this.cancelForm.emit();
   }
 }

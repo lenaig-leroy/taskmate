@@ -3,32 +3,28 @@
    ============================================ */
 
 :root {
-  /* Brand */
   --color-primary: #004ce8;
   --color-primary-hover: #003bb5;
-  --color-primary-dark: #003299; /* Navbar and footer */
+  --color-primary-dark: #003299;
   --color-primary-darker: #002a7f;
-  --color-primary-light: #cadbff; /* Inputs, light buttons */
+  --color-primary-light: #cadbff;
   --color-primary-lighter: #e0e8ff;
   --color-primary-lightest: #f0f4ff;
-  --color-accent: #ff7a00; /* Hover and focus, with dark text */
-  --color-accent-on-dark: #ff8c1a; /* Orange text on the dark blue navbar */
+  --color-accent: #ff7a00;
+  --color-accent-on-dark: #ff8c1a;
 
-  /* Text */
   --color-text: #10203a;
   --color-heading: #233251;
-  --color-muted: #405d98; /* Also readable on the light blue inputs */
+  --color-muted: #405d98;
   --color-text-on-dark: #cfe3ff;
   --color-white: #fff;
 
-  /* Feedback */
   --color-error: #c0392b;
   --color-danger: #dc3545; /* Delete button */
   --color-danger-hover: #c82333;
   --color-success: #1a7a42;
   --color-success-light: #d4f5e2;
 
-  /* Tasks: priorities and completed tasks */
   --color-high: var(--color-error);
   --color-high-light: #fde8e8;
   --color-medium: #8a5a00;
@@ -50,7 +46,6 @@ body {
    GLOBAL FLEX LAYOUT
    ============================================ */
 
-/* Sticky footer: the content grows, the footer stays at the bottom */
 app-root {
   display: flex;
   flex-direction: column;
@@ -96,7 +91,6 @@ app-footer {
   transform: none;
 }
 
-/* The main content gets the focus from the skip link: no outline around the whole page */
 main:focus {
   outline: none;
 }
@@ -129,7 +123,6 @@ main:focus {
    ============================================ */
 
 @media (max-width: 768px) {
-  /* At least 16px, otherwise iOS Safari zooms in when an input gets focus */
   input,
   select,
   textarea {
@@ -147,7 +140,6 @@ main:focus {
   }
 }
 
-/* Disabled buttons (pending requests): no hover effect */
 button:disabled,
 button:disabled:hover {
   opacity: 0.6;

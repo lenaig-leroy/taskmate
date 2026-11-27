@@ -22,7 +22,7 @@ describe('AuthService', () => {
 
   it('is logged out when there is no session', () => {
     expect(service.isAuthenticated()).toBe(false);
-    expect(service.getUser()).toBeNull();
+    expect(service.user()).toBeNull();
   });
 
   it('saves the session after a successful login', () => {
@@ -33,7 +33,7 @@ describe('AuthService', () => {
     req.flush({ message: 'Logged in', user, token: 'jwt-token' });
 
     expect(service.isAuthenticated()).toBe(true);
-    expect(service.getUser()).toEqual(user);
+    expect(service.user()).toEqual(user);
   });
 
   it('saves nothing when the login fails', () => {
@@ -54,7 +54,7 @@ describe('AuthService', () => {
       .expectOne(`${environment.apiUrl}/auth/profile`)
       .flush({ message: 'Profile updated', user: updated });
 
-    expect(service.getUser()).toEqual(updated);
+    expect(service.user()).toEqual(updated);
   });
 
   it('clears the session on logout', () => {
@@ -64,6 +64,6 @@ describe('AuthService', () => {
     service.logout();
 
     expect(service.isAuthenticated()).toBe(false);
-    expect(service.getUser()).toBeNull();
+    expect(service.user()).toBeNull();
   });
 });

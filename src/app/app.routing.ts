@@ -1,4 +1,4 @@
-import { Component, ChangeDetectionStrategy } from '@angular/core';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RouterLink, Routes } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 import { HomeComponent } from './home/home.component';
@@ -16,12 +16,11 @@ import { authGuard, guestGuard } from './auth/auth.guard';
     <p class="text-muted">{{ 'notFound.text' | translate }}</p>
     <a routerLink="/" class="btn btn-primary mt-3">{{ 'notFound.back' | translate }}</a>
   </div>`,
-  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [RouterLink, TranslatePipe],
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class NotFoundComponent {}
 
-// `title` is a translation key, see PageTitleStrategy
 export const routes: Routes = [
   { path: '', component: HomeComponent },
   { path: 'login', component: LoginComponent, canActivate: [guestGuard], title: 'login.title' },
@@ -43,5 +42,5 @@ export const routes: Routes = [
     canActivate: [authGuard],
     title: 'profile.title',
   },
-  { path: '**', component: NotFoundComponent, title: 'notFound.title' }, // Must stay last
+  { path: '**', component: NotFoundComponent, title: 'notFound.title' },
 ];

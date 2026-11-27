@@ -1,6 +1,4 @@
-// The session (JWT + user) is kept in sessionStorage: it ends when the browser tab is closed
-
-import { Injectable, inject } from '@angular/core';
+import { Injectable, computed, inject, signal } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable, tap } from 'rxjs';
 import { environment } from '../../environments/environment';
@@ -25,6 +23,15 @@ export class AuthService {
   private readonly apiUrl = `${environment.apiUrl}/auth`;
   private http = inject(HttpClient);
 
+  private readonly token = signal(sessionStorage.getItem(TOKEN_KEY));
+  private readonly currentUser = signal<User | null>(
+    JSON.parse(sessionStorage.getItem(USER_KEY) ?? 'null')
+  );
+
+  // Read-only for components: only this service changes the session
+  readonly user = this.currentUser.asReadonly();
+  readonly isAuthenticated = computed(() => !!this.token());
+
   login(email: string, password: string): Observable<AuthResponse> {
     return this.http
       .post<AuthResponse>(`${this.apiUrl}/login`, { email, password })
@@ -38,9 +45,12 @@ export class AuthService {
   }
 
   updateUser(username: string, email: string): Observable<ProfileResponse> {
-    return this.http
-      .put<ProfileResponse>(`${this.apiUrl}/profile`, { username, email })
-      .pipe(tap((response) => sessionStorage.setItem(USER_KEY, JSON.stringify(response.user))));
+    return this.http.put<ProfileResponse>(`${this.apiUrl}/profile`, { username, email }).pipe(
+      tap(({ user }) => {
+        sessionStorage.setItem(USER_KEY, JSON.stringify(user));
+        this.currentUser.set(user);
+      })
+    );
   }
 
   changePassword(oldPassword: string, newPassword: string): Observable<{ message: string }> {
@@ -50,22 +60,17 @@ export class AuthService {
     });
   }
 
-  getUser(): User | null {
-    const user = sessionStorage.getItem(USER_KEY);
-    return user ? JSON.parse(user) : null;
-  }
-
-  isAuthenticated(): boolean {
-    return !!sessionStorage.getItem(TOKEN_KEY);
-  }
-
   logout(): void {
     sessionStorage.removeItem(TOKEN_KEY);
     sessionStorage.removeItem(USER_KEY);
+    this.token.set(null);
+    this.currentUser.set(null);
   }
 
   private saveSession({ token, user }: AuthResponse): void {
     sessionStorage.setItem(TOKEN_KEY, token);
     sessionStorage.setItem(USER_KEY, JSON.stringify(user));
+    this.token.set(token);
+    this.currentUser.set(user);
   }
 }

@@ -1,4 +1,4 @@
-import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { FaIconComponent } from '@fortawesome/angular-fontawesome';
@@ -11,8 +11,8 @@ import { ApiError } from '../../interceptors/error.interceptor';
   selector: 'app-login',
   imports: [ReactiveFormsModule, RouterLink, TranslatePipe, FaIconComponent],
   templateUrl: './login.component.html',
-  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['../auth-form.css', './login.component.css'],
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class LoginComponent {
   protected readonly icons = { show: faEye, hide: faEyeSlash };
@@ -25,16 +25,13 @@ export class LoginComponent {
     password: ['', [Validators.required, Validators.minLength(6)]],
   });
 
-  /** Translation key or API message */
-  error = '';
-  showPassword = false;
-  /** True while the request is pending: the button is disabled */
-  submitting = false;
+  readonly error = signal('');
+  readonly showPassword = signal(false);
+  readonly submitting = signal(false);
 
   constructor() {
-    // Set by the errorInterceptor when the session has expired
     if (inject(ActivatedRoute).snapshot.queryParamMap.has('sessionExpired')) {
-      this.error = 'login.sessionExpired';
+      this.error.set('login.sessionExpired');
     }
   }
 
@@ -46,26 +43,22 @@ export class LoginComponent {
     return this.loginForm.controls.password;
   }
 
-  toggleShowPassword() {
-    this.showPassword = !this.showPassword;
-  }
-
   submit() {
-    if (this.submitting) return;
+    if (this.submitting()) return;
     if (this.loginForm.invalid) {
-      this.loginForm.markAllAsTouched(); // Shows the validation errors
+      this.loginForm.markAllAsTouched();
       return;
     }
 
-    this.error = '';
-    this.submitting = true;
+    this.error.set('');
+    this.submitting.set(true);
     const { email, password } = this.loginForm.getRawValue();
 
     this.auth.login(email, password).subscribe({
       next: () => this.router.navigate(['/tasks']),
       error: (err: ApiError) => {
-        this.submitting = false;
-        this.error = err.error || 'login.failed';
+        this.submitting.set(false);
+        this.error.set(err.error || 'login.failed');
         this.loginForm.controls.password.reset();
       },
     });

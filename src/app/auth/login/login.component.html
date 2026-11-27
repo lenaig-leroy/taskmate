@@ -29,7 +29,7 @@
 
       <div class="pw-field">
         <input
-          [type]="showPassword ? 'text' : 'password'"
+          [type]="showPassword() ? 'text' : 'password'"
           formControlName="password"
           [attr.aria-invalid]="password.invalid && password.touched"
           [attr.aria-describedby]="password.invalid && password.touched ? 'password-error' : null"
@@ -40,11 +40,11 @@
         <button
           type="button"
           class="pw-toggle"
-          (click)="toggleShowPassword()"
+          (click)="showPassword.set(!showPassword())"
           [attr.aria-label]="'auth.showPassword' | translate"
-          [attr.aria-pressed]="showPassword"
+          [attr.aria-pressed]="showPassword()"
         >
-          <fa-icon [icon]="showPassword ? icons.hide : icons.show" />
+          <fa-icon [icon]="showPassword() ? icons.hide : icons.show" />
         </button>
       </div>
 
@@ -61,13 +61,18 @@
         </div>
       }
 
-      <button type="submit" class="btn-main" [disabled]="submitting" [attr.aria-busy]="submitting">
-        {{ (submitting ? 'common.loading' : 'login.submit') | translate }}
+      <button
+        type="submit"
+        class="btn-main"
+        [disabled]="submitting()"
+        [attr.aria-busy]="submitting()"
+      >
+        {{ (submitting() ? 'common.loading' : 'login.submit') | translate }}
       </button>
     </form>
 
-    @if (error) {
-      <p class="auth-error" role="alert">{{ error | translate }}</p>
+    @if (error()) {
+      <p class="auth-error" role="alert">{{ error() | translate }}</p>
     }
 
     <p class="auth-links">

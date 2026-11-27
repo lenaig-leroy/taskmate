@@ -1,8 +1,6 @@
 const jwt = require('jsonwebtoken');
 const { ERRORS } = require('../errors');
 
-// Checks the JWT and exposes the authenticated user as req.user.
-// An invalid or expired token makes jwt.verify throw: the error is handled by the errorHandler.
 const authMiddleware = (req, res, next) => {
   const authHeader = req.headers.authorization;
   if (!authHeader?.startsWith('Bearer ')) {

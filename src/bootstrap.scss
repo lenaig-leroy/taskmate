@@ -1,7 +1,4 @@
-// Only the Bootstrap modules TaskMate uses: the full framework weighs about 230 kB.
-// To use another Bootstrap component, import its module below.
-
-// Configuration (no CSS output)
+// Configuration
 @import 'bootstrap/scss/functions';
 @import 'bootstrap/scss/variables';
 @import 'bootstrap/scss/variables-dark';
@@ -22,7 +19,6 @@
 @import 'bootstrap/scss/nav';
 @import 'bootstrap/scss/navbar';
 
-// Utility classes: only the groups used in the templates (d-flex, me-2, text-center...)
 $utilities: map-get-multiple(
   $utilities,
   ('display', 'justify-content', 'align-items', 'color', 'text-align', 'margin-end', 'margin-top')

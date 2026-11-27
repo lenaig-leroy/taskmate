@@ -9,7 +9,7 @@
 >
   <div class="modal-header">
     <h3 class="modal-title" id="confirm-title">
-      <fa-icon [icon]="icons.warning" /> {{ title | translate }}
+      <fa-icon [icon]="icons.warning" /> {{ title() | translate }}
     </h3>
     <button class="modal-close" (click)="onCancel()" [attr.aria-label]="'common.close' | translate">
       <fa-icon [icon]="icons.close" />
@@ -17,28 +17,28 @@
   </div>
 
   <div class="modal-body">
-    <p class="confirm-message" id="confirm-message">{{ message | translate }}</p>
+    <p class="confirm-message" id="confirm-message">{{ message() | translate }}</p>
 
-    @if (itemName) {
-      <p class="confirm-item-name">{{ itemName }}</p>
+    @if (itemName()) {
+      <p class="confirm-item-name">{{ itemName() }}</p>
     }
 
-    @if (warningText) {
-      <p class="confirm-warning">{{ warningText | translate }}</p>
+    @if (warningText()) {
+      <p class="confirm-warning">{{ warningText() | translate }}</p>
     }
   </div>
 
   <div class="modal-actions">
-    <button #cancelButton class="btn-cancel" (click)="onCancel()" [disabled]="busy">
-      {{ cancelText | translate }}
+    <button #cancelButton class="btn-cancel" (click)="onCancel()" [disabled]="busy()">
+      {{ cancelText() | translate }}
     </button>
     <button
-      [class]="isDanger ? 'btn-danger' : 'btn-confirm'"
+      [class]="isDanger() ? 'btn-danger' : 'btn-confirm'"
       (click)="onConfirm()"
-      [disabled]="busy"
-      [attr.aria-busy]="busy"
+      [disabled]="busy()"
+      [attr.aria-busy]="busy()"
     >
-      <fa-icon [icon]="confirmIcon" /> {{ confirmText | translate }}
+      <fa-icon [icon]="confirmIcon()" /> {{ confirmText() | translate }}
     </button>
   </div>
 </div>

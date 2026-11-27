@@ -1,3 +1,4 @@
+import type { Mock } from 'vitest';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideTranslateService } from '@ngx-translate/core';
 import { ConfirmModalComponent } from './confirm-modal.component';
@@ -5,8 +6,8 @@ import { ConfirmModalComponent } from './confirm-modal.component';
 describe('ConfirmModalComponent', () => {
   let fixture: ComponentFixture<ConfirmModalComponent>;
   let element: HTMLElement;
-  let confirmed: ReturnType<typeof vi.fn>;
-  let cancelled: ReturnType<typeof vi.fn>;
+  let confirmed: Mock<() => void>;
+  let cancelled: Mock<() => void>;
 
   const pressEscape = () => document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
 

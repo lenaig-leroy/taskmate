@@ -22,7 +22,6 @@ describe('errorInterceptor', () => {
       ],
     });
 
-    // Only one API code has a translation here, to test the fallback for the others
     const translate = TestBed.inject(TranslateService);
     translate.setTranslation('en', { apiErrors: { EMAIL_TAKEN: 'This email is already used' } });
     translate.use('en');
@@ -34,7 +33,6 @@ describe('errorInterceptor', () => {
 
   afterEach(() => httpMock.verify());
 
-  // Sends a request, answers it with an error, and returns what the component receives
   const failWith = (body: object | null, status: number, headers?: HttpHeaders): ApiError => {
     let received: ApiError | undefined;
     http.get('/api/test', { headers }).subscribe({ error: (err: ApiError) => (received = err) });

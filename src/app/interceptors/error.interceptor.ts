@@ -1,6 +1,3 @@
-// Turns HTTP errors into a translation key for the components,
-// and logs the user out when their session has expired.
-
 import { HttpErrorResponse, HttpInterceptorFn } from '@angular/common/http';
 import { inject } from '@angular/core';
 import { Router } from '@angular/router';
@@ -8,12 +5,9 @@ import { TranslateService } from '@ngx-translate/core';
 import { catchError, throwError } from 'rxjs';
 import { AuthService } from '../auth/auth.service';
 
-// What components receive in their error callback.
-// err.error is a translation key: templates display it with the translate pipe.
 export interface ApiError {
   error: string;
   status: number;
-  /** Raw code sent by the API, e.g. 'EMAIL_TAKEN' */
   code?: string;
 }
 
@@ -33,7 +27,6 @@ export const errorInterceptor: HttpInterceptorFn = (req, next) => {
   const router = inject(Router);
   const translate = inject(TranslateService);
 
-  // 'EMAIL_TAKEN' -> 'apiErrors.EMAIL_TAKEN', if that key has a translation
   const keyForCode = (code: unknown): string | undefined => {
     if (typeof code !== 'string') return undefined;
     const key = `apiErrors.${code}`;
@@ -42,8 +35,6 @@ export const errorInterceptor: HttpInterceptorFn = (req, next) => {
 
   return next(req).pipe(
     catchError((error: HttpErrorResponse) => {
-      // An authenticated request was refused: the session has expired or the token is invalid.
-      // (A failed login also returns 401, but without a token: it is not concerned.)
       if (error.status === 401 && req.headers.has('Authorization')) {
         auth.logout();
         router.navigate(['/login'], { queryParams: { sessionExpired: true } });

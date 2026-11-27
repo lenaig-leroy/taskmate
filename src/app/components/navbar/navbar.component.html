@@ -6,7 +6,7 @@
     </a>
 
     <div class="navbar-actions">
-      <div class="navbar-menu" id="main-menu" [class.show]="isMenuOpen">
+      <div class="navbar-menu" id="main-menu" [class.show]="isMenuOpen()">
         @if (auth.isAuthenticated()) {
           <a routerLink="/" class="nav-link text-white" (click)="closeMenu()">{{
             'nav.home' | translate
@@ -40,7 +40,7 @@
             [attr.aria-pressed]="language.current() === lang"
             [attr.lang]="lang"
             [title]="languageNames[lang]"
-            (click)="selectLanguage(lang)"
+            (click)="language.select(lang)"
           >
             {{ lang.toUpperCase() }}
           </button>
@@ -49,9 +49,9 @@
 
       <button
         class="navbar-toggler"
-        (click)="toggleMenu()"
+        (click)="isMenuOpen.set(!isMenuOpen())"
         aria-controls="main-menu"
-        [attr.aria-expanded]="isMenuOpen"
+        [attr.aria-expanded]="isMenuOpen()"
         [attr.aria-label]="'nav.toggleMenu' | translate"
       >
         <span class="navbar-toggler-icon"></span>

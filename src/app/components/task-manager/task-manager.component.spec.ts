@@ -17,10 +17,9 @@ const task = (id: number, title: string, status: Task['status'] = 'todo'): Task 
 describe('TaskManagerComponent', () => {
   let fixture: ComponentFixture<TaskManagerComponent>;
   let component: TaskManagerComponent;
-  // The API is replaced by a fake service: each test decides what it returns
   let taskService: { [K in keyof TaskService]: ReturnType<typeof vi.fn> };
 
-  const ids = () => component.filteredTasks.map((t) => t.id);
+  const ids = () => component.filteredTasks().map((t) => t.id);
 
   beforeEach(async () => {
     taskService = {
@@ -49,25 +48,25 @@ describe('TaskManagerComponent', () => {
   });
 
   it('combines the status filter and the search (case-insensitive)', () => {
-    component.onFilterChange('todo');
+    component.filterStatus.set('todo');
     expect(ids()).toEqual([1, 3]);
 
-    component.onSearchChange('readme');
+    component.searchText.set('readme');
     expect(ids()).toEqual([1]);
 
-    component.onFilterChange('all');
-    component.onSearchChange('');
+    component.filterStatus.set('all');
+    component.searchText.set('');
     expect(ids()).toEqual([1, 2, 3]);
   });
 
   it('adds the created task at the top, without reloading the list', () => {
     taskService.createTask.mockReturnValue(of(task(4, 'New task')));
-    component.openAddModal();
+    component.openModal();
 
     component.onTaskAdded(task(0, 'New task'));
 
     expect(ids()).toEqual([4, 1, 2, 3]);
-    expect(component.showModal).toBe(false);
+    expect(component.showModal()).toBe(false);
     expect(taskService.getTasks).toHaveBeenCalledTimes(1);
   });
 
@@ -75,44 +74,44 @@ describe('TaskManagerComponent', () => {
     taskService.createTask.mockReturnValue(
       throwError(() => ({ error: 'apiErrors.TITLE_TOO_LONG', status: 400 }))
     );
-    component.openAddModal();
+    component.openModal();
 
     component.onTaskAdded(task(0, 'x'.repeat(101)));
 
-    expect(component.showModal).toBe(true);
-    expect(component.formError).toBe('apiErrors.TITLE_TOO_LONG');
-    expect(component.saving).toBe(false);
+    expect(component.showModal()).toBe(true);
+    expect(component.formError()).toBe('apiErrors.TITLE_TOO_LONG');
+    expect(component.saving()).toBe(false);
   });
 
   it('ticks a task right away, and unticks it if the API fails', () => {
     const response = new Subject<Task>();
     taskService.updateTask.mockReturnValue(response);
 
-    component.onToggle({ ...component.tasks[0], status: 'done' });
-    expect(component.tasks[0].status).toBe('done'); // Optimistic update
+    component.onToggle({ ...component.tasks()[0], status: 'done' });
+    expect(component.tasks()[0].status).toBe('done');
 
     response.error({ error: '', status: 0 });
-    expect(component.tasks[0].status).toBe('todo'); // Rolled back
-    expect(component.errorMessage).toBe('tasks.errors.toggle');
+    expect(component.tasks()[0].status).toBe('todo');
+    expect(component.errorMessage()).toBe('tasks.errors.toggle');
   });
 
   it('removes a task once the deletion is confirmed', () => {
     taskService.deleteTask.mockReturnValue(of(undefined));
 
-    component.onDelete(component.tasks[1]);
-    expect(component.showDeleteModal).toBe(true);
+    component.onDelete(component.tasks()[1]);
+    expect(component.taskToDelete()?.id).toBe(2);
 
     component.confirmDelete();
     expect(taskService.deleteTask).toHaveBeenCalledWith(2);
     expect(ids()).toEqual([1, 3]);
-    expect(component.showDeleteModal).toBe(false);
+    expect(component.taskToDelete()).toBeUndefined();
   });
 
   it('uses the plural rules of the current language for the task count', () => {
-    component.onSearchChange('nothing matches');
-    expect(component.taskCountKey()).toBe('tasks.count.other'); // "0 tasks"
+    component.searchText.set('nothing matches');
+    expect(component.taskCountKey()).toBe('tasks.count.other');
 
     TestBed.inject(TranslateService).use('fr');
-    expect(component.taskCountKey()).toBe('tasks.count.one'); // "0 tâche"
+    expect(component.taskCountKey()).toBe('tasks.count.one');
   });
 });

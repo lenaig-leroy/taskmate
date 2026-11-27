@@ -22,7 +22,7 @@
         [attr.aria-label]="'auth.email' | translate"
         required
       />
-      <button type="submit" class="btn-main" [disabled]="submitting">
+      <button type="submit" class="btn-main" [disabled]="submitting()">
         {{ 'profile.update' | translate }}
       </button>
     </form>
@@ -31,14 +31,16 @@
       <button
         type="button"
         class="btn-toggle-password"
-        (click)="showPasswordSection = !showPasswordSection"
-        [attr.aria-expanded]="showPasswordSection"
+        (click)="showPasswordSection.set(!showPasswordSection())"
+        [attr.aria-expanded]="showPasswordSection()"
       >
-        <fa-icon [icon]="showPasswordSection ? icons.collapse : icons.expand" />
-        {{ (showPasswordSection ? 'profile.hidePassword' : 'profile.changePassword') | translate }}
+        <fa-icon [icon]="showPasswordSection() ? icons.collapse : icons.expand" />
+        {{
+          (showPasswordSection() ? 'profile.hidePassword' : 'profile.changePassword') | translate
+        }}
       </button>
 
-      @if (showPasswordSection) {
+      @if (showPasswordSection()) {
         <form class="auth-form password-form" (ngSubmit)="updatePassword()">
           <div class="pw-field">
             <input
@@ -73,19 +75,19 @@
               required
             />
           </div>
-          <button type="submit" class="btn-main btn-password" [disabled]="submitting">
+          <button type="submit" class="btn-main btn-password" [disabled]="submitting()">
             {{ 'profile.submitPassword' | translate }}
           </button>
         </form>
       }
     </div>
 
-    @if (message) {
-      <p class="auth-success" role="status">{{ message | translate }}</p>
+    @if (message()) {
+      <p class="auth-success" role="status">{{ message() | translate }}</p>
     }
 
-    @if (error) {
-      <p class="auth-error" role="alert">{{ error | translate: { min: minPasswordLength } }}</p>
+    @if (error()) {
+      <p class="auth-error" role="alert">{{ error() | translate: { min: minPasswordLength } }}</p>
     }
   </div>
 </div>

@@ -1,6 +1,5 @@
-// Tasks page: filters, search, and the create / edit / delete modals
-
-import { Component, HostListener, inject, ChangeDetectionStrategy } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
+import { FormsModule } from '@angular/forms';
 import { FaIconComponent } from '@fortawesome/angular-fontawesome';
 import { faFolderOpen } from '@fortawesome/free-regular-svg-icons';
 import {
@@ -12,7 +11,6 @@ import {
 } from '@fortawesome/free-solid-svg-icons';
 import { TranslatePipe } from '@ngx-translate/core';
 import { Observable, finalize } from 'rxjs';
-import { FormsModule } from '@angular/forms';
 import { TaskFormComponent } from '../task-form/task-form.component';
 import { TaskListComponent } from '../task-list/task-list.component';
 import { ConfirmModalComponent } from '../confirm-modal/confirm-modal.component';
@@ -34,8 +32,9 @@ export type StatusFilter = 'all' | TaskStatus;
     FaIconComponent,
   ],
   templateUrl: './task-manager.component.html',
-  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['../modal.css', './task-manager.component.css'],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  host: { '(document:keydown.escape)': 'requestCloseModal()' },
 })
 export class TaskManagerComponent {
   protected readonly icons = {
@@ -52,69 +51,46 @@ export class TaskManagerComponent {
 
   protected readonly statusFilters: StatusFilter[] = ['all', ...TASK_STATUSES];
 
-  tasks: Task[] = [];
-  filteredTasks: Task[] = [];
-  filterStatus: StatusFilter = 'all';
-  searchText = '';
+  readonly tasks = signal<Task[]>([]);
+  readonly filterStatus = signal<StatusFilter>('all');
+  readonly searchText = signal('');
 
-  showModal = false;
-  taskToEdit?: Task;
-  showDeleteModal = false;
-  taskToDelete?: Task;
+  readonly filteredTasks = computed(() => {
+    const status = this.filterStatus();
+    const search = this.searchText().toLowerCase();
+    return this.tasks().filter(
+      (task) =>
+        (status === 'all' || task.status === status) && task.title.toLowerCase().includes(search)
+    );
+  });
 
-  // True while a request is pending: buttons are disabled to prevent double submissions
-  saving = false;
-  deleting = false;
+  readonly taskCountKey = computed(() => {
+    const rule = new Intl.PluralRules(this.language.current()).select(this.filteredTasks().length);
+    return rule === 'one' ? 'tasks.count.one' : 'tasks.count.other';
+  });
 
-  // Element focused before a modal opened, focused again when it closes (keyboard users)
+  readonly showModal = signal(false);
+  readonly taskToEdit = signal<Task | undefined>(undefined);
+  readonly taskToDelete = signal<Task | undefined>(undefined);
+
+  readonly saving = signal(false);
+  readonly deleting = signal(false);
+
+  readonly errorMessage = signal('');
+  readonly formError = signal('');
+
   private focusBeforeModal: HTMLElement | null = null;
 
-  // Page-level error (loading, deleting, toggling) and modal error (creating, editing).
-  // Both hold a translation key or an API message, displayed with the translate pipe.
-  errorMessage = '';
-  formError = '';
-
   constructor() {
-    this.loadTasks();
-  }
-
-  loadTasks() {
     this.taskService.getTasks().subscribe({
-      next: (tasks) => this.setTasks(tasks),
+      next: (tasks) => this.tasks.set(tasks),
       error: (err: ApiError) => this.showError(err, 'tasks.errors.load'),
     });
   }
 
-  applyFilter() {
-    const search = this.searchText.toLowerCase();
-    this.filteredTasks = this.tasks.filter(
-      (task) =>
-        (this.filterStatus === 'all' || task.status === this.filterStatus) &&
-        task.title.toLowerCase().includes(search)
-    );
-  }
-
-  // Plural rules differ by language: French uses the singular for 0 ("0 tâche"), English doesn't
-  taskCountKey(): string {
-    const rule = new Intl.PluralRules(this.language.current()).select(this.filteredTasks.length);
-    return rule === 'one' ? 'tasks.count.one' : 'tasks.count.other';
-  }
-
-  onFilterChange(status: StatusFilter) {
-    this.filterStatus = status;
-    this.applyFilter();
-  }
-
-  onSearchChange(text: string) {
-    this.searchText = text;
-    this.applyFilter();
-  }
-
-  // The list is updated with the task returned by the API: no need to reload every task.
-  // On error, the modal stays open so the user doesn't lose their input.
   onTaskAdded(task: Task) {
     this.saveTask(this.taskService.createTask(task), 'tasks.errors.create', (created) =>
-      this.setTasks([created, ...this.tasks])
+      this.tasks.update((tasks) => [created, ...tasks])
     );
   }
 
@@ -125,36 +101,35 @@ export class TaskManagerComponent {
   }
 
   private saveTask(request: Observable<Task>, errorKey: string, onSaved: (task: Task) => void) {
-    if (this.saving) return;
-    this.saving = true;
-    this.formError = '';
+    if (this.saving()) return;
+    this.saving.set(true);
+    this.formError.set('');
 
-    request.pipe(finalize(() => (this.saving = false))).subscribe({
+    request.pipe(finalize(() => this.saving.set(false))).subscribe({
       next: (saved) => {
         onSaved(saved);
         this.closeModal();
       },
-      error: (err: ApiError) => (this.formError = err.error || errorKey),
+      error: (err: ApiError) => this.formError.set(err.error || errorKey),
     });
   }
 
   onDelete(task: Task) {
     this.rememberFocus();
-    this.taskToDelete = task;
-    this.showDeleteModal = true;
+    this.taskToDelete.set(task);
   }
 
   confirmDelete() {
-    const id = this.taskToDelete?.id;
-    if (id === undefined || this.deleting) return;
-    this.deleting = true;
+    const id = this.taskToDelete()?.id;
+    if (id === undefined || this.deleting()) return;
+    this.deleting.set(true);
 
     this.taskService
       .deleteTask(id)
-      .pipe(finalize(() => (this.deleting = false)))
+      .pipe(finalize(() => this.deleting.set(false)))
       .subscribe({
         next: () => {
-          this.setTasks(this.tasks.filter((t) => t.id !== id));
+          this.tasks.update((tasks) => tasks.filter((t) => t.id !== id));
           this.closeDeleteModal();
         },
         error: (err: ApiError) => {
@@ -165,14 +140,12 @@ export class TaskManagerComponent {
   }
 
   closeDeleteModal() {
-    this.showDeleteModal = false;
-    this.taskToDelete = undefined;
+    this.taskToDelete.set(undefined);
     this.restoreFocus();
   }
 
-  // Optimistic update: the checkbox changes right away and is rolled back if the API fails
   onToggle(updatedTask: Task) {
-    const previousTask = this.tasks.find((t) => t.id === updatedTask.id);
+    const previousTask = this.tasks().find((t) => t.id === updatedTask.id);
     this.replaceTask(updatedTask);
 
     this.taskService.updateTask(updatedTask).subscribe({
@@ -184,32 +157,25 @@ export class TaskManagerComponent {
     });
   }
 
-  openAddModal() {
-    this.openModal(undefined);
-  }
-
-  openEditModal(task: Task) {
-    this.openModal(task);
+  openModal(task?: Task) {
+    this.rememberFocus();
+    this.taskToEdit.set(task);
+    this.formError.set('');
+    this.showModal.set(true);
   }
 
   closeModal() {
-    this.showModal = false;
-    this.formError = '';
+    this.showModal.set(false);
+    this.formError.set('');
     this.restoreFocus();
   }
 
-  // Escape or a click on the overlay closes the task modal, unless a save is pending.
-  // (The delete dialog handles Escape itself.)
-  @HostListener('document:keydown.escape')
   requestCloseModal() {
-    if (this.showModal && !this.saving) this.closeModal();
+    if (this.showModal() && !this.saving()) this.closeModal();
   }
 
-  private openModal(task: Task | undefined) {
-    this.rememberFocus();
-    this.taskToEdit = task;
-    this.formError = '';
-    this.showModal = true;
+  clearError() {
+    this.errorMessage.set('');
   }
 
   private rememberFocus() {
@@ -221,21 +187,11 @@ export class TaskManagerComponent {
     this.focusBeforeModal = null;
   }
 
-  clearError() {
-    this.errorMessage = '';
-  }
-
   private showError(err: ApiError, fallback: string) {
-    this.errorMessage = err.error || fallback;
-  }
-
-  // The task list is never mutated: it is replaced, then the filters are re-applied
-  private setTasks(tasks: Task[]) {
-    this.tasks = tasks;
-    this.applyFilter();
+    this.errorMessage.set(err.error || fallback);
   }
 
   private replaceTask(task: Task) {
-    this.setTasks(this.tasks.map((t) => (t.id === task.id ? task : t)));
+    this.tasks.update((tasks) => tasks.map((t) => (t.id === task.id ? task : t)));
   }
 }

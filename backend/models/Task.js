@@ -39,7 +39,6 @@ const Task = sequelize.define(
       allowNull: false,
       defaultValue: DEFAULT_PRIORITY,
     },
-    // DATEONLY: stored and returned as 'YYYY-MM-DD', without time zone issues
     dueDate: {
       type: DataTypes.DATEONLY,
       allowNull: true,
@@ -48,12 +47,8 @@ const Task = sequelize.define(
   {
     tableName: 'tasks',
     timestamps: true,
-    underscored: true, // snake_case columns: user_id, due_date, created_at...
-    indexes: [
-      // Matches the main query: a user's tasks, newest first (see taskService.getUserTasks).
-      // PostgreSQL does not index foreign keys automatically.
-      { name: 'tasks_user_id_created_at', fields: ['user_id', 'created_at'] },
-    ],
+    underscored: true,
+    indexes: [{ name: 'tasks_user_id_created_at', fields: ['user_id', 'created_at'] }],
   }
 );
 
