@@ -114,6 +114,7 @@ Then open <http://localhost:4200>.
 | `npm start`      | Start the app in development mode      |
 | `npm run build`  | Production build                       |
 | `npm test`       | Run the frontend unit tests (Vitest)   |
+| `npm run e2e`    | Run the end-to-end tests (Playwright)  |
 | `npm run lint`   | Lint the frontend and the backend      |
 | `npm run format` | Format the whole project with Prettier |
 

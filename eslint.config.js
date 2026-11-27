@@ -42,7 +42,7 @@ module.exports = [
   },
   // Configuration pour le frontend (TypeScript)
   {
-    files: ['src/**/*.ts'],
+    files: ['src/**/*.ts', 'e2e/**/*.ts', 'playwright.config.ts'],
     languageOptions: {
       parser: tsParser,
       ecmaVersion: 'latest',

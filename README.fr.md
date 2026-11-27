@@ -114,6 +114,7 @@ Ouvrez ensuite <http://localhost:4200>.
 | `npm start`      | Lancer l'application en développement           |
 | `npm run build`  | Build de production                             |
 | `npm test`       | Lancer les tests unitaires du frontend (Vitest) |
+| `npm run e2e`    | Lancer les tests de bout en bout (Playwright)   |
 | `npm run lint`   | Vérifier le code du frontend et du backend      |
 | `npm run format` | Formater tout le projet avec Prettier           |
 

@@ -226,9 +226,24 @@ npm test             # run once
 npm run test:watch   # re-run on every change
 ```
 
+### End-to-end (`e2e/`)
+
+A real browser (Chromium, driven by **Playwright**) uses the app like a visitor would, with the real API and a real database. Every test runs twice: on a desktop screen and on a phone (Pixel 7).
+
+- **Isolated servers**: Playwright starts the API on port 3100 and the app on port 4300 (`ng serve --configuration e2e`), with a separate database (`taskmate_e2e`) reset with the demo data before every run. `npm start` and `npm run dev` can keep running.
+- **Independent tests**: each test that changes data creates its own account through the API. The demo account is only read.
+- **What is covered**: login, sign-up, logout, route guards, invalid session, creating / editing / completing / deleting a task (checked again after a reload, so it was saved), validation, Escape, filters and search, language detection and switch, tab titles, 404 page.
+- **Visual regression**: 8 screens are compared with reference screenshots (`e2e/visual.spec.ts-snapshots/`), with zero tolerance. Due dates are masked and the browser date is frozen. Fonts render differently on each operating system: the reference images are made on Windows, so the comparison only runs locally, and the CI only runs the navigation of these tests.
+
+```bash
+npm run e2e                      # run the end-to-end tests
+npm run e2e:ui                   # interactive mode: watch each step in the browser
+npm run e2e:update-screenshots   # after an intended visual change, then check the new images
+```
+
 ## Code quality
 
-- **Continuous integration** (`.github/workflows/ci.yml`): on every pull request and every push to `main`, GitHub Actions runs two jobs in parallel. The frontend job runs the linter, the Prettier check, the unit tests and the production build. The API job starts a throwaway PostgreSQL 18 database and runs the integration tests. A pull request whose checks fail should not be merged.
+- **Continuous integration** (`.github/workflows/ci.yml`): on every pull request and every push to `main`, GitHub Actions runs three jobs in parallel. The frontend job runs the linter, the Prettier check, the unit tests and the production build. The API job starts a throwaway PostgreSQL 18 database and runs the integration tests. The end-to-end job does the same, then runs the Playwright tests; when they fail, the report is kept for 7 days. A pull request whose checks fail should not be merged.
 - **ESLint** (with `typescript-eslint`) and **Prettier** for the whole repository: `npm run lint`, `npm run format`. In the backend, `no-undef` catches variables used without being declared (TypeScript does it for the frontend).
 - **Line endings** normalized to LF by `.gitattributes`.
 - **Node.js and npm versions** declared in `.nvmrc` (Node 26) and in the `engines` field of both `package.json` files (npm 11 or later, bundled with Node 26: older versions write incomplete lock files).
