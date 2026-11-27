@@ -105,7 +105,7 @@
 
 .hero-cta:hover,
 .hero-cta:focus-visible {
-  color: var(--color-white);
+  color: var(--color-text);
 }
 
 .btn-main {

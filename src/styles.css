@@ -11,24 +11,25 @@
   --color-primary-light: #cadbff; /* Inputs, light buttons */
   --color-primary-lighter: #e0e8ff;
   --color-primary-lightest: #f0f4ff;
-  --color-accent: #ff7a00; /* Hover and focus */
+  --color-accent: #ff7a00; /* Hover and focus, with dark text */
+  --color-accent-on-dark: #ff8c1a; /* Orange text on the dark blue navbar */
 
   /* Text */
   --color-text: #10203a;
   --color-heading: #233251;
-  --color-muted: #577ecd;
+  --color-muted: #405d98; /* Also readable on the light blue inputs */
   --color-text-on-dark: #cfe3ff;
   --color-white: #fff;
 
   /* Feedback */
-  --color-error: #d9534f;
+  --color-error: #c0392b;
   --color-danger: #dc3545; /* Delete button */
   --color-danger-hover: #c82333;
   --color-success: #1a7a42;
   --color-success-light: #d4f5e2;
 
   /* Tasks: priorities and completed tasks */
-  --color-high: #c0392b;
+  --color-high: var(--color-error);
   --color-high-light: #fde8e8;
   --color-medium: #8a5a00;
   --color-medium-light: #fff0d4;
@@ -92,6 +93,7 @@ app-footer {
 }
 
 .btn-main:hover {
+  color: var(--color-text);
   background-color: var(--color-accent);
   transform: translateY(-2px);
 }

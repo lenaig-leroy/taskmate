@@ -115,7 +115,7 @@
 }
 
 .lang-btn:hover {
-  color: var(--color-accent);
+  color: var(--color-accent-on-dark);
 }
 
 .lang-btn.active {
@@ -142,7 +142,7 @@
 }
 
 .nav-link:hover {
-  color: var(--color-accent) !important;
+  color: var(--color-accent-on-dark) !important;
 }
 
 /* ============================================
@@ -170,7 +170,7 @@
 
 .btn-auth:hover {
   border-color: var(--color-accent);
-  color: var(--color-white);
+  color: var(--color-text);
   background-color: var(--color-accent);
   filter: drop-shadow(0 8px 20px rgba(255, 122, 0, 0.14));
   transform: translateY(-4px) scale(1.03);
@@ -238,7 +238,7 @@
   }
 
   .navbar-menu .nav-link:hover {
-    color: var(--color-accent) !important;
+    color: var(--color-accent-on-dark) !important;
     background-color: rgba(255, 122, 0, 0.15);
     border-color: rgba(255, 122, 0, 0.3);
   }

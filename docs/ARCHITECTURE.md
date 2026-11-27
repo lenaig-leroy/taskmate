@@ -166,6 +166,7 @@ Styles:
 
 - **Color palette** defined once as CSS variables in `src/styles.css` (`--color-primary`, `--color-accent`, `--color-error`...) and used by every component.
 - **Shared styles**: the main button (`.btn-main`) is global; the login and sign-up pages share `auth/auth-form.css`, and both dialogs share `components/modal.css`. Each component only adds what differs.
+- **Contrast**: every text color meets WCAG AA (at least 4.5:1) on the backgrounds it is used on, hover states included: dark text on the orange buttons, a lighter orange (`--color-accent-on-dark`) on the dark blue navbar.
 - **Reduced motion**: animations and transitions are turned off when the operating system asks for it (`prefers-reduced-motion`).
 
 | Folder (`src/app/`) | Content                                                                            |
@@ -239,7 +240,7 @@ A real browser (Chromium, driven by **Playwright**) uses the app like a visitor 
 - **Isolated servers**: Playwright starts the API on port 3100 and the app on port 4300 (`ng serve --configuration e2e`), with a separate database (`taskmate_e2e`) reset with the demo data before every run. `npm start` and `npm run dev` can keep running.
 - **Independent tests**: each test that changes data creates its own account through the API. The demo account is only read.
 - **What is covered**: login, sign-up, logout, route guards, invalid session, creating / editing / completing / deleting a task (checked again after a reload, so it was saved), validation, Escape, filters and search, language detection and switch, tab titles, 404 page.
-- **Visual regression**: 8 screens are compared with reference screenshots (`e2e/visual.spec.ts-snapshots/`), with zero tolerance. Due dates are masked and the browser date is frozen. Fonts render differently on each operating system: the reference images are made on Windows, so the comparison only runs locally, and the CI only runs the navigation of these tests.
+- **Visual regression**: 8 screens are compared with reference screenshots (`e2e/visual.spec.ts-snapshots/`), with zero tolerance (no pixel and no shade of color may differ). Due dates are masked and the browser date is frozen. Fonts render differently on each operating system: the reference images are made on Windows, so the comparison only runs locally, and the CI only runs the navigation of these tests.
 
 ```bash
 npm run e2e                      # run the end-to-end tests

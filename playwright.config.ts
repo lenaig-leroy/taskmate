@@ -17,7 +17,7 @@ export default defineConfig({
   // made on Windows, so they are only compared locally (see docs/ARCHITECTURE.md)
   ignoreSnapshots: CI,
   // Zero tolerance: on the same computer, two runs give identical images
-  expect: { toHaveScreenshot: { maxDiffPixels: 0 } },
+  expect: { toHaveScreenshot: { maxDiffPixels: 0, threshold: 0 } },
 
   use: {
     baseURL: APP_URL,
