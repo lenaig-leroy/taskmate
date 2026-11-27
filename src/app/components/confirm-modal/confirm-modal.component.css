@@ -1,62 +1,7 @@
-/* ============================================
-   OVERLAY AND MODAL PANEL
-   ============================================ */
-
-.modal-overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 100;
-  background: rgba(16, 32, 58, 0.45);
-}
+/* Common dialog styles: ../modal.css */
 
 .modal-panel {
-  position: fixed;
-  top: 50%;
-  left: 50%;
-  z-index: 101;
-  width: calc(100% - 2rem);
   max-width: 460px;
-  max-height: 90vh;
-  padding: 0;
-  border-radius: 12px;
-  background: #fff;
-  box-shadow: 0 16px 48px rgba(16, 32, 58, 0.18);
-  overflow-y: auto;
-  transform: translate(-50%, -50%);
-}
-
-/* ============================================
-   MODAL HEADER
-   ============================================ */
-
-.modal-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 1.25rem 1.5rem 0.75rem 1.5rem;
-  border-bottom: 1px solid rgba(16, 32, 58, 0.06);
-}
-
-.modal-title {
-  margin: 0;
-  font-size: 20px;
-  font-weight: 700;
-  color: #233251;
-}
-
-.modal-close {
-  padding: 0.25rem 0.5rem;
-  border: none;
-  border-radius: 6px;
-  font-size: 18px;
-  color: #577ecd;
-  background: transparent;
-  transition: color 0.15s;
-  cursor: pointer;
-}
-
-.modal-close:hover {
-  color: #233251;
 }
 
 /* ============================================
@@ -71,7 +16,7 @@
   margin: 0 0 0.75rem 0;
   font-size: 16px;
   font-weight: 500;
-  color: #233251;
+  color: var(--color-heading);
 }
 
 .confirm-item-name {
@@ -80,14 +25,14 @@
   border-radius: 6px;
   font-size: 15px;
   font-weight: 600;
-  color: #004ce8;
-  background: #f0f4ff;
+  color: var(--color-primary);
+  background: var(--color-primary-lightest);
 }
 
 .confirm-warning {
   margin: 0;
   font-size: 13px;
-  color: #577ecd;
+  color: var(--color-muted);
 }
 
 /* ============================================
@@ -112,16 +57,16 @@
   border-radius: 8px;
   font-size: 15px;
   font-weight: 600;
-  color: #577ecd;
-  background: #fff;
+  color: var(--color-muted);
+  background: var(--color-white);
   cursor: pointer;
   transition: all 0.2s ease;
 }
 
 .btn-cancel:hover {
-  border-color: #577ecd;
-  color: #004ce8;
-  background: #f0f4ff;
+  border-color: var(--color-muted);
+  color: var(--color-primary);
+  background: var(--color-primary-lightest);
 }
 
 .btn-danger {
@@ -135,14 +80,14 @@
   border-radius: 8px;
   font-size: 15px;
   font-weight: 600;
-  color: #fff;
-  background: #dc3545;
+  color: var(--color-white);
+  background: var(--color-danger);
   cursor: pointer;
   transition: all 0.3s ease;
 }
 
 .btn-danger:hover {
-  background: #c82333;
+  background: var(--color-danger-hover);
   transform: translateY(-2px);
   box-shadow: 0 4px 12px rgba(220, 53, 69, 0.3);
 }
@@ -158,14 +103,14 @@
   border-radius: 8px;
   font-size: 15px;
   font-weight: 600;
-  color: #fff;
-  background: #004ce8;
+  color: var(--color-white);
+  background: var(--color-primary);
   cursor: pointer;
   transition: all 0.3s ease;
 }
 
 .btn-confirm:hover {
-  background: #ff7a00;
+  background: var(--color-accent);
   transform: translateY(-2px);
   box-shadow: 0 4px 12px rgba(0, 76, 232, 0.3);
 }
@@ -175,10 +120,6 @@
    ============================================ */
 
 @media (max-width: 768px) {
-  .modal-title {
-    font-size: 18px;
-  }
-
   .modal-actions {
     flex-direction: column;
   }

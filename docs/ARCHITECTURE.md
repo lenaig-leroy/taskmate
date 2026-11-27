@@ -162,6 +162,12 @@ A wrong current password returns **400**, not 401: the user is authenticated, on
 
 Angular 22 with standalone components, `inject()`, the built-in control flow (`@if`, `@for`), typed reactive forms (login, sign-up) and template-driven forms (task form, profile). Styling with Bootstrap 5 (only the modules in use, see `src/bootstrap.scss`) and component CSS. Icons are Font Awesome SVGs, imported one by one.
 
+Styles:
+
+- **Color palette** defined once as CSS variables in `src/styles.css` (`--color-primary`, `--color-accent`, `--color-error`...) and used by every component.
+- **Shared styles**: the main button (`.btn-main`) is global; the login and sign-up pages share `auth/auth-form.css`, and both dialogs share `components/modal.css`. Each component only adds what differs.
+- **Reduced motion**: animations and transitions are turned off when the operating system asks for it (`prefers-reduced-motion`).
+
 | Folder (`src/app/`) | Content                                                                            |
 | ------------------- | ---------------------------------------------------------------------------------- |
 | `auth/`             | Login, register and profile pages, `AuthService`, `authGuard` and `guestGuard`     |

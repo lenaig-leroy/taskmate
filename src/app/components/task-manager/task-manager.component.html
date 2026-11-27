@@ -9,7 +9,7 @@
       </span>
     </div>
 
-    <button class="btn-news btn-add" (click)="openAddModal()">
+    <button class="btn-main btn-add" (click)="openAddModal()">
       <fa-icon [icon]="icons.add" />&nbsp; {{ 'tasks.add' | translate }}
     </button>
   </div>
@@ -57,7 +57,7 @@
     <div class="tasks-empty">
       <fa-icon class="tasks-empty-icon" [icon]="icons.empty" />
       <p>{{ 'tasks.empty' | translate }}</p>
-      <button class="btn-news" (click)="openAddModal()">
+      <button class="btn-main" (click)="openAddModal()">
         {{ 'tasks.createFirst' | translate }}
       </button>
     </div>

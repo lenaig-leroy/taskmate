@@ -26,7 +26,7 @@ const REDIRECT_DELAY_MS = 1500;
   imports: [ReactiveFormsModule, RouterLink, TranslatePipe, FaIconComponent],
   templateUrl: './register.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
-  styleUrls: ['./register.component.css'],
+  styleUrls: ['../auth-form.css', './register.component.css'],
 })
 export class RegisterComponent {
   protected readonly icons = { show: faEye, hide: faEyeSlash };

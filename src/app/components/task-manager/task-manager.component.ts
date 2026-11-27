@@ -35,7 +35,7 @@ export type StatusFilter = 'all' | TaskStatus;
   ],
   templateUrl: './task-manager.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
-  styleUrls: ['./task-manager.component.css'],
+  styleUrls: ['../modal.css', './task-manager.component.css'],
 })
 export class TaskManagerComponent {
   protected readonly icons = {

@@ -9,12 +9,12 @@
       <div class="separator-horizontal" aria-hidden="true"></div>
 
       @if (auth.isAuthenticated()) {
-        <a routerLink="/tasks" class="btn-news hero-cta">
+        <a routerLink="/tasks" class="btn-main hero-cta">
           {{ 'home.ctaTasks' | translate }}
           <fa-icon [icon]="arrowIcon" />
         </a>
       } @else {
-        <a routerLink="/login" class="btn-news hero-cta">
+        <a routerLink="/login" class="btn-main hero-cta">
           {{ 'home.ctaLogin' | translate }}
           <fa-icon [icon]="arrowIcon" />
         </a>

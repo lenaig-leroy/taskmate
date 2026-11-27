@@ -1,15 +1,48 @@
+/* ============================================
+   COLORS: the TaskMate palette, used by every component
+   ============================================ */
+
+:root {
+  /* Brand */
+  --color-primary: #004ce8;
+  --color-primary-hover: #003bb5;
+  --color-primary-dark: #003299; /* Navbar and footer */
+  --color-primary-darker: #002a7f;
+  --color-primary-light: #cadbff; /* Inputs, light buttons */
+  --color-primary-lighter: #e0e8ff;
+  --color-primary-lightest: #f0f4ff;
+  --color-accent: #ff7a00; /* Hover and focus */
+
+  /* Text */
+  --color-text: #10203a;
+  --color-heading: #233251;
+  --color-muted: #577ecd;
+  --color-text-on-dark: #cfe3ff;
+  --color-white: #fff;
+
+  /* Feedback */
+  --color-error: #d9534f;
+  --color-danger: #dc3545; /* Delete button */
+  --color-danger-hover: #c82333;
+  --color-success: #1a7a42;
+  --color-success-light: #d4f5e2;
+
+  /* Tasks: priorities and completed tasks */
+  --color-high: #c0392b;
+  --color-high-light: #fde8e8;
+  --color-medium: #8a5a00;
+  --color-medium-light: #fff0d4;
+  --color-surface-done: #f7f9ff;
+}
+
 html,
 body {
   height: 100%;
   margin: 0;
-  color: #10203a;
-  background-color: #ffffff;
+  color: var(--color-text);
+  background-color: var(--color-white);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-}
-
-* {
-  box-sizing: border-box;
 }
 
 /* ============================================
@@ -37,13 +70,30 @@ app-footer {
    ============================================ */
 
 ::selection {
-  background-color: #004ce8;
-  color: #ffffff;
+  background-color: var(--color-primary);
+  color: var(--color-white);
 }
 
-::-moz-selection {
-  background-color: #004ce8;
-  color: #ffffff;
+/* ============================================
+   MAIN BUTTON: blue, orange on hover. Each page sets its size and layout.
+   ============================================ */
+
+.btn-main {
+  padding: 0.75rem 1rem;
+  border: none;
+  border-radius: 8px;
+  font-weight: 700;
+  color: var(--color-white);
+  background-color: var(--color-primary);
+  cursor: pointer;
+  transition:
+    background-color 0.3s ease,
+    transform 0.2s ease;
+}
+
+.btn-main:hover {
+  background-color: var(--color-accent);
+  transform: translateY(-2px);
 }
 
 /* ============================================
@@ -51,11 +101,6 @@ app-footer {
    ============================================ */
 
 @media (max-width: 768px) {
-  /* Momentum scrolling on iOS */
-  body {
-    -webkit-overflow-scrolling: touch;
-  }
-
   /* At least 16px, otherwise iOS Safari zooms in when an input gets focus */
   input,
   select,
@@ -81,4 +126,19 @@ button:disabled:hover {
   cursor: not-allowed;
   transform: none;
   filter: none;
+}
+
+/* ============================================
+   ACCESSIBILITY: no animations for users who asked for less motion
+   ============================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

@@ -19,7 +19,7 @@
   padding: 1.25rem;
   border: 1px solid rgba(16, 32, 58, 0.07);
   border-radius: 12px;
-  background: #fff;
+  background: var(--color-white);
   box-shadow: 0 4px 16px rgba(16, 32, 58, 0.07);
   transition:
     box-shadow 0.2s,
@@ -32,7 +32,7 @@
 }
 
 .task-done {
-  background: #f7f9ff;
+  background: var(--color-surface-done);
   opacity: 0.68;
 }
 
@@ -73,17 +73,23 @@
   justify-content: center;
   width: 22px;
   height: 22px;
-  border: 2px solid #004ce8;
+  border: 2px solid var(--color-primary);
   border-radius: 6px;
-  background: #fff;
+  background: var(--color-white);
   transition:
     background 0.15s,
     border-color 0.15s;
 }
 
+/* The real checkbox is hidden: its keyboard focus is shown on the drawn one */
+.task-checkbox:focus-visible + .checkbox-custom {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
 .task-checkbox:checked + .checkbox-custom {
-  border-color: #004ce8;
-  background: #004ce8;
+  border-color: var(--color-primary);
+  background: var(--color-primary);
 }
 
 .task-checkbox:checked + .checkbox-custom::after {
@@ -91,8 +97,8 @@
   display: block;
   width: 5px;
   height: 10px;
-  border-right: 2.5px solid #fff;
-  border-bottom: 2.5px solid #fff;
+  border-right: 2.5px solid var(--color-white);
+  border-bottom: 2.5px solid var(--color-white);
   transform: rotate(45deg) translate(-1px, -1px);
 }
 
@@ -116,28 +122,28 @@
 }
 
 .priority-low {
-  color: #1a7a42;
-  background: #d4f5e2;
+  color: var(--color-success);
+  background: var(--color-success-light);
 }
 
 .priority-medium {
-  color: #8a5a00;
-  background: #fff0d4;
+  color: var(--color-medium);
+  background: var(--color-medium-light);
 }
 
 .priority-high {
-  color: #c0392b;
-  background: #fde8e8;
+  color: var(--color-high);
+  background: var(--color-high-light);
 }
 
 .badge-status {
-  color: #233251;
-  background: #cadbff;
+  color: var(--color-heading);
+  background: var(--color-primary-light);
 }
 
 .status-done {
-  color: #1a7a42;
-  background: #d4f5e2;
+  color: var(--color-success);
+  background: var(--color-success-light);
 }
 
 /* ============================================
@@ -153,12 +159,12 @@
   font-size: 16px;
   font-weight: 700;
   line-height: 1.3;
-  color: #233251;
+  color: var(--color-heading);
 }
 
 .task-title-done {
   text-decoration: line-through;
-  color: #577ecd;
+  color: var(--color-muted);
 }
 
 .task-desc {
@@ -169,7 +175,7 @@
   margin: 0;
   font-size: 13px;
   line-height: 1.5;
-  color: #577ecd;
+  color: var(--color-muted);
   overflow: hidden;
 }
 
@@ -190,7 +196,7 @@
   align-items: center;
   gap: 0.3rem;
   font-size: 12px;
-  color: #577ecd;
+  color: var(--color-muted);
 }
 
 /* ============================================
@@ -218,23 +224,23 @@
 }
 
 .btn-edit {
-  color: #004ce8;
-  background: #cadbff;
+  color: var(--color-primary);
+  background: var(--color-primary-light);
 }
 
 .btn-edit:hover {
-  color: #fff;
-  background: #004ce8;
+  color: var(--color-white);
+  background: var(--color-primary);
 }
 
 .btn-delete {
-  color: #c0392b;
-  background: #fde8e8;
+  color: var(--color-high);
+  background: var(--color-high-light);
 }
 
 .btn-delete:hover {
-  color: #fff;
-  background: #c0392b;
+  color: var(--color-white);
+  background: var(--color-high);
 }
 
 /* ============================================

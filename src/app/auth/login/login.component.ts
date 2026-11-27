@@ -12,7 +12,7 @@ import { ApiError } from '../../interceptors/error.interceptor';
   imports: [ReactiveFormsModule, RouterLink, TranslatePipe, FaIconComponent],
   templateUrl: './login.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
-  styleUrls: ['./login.component.css'],
+  styleUrls: ['../auth-form.css', './login.component.css'],
 })
 export class LoginComponent {
   protected readonly icons = { show: faEye, hide: faEyeSlash };

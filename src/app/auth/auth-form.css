@@ -1,0 +1,213 @@
+/* Shared by the login and sign-up pages (each component adds its own file after this one) */
+
+/* ============================================
+   MAIN CONTAINER
+   ============================================ */
+
+.auth-page {
+  display: flex;
+  justify-content: center;
+  padding: 1.5rem 1rem;
+}
+
+.auth-card {
+  width: 100%;
+  padding: 0.75rem 2.5rem 0.75rem 0.75rem;
+  border: 1px solid rgba(16, 32, 58, 0.04);
+  line-height: 1.2;
+}
+
+/* ============================================
+   TITLES AND TEXT
+   ============================================ */
+
+.auth-title {
+  margin: 0 0 0.5rem 0;
+  font-size: 22px;
+  font-weight: 700;
+  text-align: center;
+  color: var(--color-heading);
+}
+
+.auth-sub {
+  margin: 0 0 1rem 0;
+  text-align: center;
+  color: var(--color-muted);
+}
+
+/* ============================================
+   FORM FIELDS
+   ============================================ */
+
+.auth-form input {
+  width: 100%;
+  padding: 0.75rem;
+  margin-bottom: 0.75rem;
+  border: 1px solid rgba(16, 32, 58, 0.12);
+  border-radius: 8px;
+  color: var(--color-heading);
+  background-color: var(--color-primary-light);
+}
+
+.auth-form input::placeholder {
+  color: var(--color-muted);
+  opacity: 1;
+}
+
+/* ============================================
+   BUTTONS
+   ============================================ */
+
+.btn-main {
+  width: 100%;
+}
+
+/* ============================================
+   PASSWORD FIELD WITH TOGGLE
+   ============================================ */
+
+.pw-field {
+  position: relative;
+  margin-bottom: 0.75rem;
+}
+
+.pw-field input {
+  width: 100%;
+  margin-bottom: 0;
+  padding-right: 2.5rem;
+}
+
+.pw-toggle {
+  position: absolute;
+  top: 50%;
+  right: 0.5rem;
+  padding: 0;
+  border: none;
+  font-size: 1rem;
+  color: var(--color-muted);
+  background: transparent;
+  transform: translateY(-50%);
+  cursor: pointer;
+}
+
+.pw-toggle fa-icon {
+  font-size: 1.05rem;
+}
+
+/* ============================================
+   ERROR MESSAGES
+   ============================================ */
+
+.auth-error {
+  margin-top: 0.6rem;
+  text-align: center;
+  color: var(--color-error);
+}
+
+.field-error {
+  margin-top: -0.5rem;
+  margin-bottom: 0.5rem;
+  font-size: 0.85rem;
+  color: var(--color-error);
+}
+
+.field-error small {
+  display: block;
+}
+
+/* ============================================
+   LINKS
+   ============================================ */
+
+.auth-links {
+  margin-top: 0.75rem;
+  text-align: center;
+}
+
+/* ============================================
+   RESPONSIVE - TABLET (max-width: 768px)
+   ============================================ */
+
+@media (max-width: 768px) {
+  .auth-page {
+    padding: 1.25rem 0.85rem;
+  }
+
+  .auth-card {
+    padding: 1.5rem 1.25rem;
+  }
+
+  .auth-form input {
+    padding: 0.8rem;
+  }
+
+  .btn-main {
+    padding: 0.8rem 1rem;
+    font-size: 15px;
+  }
+}
+
+/* ============================================
+   RESPONSIVE - MOBILE (max-width: 480px)
+   ============================================ */
+
+@media (max-width: 480px) {
+  .auth-page {
+    padding: 1rem 0.65rem;
+  }
+
+  .auth-card {
+    padding: 1.25rem 1rem;
+  }
+
+  .auth-title {
+    font-size: 20px;
+  }
+
+  .auth-sub {
+    font-size: 14px;
+    margin-bottom: 0.85rem;
+  }
+
+  .auth-form input {
+    padding: 0.75rem;
+    margin-bottom: 0.65rem;
+  }
+
+  .pw-field {
+    margin-bottom: 0.65rem;
+  }
+
+  .btn-main {
+    padding: 0.75rem 0.85rem;
+    font-size: 14px;
+  }
+
+  .field-error {
+    font-size: 0.8rem;
+    margin-top: -0.4rem;
+    margin-bottom: 0.45rem;
+  }
+}
+
+/* ============================================
+   RESPONSIVE - SMALL MOBILE (max-width: 360px)
+   ============================================ */
+
+@media (max-width: 360px) {
+  .auth-page {
+    padding: 0.85rem 0.5rem;
+  }
+
+  .auth-card {
+    padding: 1rem 0.85rem;
+  }
+
+  .auth-title {
+    font-size: 19px;
+  }
+
+  .auth-sub {
+    font-size: 13px;
+  }
+}

@@ -21,7 +21,7 @@ import { TranslatePipe } from '@ngx-translate/core';
   imports: [TranslatePipe, FaIconComponent],
   templateUrl: './confirm-modal.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
-  styleUrls: ['./confirm-modal.component.css'],
+  styleUrls: ['../modal.css', './confirm-modal.component.css'],
 })
 export class ConfirmModalComponent implements AfterViewInit {
   protected readonly icons = { warning: faTriangleExclamation, close: faXmark };

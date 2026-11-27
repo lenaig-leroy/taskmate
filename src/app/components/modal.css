@@ -1,0 +1,59 @@
+/* Shared by the task dialog (task-manager) and the confirmation dialog (confirm-modal) */
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(16, 32, 58, 0.45);
+}
+
+.modal-panel {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  z-index: 101;
+  width: calc(100% - 2rem);
+  max-height: 90vh;
+  padding: 0;
+  border-radius: 12px;
+  background: var(--color-white);
+  box-shadow: 0 16px 48px rgba(16, 32, 58, 0.18);
+  overflow-y: auto;
+  transform: translate(-50%, -50%);
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.25rem 1.5rem 0.75rem 1.5rem;
+  border-bottom: 1px solid rgba(16, 32, 58, 0.06);
+}
+
+.modal-title {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--color-heading);
+}
+
+.modal-close {
+  padding: 0.25rem 0.5rem;
+  border: none;
+  border-radius: 6px;
+  font-size: 18px;
+  color: var(--color-muted);
+  background: transparent;
+  transition: color 0.15s;
+  cursor: pointer;
+}
+
+.modal-close:hover {
+  color: var(--color-heading);
+}
+
+@media (max-width: 768px) {
+  .modal-title {
+    font-size: 18px;
+  }
+}

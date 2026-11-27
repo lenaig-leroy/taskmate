@@ -24,11 +24,11 @@
 .form-field label {
   font-size: 14px;
   font-weight: 600;
-  color: #233251;
+  color: var(--color-heading);
 }
 
 .required {
-  color: #d9534f;
+  color: var(--color-error);
 }
 
 /* ============================================
@@ -42,15 +42,14 @@
   padding: 0.7rem 0.75rem;
   border: 1px solid rgba(16, 32, 58, 0.12);
   border-radius: 8px;
-  box-sizing: border-box;
   font-size: 14px;
-  color: #233251;
-  background-color: #cadbff;
+  color: var(--color-heading);
+  background-color: var(--color-primary-light);
 }
 
 .form-field input::placeholder,
 .form-field textarea::placeholder {
-  color: #577ecd;
+  color: var(--color-muted);
   opacity: 1;
 }
 
@@ -79,7 +78,7 @@
 .form-error {
   margin: 0 0 0.75rem 0;
   font-size: 13px;
-  color: #d9534f;
+  color: var(--color-error);
 }
 
 /* ============================================
@@ -99,14 +98,14 @@
   border-radius: 8px;
   font-size: 14px;
   font-weight: 600;
-  color: #577ecd;
+  color: var(--color-muted);
   background: transparent;
   transition: background 0.15s;
   cursor: pointer;
 }
 
 .btn-cancel:hover {
-  background-color: #f0f4ff;
+  background-color: var(--color-primary-lightest);
 }
 
 .btn-submit {
@@ -115,13 +114,13 @@
   border-radius: 8px;
   font-size: 14px;
   font-weight: 700;
-  color: #fff;
-  background-color: #004ce8;
+  color: var(--color-white);
+  background-color: var(--color-primary);
   cursor: pointer;
 }
 
 .btn-submit:hover {
-  background-color: #003bb5;
+  background-color: var(--color-primary-hover);
 }
 
 /* ============================================
@@ -142,7 +141,6 @@
   .form-field textarea,
   .form-field select {
     padding: 0.75rem;
-    font-size: 15px;
   }
 
   .form-field label {
@@ -213,11 +211,5 @@
 
   .form-field label {
     font-size: 13px;
-  }
-
-  .form-field input,
-  .form-field textarea,
-  .form-field select {
-    font-size: 14px;
   }
 }
