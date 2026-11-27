@@ -76,6 +76,32 @@ app-footer {
 }
 
 /* ============================================
+   SKIP LINK: hidden until a keyboard user reaches it with Tab
+   ============================================ */
+
+.skip-link {
+  position: absolute;
+  top: 0.5rem;
+  left: 0.5rem;
+  z-index: 1000;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  font-weight: 700;
+  color: var(--color-white);
+  background-color: var(--color-primary);
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+/* The main content gets the focus from the skip link: no outline around the whole page */
+main:focus {
+  outline: none;
+}
+
+/* ============================================
    MAIN BUTTON: blue, orange on hover. Each page sets its size and layout.
    ============================================ */
 

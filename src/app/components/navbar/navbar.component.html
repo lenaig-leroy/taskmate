@@ -1,12 +1,12 @@
 <nav class="navbar navbar-dark navbar-custom">
   <div class="container d-flex justify-content-between align-items-center">
     <a class="navbar-brand d-flex align-items-center" routerLink="/" (click)="closeMenu()">
-      <img src="assets/logo-favicon.svg" [alt]="'common.logoAlt' | translate" class="logo me-3" />
+      <img src="assets/logo-favicon.svg" alt="" class="logo me-3" />
       <span class="brand-title">TaskMate</span>
     </a>
 
     <div class="navbar-actions">
-      <div class="navbar-menu" [class.show]="isMenuOpen">
+      <div class="navbar-menu" id="main-menu" [class.show]="isMenuOpen">
         @if (auth.isAuthenticated()) {
           <a routerLink="/" class="nav-link text-white" (click)="closeMenu()">{{
             'nav.home' | translate
@@ -50,6 +50,7 @@
       <button
         class="navbar-toggler"
         (click)="toggleMenu()"
+        aria-controls="main-menu"
         [attr.aria-expanded]="isMenuOpen"
         [attr.aria-label]="'nav.toggleMenu' | translate"
       >

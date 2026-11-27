@@ -1,6 +1,6 @@
 <div class="auth-page">
   <div class="auth-card">
-    <h2 class="auth-title">{{ 'register.title' | translate }}</h2>
+    <h1 class="auth-title">{{ 'register.title' | translate }}</h1>
     <p class="auth-sub">{{ 'register.subtitle' | translate }}</p>
 
     <form class="auth-form" [formGroup]="registerForm" (ngSubmit)="submit()">
@@ -8,12 +8,15 @@
         <input
           type="text"
           formControlName="username"
+          [attr.aria-invalid]="username.invalid && username.touched"
+          [attr.aria-describedby]="username.invalid && username.touched ? 'username-error' : null"
+          autocomplete="username"
           [placeholder]="'auth.username' | translate"
           [attr.aria-label]="'auth.username' | translate"
         />
 
         @if (username.invalid && username.touched) {
-          <div class="field-error">
+          <div class="field-error" id="username-error">
             @if (username.errors?.['required']) {
               <small>{{ 'auth.errors.usernameRequired' | translate }}</small>
             }
@@ -35,12 +38,15 @@
         <input
           type="email"
           formControlName="email"
+          [attr.aria-invalid]="email.invalid && email.touched"
+          [attr.aria-describedby]="email.invalid && email.touched ? 'email-error' : null"
+          autocomplete="email"
           [placeholder]="'auth.email' | translate"
           [attr.aria-label]="'auth.email' | translate"
         />
 
         @if (email.invalid && email.touched) {
-          <div class="field-error">
+          <div class="field-error" id="email-error">
             @if (email.errors?.['required']) {
               <small>{{ 'auth.errors.emailRequired' | translate }}</small>
             }
@@ -55,6 +61,9 @@
         <input
           [type]="showPassword ? 'text' : 'password'"
           formControlName="password"
+          [attr.aria-invalid]="password.invalid && password.touched"
+          [attr.aria-describedby]="password.invalid && password.touched ? 'password-error' : null"
+          autocomplete="new-password"
           [placeholder]="'auth.password' | translate"
           [attr.aria-label]="'auth.password' | translate"
         />
@@ -70,7 +79,7 @@
       </div>
 
       @if (password.invalid && password.touched) {
-        <div class="field-error">
+        <div class="field-error" id="password-error">
           @if (password.errors?.['required']) {
             <small>{{ 'auth.errors.passwordRequired' | translate }}</small>
           }
@@ -86,13 +95,18 @@
         <input
           [type]="showPassword ? 'text' : 'password'"
           formControlName="confirmPassword"
+          [attr.aria-invalid]="confirmPassword.invalid && confirmPassword.touched"
+          [attr.aria-describedby]="
+            confirmPassword.invalid && confirmPassword.touched ? 'confirmPassword-error' : null
+          "
+          autocomplete="new-password"
           [placeholder]="'auth.confirmPassword' | translate"
           [attr.aria-label]="'auth.confirmPassword' | translate"
         />
       </div>
 
       @if (confirmPassword.invalid && confirmPassword.touched) {
-        <div class="field-error">
+        <div class="field-error" id="confirmPassword-error">
           @if (confirmPassword.errors?.['required']) {
             <small>{{ 'auth.errors.confirmRequired' | translate }}</small>
           }

@@ -1,6 +1,6 @@
 <div class="auth-page">
   <div class="auth-card">
-    <h2 class="auth-title">{{ 'login.title' | translate }}</h2>
+    <h1 class="auth-title">{{ 'login.title' | translate }}</h1>
     <p class="auth-sub">{{ 'login.subtitle' | translate }}</p>
 
     <form class="auth-form" [formGroup]="loginForm" (ngSubmit)="submit()">
@@ -8,12 +8,15 @@
         <input
           type="email"
           formControlName="email"
+          [attr.aria-invalid]="email.invalid && email.touched"
+          [attr.aria-describedby]="email.invalid && email.touched ? 'email-error' : null"
+          autocomplete="email"
           [placeholder]="'auth.email' | translate"
           [attr.aria-label]="'auth.email' | translate"
         />
 
         @if (email.invalid && email.touched) {
-          <div class="field-error">
+          <div class="field-error" id="email-error">
             @if (email.errors?.['required']) {
               <small>{{ 'auth.errors.emailRequired' | translate }}</small>
             }
@@ -28,6 +31,9 @@
         <input
           [type]="showPassword ? 'text' : 'password'"
           formControlName="password"
+          [attr.aria-invalid]="password.invalid && password.touched"
+          [attr.aria-describedby]="password.invalid && password.touched ? 'password-error' : null"
+          autocomplete="current-password"
           [placeholder]="'auth.password' | translate"
           [attr.aria-label]="'auth.password' | translate"
         />
@@ -43,7 +49,7 @@
       </div>
 
       @if (password.invalid && password.touched) {
-        <div class="field-error">
+        <div class="field-error" id="password-error">
           @if (password.errors?.['required']) {
             <small>{{ 'auth.errors.passwordRequired' | translate }}</small>
           }

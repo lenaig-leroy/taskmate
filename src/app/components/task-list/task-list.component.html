@@ -1,6 +1,6 @@
-<div class="task-grid">
+<ul class="task-grid">
   @for (task of tasks; track task.id) {
-    <div class="task-card" [class.task-done]="task.status === 'done'">
+    <li class="task-card" [class.task-done]="task.status === 'done'">
       <div class="task-card-top">
         <label class="task-checkbox-label" [for]="'chk-' + task.id">
           <input
@@ -25,18 +25,18 @@
       </div>
 
       <div class="task-card-body">
-        <h3 class="task-title" [class.task-title-done]="task.status === 'done'">
+        <h2 class="task-title" [class.task-title-done]="task.status === 'done'">
           {{ task.title }}
-        </h3>
+        </h2>
         <p class="task-desc">{{ task.description }}</p>
       </div>
 
       <div class="task-card-footer">
         @if (task.dueDate) {
-          <span class="task-date">
+          <time class="task-date" [attr.datetime]="task.dueDate">
             <fa-icon [icon]="icons.dueDate" />
             {{ task.dueDate | date: 'mediumDate' : undefined : language.current() }}
-          </span>
+          </time>
         }
 
         <div class="task-actions">
@@ -44,7 +44,7 @@
             class="btn-icon btn-edit"
             (click)="onEdit(task)"
             [title]="'tasks.edit' | translate"
-            [attr.aria-label]="'tasks.edit' | translate"
+            [attr.aria-label]="'tasks.editLabel' | translate: { title: task.title }"
           >
             <fa-icon [icon]="icons.edit" />
           </button>
@@ -52,12 +52,12 @@
             class="btn-icon btn-delete"
             (click)="onDelete(task)"
             [title]="'tasks.delete' | translate"
-            [attr.aria-label]="'tasks.delete' | translate"
+            [attr.aria-label]="'tasks.deleteLabel' | translate: { title: task.title }"
           >
             <fa-icon [icon]="icons.delete" />
           </button>
         </div>
       </div>
-    </div>
+    </li>
   }
-</div>
+</ul>

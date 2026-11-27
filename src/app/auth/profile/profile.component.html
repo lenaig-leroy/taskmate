@@ -1,6 +1,6 @@
 <div class="auth-page">
   <div class="auth-card profile-card">
-    <h2 class="auth-title">{{ 'profile.title' | translate }}</h2>
+    <h1 class="auth-title">{{ 'profile.title' | translate }}</h1>
     <p class="auth-sub">{{ 'profile.subtitle' | translate }}</p>
 
     <form class="auth-form" (ngSubmit)="updateProfile()">
@@ -8,6 +8,7 @@
         type="text"
         [(ngModel)]="username"
         name="username"
+        autocomplete="username"
         [placeholder]="'auth.username' | translate"
         [attr.aria-label]="'auth.username' | translate"
         required
@@ -16,6 +17,7 @@
         type="email"
         [(ngModel)]="email"
         name="email"
+        autocomplete="email"
         [placeholder]="'auth.email' | translate"
         [attr.aria-label]="'auth.email' | translate"
         required
@@ -43,6 +45,7 @@
               type="password"
               [(ngModel)]="oldPassword"
               name="oldPassword"
+              autocomplete="current-password"
               [placeholder]="'profile.oldPassword' | translate"
               [attr.aria-label]="'profile.oldPassword' | translate"
               required
@@ -53,6 +56,7 @@
               type="password"
               [(ngModel)]="newPassword"
               name="newPassword"
+              autocomplete="new-password"
               [placeholder]="'profile.newPassword' | translate"
               [attr.aria-label]="'profile.newPassword' | translate"
               required
@@ -63,6 +67,7 @@
               type="password"
               [(ngModel)]="confirmPassword"
               name="confirmPassword"
+              autocomplete="new-password"
               [placeholder]="'profile.confirmNewPassword' | translate"
               [attr.aria-label]="'profile.confirmNewPassword' | translate"
               required

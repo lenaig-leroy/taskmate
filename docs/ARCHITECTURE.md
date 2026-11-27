@@ -192,6 +192,9 @@ Accessibility:
 - Dialogs have `role="dialog"` / `role="alertdialog"`, close with **Escape**, and give the focus back to the element that opened them.
 - The task form focuses its title field; the delete dialog focuses **Cancel**, so pressing Enter by reflex deletes nothing.
 - Inputs without a visible label have a translated `aria-label`; toggle buttons expose `aria-pressed`, pending buttons `aria-busy`.
+- **Structure**: one `<h1>` per page, task titles in `<h2>`, the task list is a real list (`<ul>`), due dates are `<time>` elements, and a skip link lets keyboard users jump over the navbar.
+- **Forms**: validation errors are linked to their field (`aria-invalid`, `aria-describedby`), and `autocomplete` tells password managers which field is which.
+- **Context for screen readers**: the edit and delete buttons name their task ("Delete “Write the README”"), and the task count is announced when a filter or a search changes it.
 
 ## Internationalization (FR/EN)
 
@@ -239,7 +242,7 @@ A real browser (Chromium, driven by **Playwright**) uses the app like a visitor 
 
 - **Isolated servers**: Playwright starts the API on port 3100 and the app on port 4300 (`ng serve --configuration e2e`), with a separate database (`taskmate_e2e`) reset with the demo data before every run. `npm start` and `npm run dev` can keep running.
 - **Independent tests**: each test that changes data creates its own account through the API. The demo account is only read.
-- **What is covered**: login, sign-up, logout, route guards, invalid session, creating / editing / completing / deleting a task (checked again after a reload, so it was saved), validation, Escape, filters and search, language detection and switch, tab titles, 404 page.
+- **What is covered**: login, sign-up, logout, route guards, invalid session, creating / editing / completing / deleting a task (checked again after a reload, so it was saved), validation, Escape, filters and search, language detection and switch, tab titles, 404 page, skip link, error messages linked to their field, task buttons named after their task.
 - **Visual regression**: 8 screens are compared with reference screenshots (`e2e/visual.spec.ts-snapshots/`), with zero tolerance (no pixel and no shade of color may differ). Due dates are masked and the browser date is frozen. Fonts render differently on each operating system: the reference images are made on Windows, so the comparison only runs locally, and the CI only runs the navigation of these tests.
 
 ```bash

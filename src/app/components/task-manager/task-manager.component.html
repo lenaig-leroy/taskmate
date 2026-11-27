@@ -4,7 +4,7 @@
   <div class="tasks-header">
     <div class="tasks-header-left">
       <h1 class="tasks-title">{{ 'tasks.title' | translate }}</h1>
-      <span class="tasks-count">
+      <span class="tasks-count" aria-live="polite">
         {{ taskCountKey() | translate: { count: filteredTasks.length } }}
       </span>
     </div>
@@ -40,7 +40,7 @@
       }
     </div>
 
-    <div class="search-wrapper">
+    <div class="search-wrapper" role="search">
       <fa-icon class="search-icon" [icon]="icons.search" />
       <input
         type="text"

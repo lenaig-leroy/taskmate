@@ -3,9 +3,9 @@
     "close": "Fermer",
     "cancel": "Annuler",
     "confirm": "Confirmer",
-    "logoAlt": "Logo TaskMate",
     "saving": "Enregistrement...",
-    "loading": "Veuillez patienter..."
+    "loading": "Veuillez patienter...",
+    "skipToContent": "Aller au contenu principal"
   },
   "lang": {
     "label": "Langue"
@@ -101,7 +101,9 @@
     "newTask": "Nouvelle tâche",
     "editTask": "Modifier la tâche",
     "edit": "Modifier",
+    "editLabel": "Modifier « {{title}} »",
     "delete": "Supprimer",
+    "deleteLabel": "Supprimer « {{title}} »",
     "deleteDialog": {
       "title": "Supprimer la tâche",
       "message": "Êtes-vous sûr de vouloir supprimer cette tâche ?",
