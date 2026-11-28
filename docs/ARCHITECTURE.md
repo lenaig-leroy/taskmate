@@ -268,6 +268,17 @@ The online version is a shared demo, set by environment variables (see `backend/
 
 The API also sends the standard security headers (helmet). On the app side, the production build (`environment.prod.ts`) shows the demo account on the login page with a button that fills the form, hides sign-up and locks the profile form. The free API server sleeps after 15 minutes without visits: when a request takes more than 3 seconds, a banner explains that the server is starting (`slowRequestInterceptor`).
 
+Hosting, all on free plans:
+
+| Part          | Host                              | Notes                                                                                    |
+| ------------- | --------------------------------- | ---------------------------------------------------------------------------------------- |
+| App           | Render, static site               | Built with `npm run build`; every path is rewritten to `/index.html` for Angular routing |
+| API           | Render, web service               | Built from `backend/Dockerfile`                                                          |
+| Database      | Neon (PostgreSQL)                 | Reached through `DATABASE_URL`                                                           |
+| Nightly reset | GitHub Actions (`reset-demo.yml`) | Runs `npm run db:reset` at 3:00 UTC, with the `DATABASE_URL` repository secret           |
+
+Both Render services redeploy on every push to `main`, once the CI checks have passed.
+
 ## Docker
 
 `docker compose up --build` runs the whole app in three containers:

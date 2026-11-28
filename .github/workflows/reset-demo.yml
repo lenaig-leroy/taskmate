@@ -1,0 +1,38 @@
+# Every night, the online demo gets its original data back (visitors share the same account).
+# Can also be started by hand from the Actions tab.
+
+name: Reset demo data
+
+on:
+  schedule:
+    - cron: '0 3 * * *' # 3:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  reset:
+    name: Reset the demo database
+    runs-on: ubuntu-latest
+    env:
+      DATABASE_URL: ${{ secrets.DATABASE_URL }}
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: backend/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci --omit=dev
+
+      # Without the secret (a fork, for example), there is nothing to reset
+      - name: Reset the data
+        if: env.DATABASE_URL != ''
+        run: npm run db:reset

@@ -4,6 +4,8 @@ English | [Français](README.fr.md)
 
 A full-stack task manager: create, prioritize and track your tasks.
 
+**Online demo: <https://taskmate-i4un.onrender.com>** (the free server sleeps when nobody uses it: the first page can take up to a minute to load; the demo data is reset every night).
+
 <p align="center">
   <img src="src/assets/mock-up.png" alt="TaskMate task page on a mobile phone" width="300" />
 </p>

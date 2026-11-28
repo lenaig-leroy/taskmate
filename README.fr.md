@@ -4,6 +4,8 @@
 
 Un gestionnaire de tâches full-stack : créez, priorisez et suivez vos tâches.
 
+**Démo en ligne : <https://taskmate-i4un.onrender.com>** (le serveur gratuit se met en veille quand personne ne l'utilise : la première page peut mettre jusqu'à une minute à charger ; les données de démonstration sont remises à zéro chaque nuit).
+
 <p align="center">
   <img src="src/assets/mock-up.png" alt="Page des tâches de TaskMate sur un téléphone" width="300" />
 </p>
