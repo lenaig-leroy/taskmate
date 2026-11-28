@@ -31,21 +31,36 @@ Un gestionnaire de tâches full-stack : créez, priorisez et suivez vos tâches.
 
 ## Technologies
 
-| Couche          | Technologies                                                     |
-| --------------- | ---------------------------------------------------------------- |
-| Frontend        | Angular 22, TypeScript, RxJS, ngx-translate, Bootstrap 5         |
-| Backend         | Node.js 26, Express 5, Sequelize, express-validator, JWT, bcrypt |
-| Base de données | PostgreSQL                                                       |
-| Outils          | ESLint, Prettier, Git / GitHub (pull requests)                   |
+| Couche          | Technologies                                                                  |
+| --------------- | ----------------------------------------------------------------------------- |
+| Frontend        | Angular 22, TypeScript, RxJS, ngx-translate, Bootstrap 5                      |
+| Backend         | Node.js 26, Express 5, Sequelize, express-validator, JWT, bcrypt              |
+| Base de données | PostgreSQL                                                                    |
+| Tests           | node:test + supertest, Vitest, Playwright (bout en bout, régression visuelle) |
+| DevOps          | Docker, Docker Compose, GitHub Actions (CI), ESLint, Prettier                 |
 
 ## Installation
 
-### Prérequis
+### Avec Docker (le plus rapide)
+
+Seul [Docker Desktop](https://www.docker.com/products/docker-desktop/) est nécessaire :
+
+```bash
+git clone https://github.com/lenaig-leroy/taskmate.git
+cd taskmate
+docker compose up --build
+```
+
+Ouvrez ensuite <http://localhost:8080>. La base de données, l'API et le site tournent chacun dans leur conteneur ; les données de démonstration sont créées au premier démarrage.
+
+### Sans Docker
+
+#### Prérequis
 
 - [Node.js](https://nodejs.org/) 26 ou plus (voir `.nvmrc`)
 - [PostgreSQL](https://www.postgresql.org/download/) 12 ou plus, démarré
 
-### Mise en place
+#### Mise en place
 
 ```bash
 git clone https://github.com/lenaig-leroy/taskmate.git
@@ -63,7 +78,7 @@ cd ..
 npm install
 ```
 
-### Lancement
+#### Lancement
 
 Le backend et le frontend se lancent dans **deux terminaux**. Démarrez le
 backend en premier.

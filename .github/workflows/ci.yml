@@ -1,5 +1,5 @@
 # Continuous integration: every push to main and every pull request is checked.
-# Three jobs run in parallel: the Angular frontend, the API, and the end-to-end tests.
+# Four jobs run in parallel: the Angular frontend, the API, the end-to-end tests and the Docker images.
 
 name: CI
 
@@ -147,3 +147,13 @@ jobs:
           name: playwright-report
           path: playwright-report/
           retention-days: 7
+
+  docker:
+    name: Docker images
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      # Checks that the Dockerfiles still build
+      - name: Build the images
+        run: docker compose build

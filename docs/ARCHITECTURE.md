@@ -13,6 +13,7 @@ Technical overview of TaskMate. For installation, see the [README](../README.md)
 - [Frontend](#frontend)
 - [Internationalization (FR/EN)](#internationalization-fren)
 - [Tests](#tests)
+- [Docker](#docker)
 - [Code quality](#code-quality)
 
 ## Overview
@@ -252,6 +253,18 @@ npm run e2e                      # run the end-to-end tests
 npm run e2e:ui                   # interactive mode: watch each step in the browser
 npm run e2e:update-screenshots   # after an intended visual change, then check the new images
 ```
+
+## Docker
+
+`docker compose up --build` runs the whole app in three containers:
+
+| Container | Image                                                                          | Role                                                                                  |
+| --------- | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------- |
+| `db`      | `postgres:18-alpine`                                                           | Database, stored in a Docker volume (`db-data`)                                       |
+| `api`     | `backend/Dockerfile` (Node.js 26, production dependencies only, non-root user) | Creates the tables and the demo data on the first start, then runs the API            |
+| `web`     | `Dockerfile` (two stages: Node.js builds the app, nginx serves it)             | Serves the app on port 8080 and forwards `/api` to the `api` container (`nginx.conf`) |
+
+The app and the API share the same address, so the Docker build of the app calls `/api` (`environment.docker.ts`) and no CORS is involved. The CI builds both images on every pull request.
 
 ## Code quality
 

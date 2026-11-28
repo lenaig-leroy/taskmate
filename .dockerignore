@@ -1,0 +1,8 @@
+node_modules
+dist
+.angular
+.git
+backend
+e2e
+test-results
+playwright-report

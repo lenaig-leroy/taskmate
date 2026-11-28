@@ -31,21 +31,36 @@ A full-stack task manager: create, prioritize and track your tasks.
 
 ## Tech stack
 
-| Layer    | Technologies                                                     |
-| -------- | ---------------------------------------------------------------- |
-| Frontend | Angular 22, TypeScript, RxJS, ngx-translate, Bootstrap 5         |
-| Backend  | Node.js 26, Express 5, Sequelize, express-validator, JWT, bcrypt |
-| Database | PostgreSQL                                                       |
-| Tooling  | ESLint, Prettier, Git / GitHub (pull requests)                   |
+| Layer    | Technologies                                                              |
+| -------- | ------------------------------------------------------------------------- |
+| Frontend | Angular 22, TypeScript, RxJS, ngx-translate, Bootstrap 5                  |
+| Backend  | Node.js 26, Express 5, Sequelize, express-validator, JWT, bcrypt          |
+| Database | PostgreSQL                                                                |
+| Tests    | node:test + supertest, Vitest, Playwright (end-to-end, visual regression) |
+| DevOps   | Docker, Docker Compose, GitHub Actions (CI), ESLint, Prettier             |
 
 ## Getting started
 
-### Prerequisites
+### With Docker (quickest)
+
+Only [Docker Desktop](https://www.docker.com/products/docker-desktop/) is needed:
+
+```bash
+git clone https://github.com/lenaig-leroy/taskmate.git
+cd taskmate
+docker compose up --build
+```
+
+Then open <http://localhost:8080>. The database, the API and the app each run in their own container; the demo data is created on the first start.
+
+### Without Docker
+
+#### Prerequisites
 
 - [Node.js](https://nodejs.org/) 26 or later (see `.nvmrc`)
 - [PostgreSQL](https://www.postgresql.org/download/) 12 or later, running
 
-### Installation
+#### Installation
 
 ```bash
 git clone https://github.com/lenaig-leroy/taskmate.git
@@ -63,7 +78,7 @@ cd ..
 npm install
 ```
 
-### Run
+#### Run
 
 The backend and the frontend run in **two terminals**. Start the backend first.
 

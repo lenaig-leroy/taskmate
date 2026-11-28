@@ -1,0 +1,41 @@
+# The whole app with one command: docker compose up --build
+# Then open http://localhost:8080 (demo account: john@example.com / secret)
+
+services:
+  db:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_DB: taskmate
+      POSTGRES_USER: taskmate
+      POSTGRES_PASSWORD: taskmate
+    volumes:
+      - db-data:/var/lib/postgresql
+    healthcheck:
+      test: ['CMD', 'pg_isready', '-U', 'taskmate']
+      interval: 5s
+      retries: 10
+
+  api:
+    build: ./backend
+    environment:
+      NODE_ENV: production
+      DB_HOST: db
+      DB_NAME: taskmate
+      DB_USER: taskmate
+      DB_PASSWORD: taskmate
+      JWT_SECRET: local_docker_secret_not_used_in_production
+    # Creates the tables and the demo data on the first start, then starts the API
+    command: sh -c "node database/scripts/seed.js && node server.js"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  web:
+    build: .
+    ports:
+      - '8080:80'
+    depends_on:
+      - api
+
+volumes:
+  db-data:
