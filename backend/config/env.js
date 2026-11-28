@@ -2,7 +2,10 @@
 
 require('dotenv').config({ quiet: true }); // quiet: no log line every time .env is loaded
 
-const REQUIRED_VARS = ['JWT_SECRET', 'DB_HOST', 'DB_NAME', 'DB_USER'];
+// The database is set either by one URL (hosted database, e.g. Neon) or by separate variables
+const REQUIRED_VARS = process.env.DATABASE_URL
+  ? ['JWT_SECRET']
+  : ['JWT_SECRET', 'DB_HOST', 'DB_NAME', 'DB_USER'];
 const EXAMPLE_JWT_SECRET = 'replace_with_a_long_random_secret'; // Value from .env.example
 const MIN_JWT_SECRET_LENGTH = 32;
 

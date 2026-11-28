@@ -3,6 +3,18 @@
     <h1 class="auth-title">{{ 'login.title' | translate }}</h1>
     <p class="auth-sub">{{ 'login.subtitle' | translate }}</p>
 
+    @if (demoAccount; as demo) {
+      <div class="demo-box">
+        <p>{{ 'login.demo.text' | translate }}</p>
+        <p class="demo-credentials">
+          <span>{{ demo.email }}</span> · <span>{{ demo.password }}</span>
+        </p>
+        <button type="button" class="btn-demo" (click)="useDemoAccount()">
+          {{ 'login.demo.use' | translate }}
+        </button>
+      </div>
+    }
+
     <form class="auth-form" [formGroup]="loginForm" (ngSubmit)="submit()">
       <div>
         <input
@@ -75,8 +87,10 @@
       <p class="auth-error" role="alert">{{ error() | translate }}</p>
     }
 
-    <p class="auth-links">
-      <a routerLink="/register">{{ 'login.noAccount' | translate }}</a>
-    </p>
+    @if (!demoAccount) {
+      <p class="auth-links">
+        <a routerLink="/register">{{ 'login.noAccount' | translate }}</a>
+      </p>
+    }
   </div>
 </div>

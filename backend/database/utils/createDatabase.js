@@ -4,6 +4,9 @@ const { Client } = require('pg');
 
 // Returns true if the database was created, false if it already existed
 const createDatabaseIfMissing = async () => {
+  // A hosted database (DATABASE_URL) is created by the host
+  if (process.env.DATABASE_URL) return false;
+
   // Connects to the default postgres database, since ours may not exist yet
   const client = new Client({
     host: process.env.DB_HOST,

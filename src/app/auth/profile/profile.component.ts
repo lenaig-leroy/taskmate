@@ -8,6 +8,7 @@ import { TranslatePipe } from '@ngx-translate/core';
 import { finalize } from 'rxjs';
 import { AuthService } from '../auth.service';
 import { ApiError } from '../../interceptors/error.interceptor';
+import { environment } from '../../../environments/environment';
 
 const MESSAGE_DURATION_MS = 4000;
 
@@ -24,6 +25,8 @@ export class ProfileComponent {
   private readonly auth = inject(AuthService);
 
   protected readonly minPasswordLength = 6;
+  // Online demo: the shared demo account can't be renamed nor get a new password
+  protected readonly locked = !!environment.demoAccount;
 
   // Form fields (ngModel), filled with the current profile
   username = this.auth.user()?.username ?? '';

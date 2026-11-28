@@ -16,6 +16,7 @@ import { firstValueFrom } from 'rxjs';
 import { routes } from './app.routing';
 import { authInterceptor } from './interceptors/auth.interceptor';
 import { errorInterceptor } from './interceptors/error.interceptor';
+import { slowRequestInterceptor } from './interceptors/slow-request.interceptor';
 import { DEFAULT_LANGUAGE, LanguageService } from './services/language.service';
 import { PageTitleStrategy } from './services/page-title.strategy';
 
@@ -28,7 +29,9 @@ export const appConfig: ApplicationConfig = {
     provideZonelessChangeDetection(),
     provideRouter(routes),
     { provide: TitleStrategy, useClass: PageTitleStrategy },
-    provideHttpClient(withInterceptors([authInterceptor, errorInterceptor])),
+    provideHttpClient(
+      withInterceptors([slowRequestInterceptor, authInterceptor, errorInterceptor])
+    ),
     provideTranslateService({
       fallbackLang: DEFAULT_LANGUAGE,
       loader: provideTranslateHttpLoader({

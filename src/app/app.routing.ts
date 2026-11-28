@@ -6,7 +6,7 @@ import { LoginComponent } from './auth/login/login.component';
 import { RegisterComponent } from './auth/register/register.component';
 import { ProfileComponent } from './auth/profile/profile.component';
 import { TaskManagerComponent } from './components/task-manager/task-manager.component';
-import { authGuard, guestGuard } from './auth/auth.guard';
+import { authGuard, guestGuard, signUpGuard } from './auth/auth.guard';
 
 @Component({
   selector: 'app-not-found',
@@ -27,7 +27,7 @@ export const routes: Routes = [
   {
     path: 'register',
     component: RegisterComponent,
-    canActivate: [guestGuard],
+    canActivate: [signUpGuard, guestGuard],
     title: 'register.title',
   },
   {

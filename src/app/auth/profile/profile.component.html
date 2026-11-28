@@ -3,6 +3,10 @@
     <h1 class="auth-title">{{ 'profile.title' | translate }}</h1>
     <p class="auth-sub">{{ 'profile.subtitle' | translate }}</p>
 
+    @if (locked) {
+      <p class="demo-notice" role="note">{{ 'profile.demoLocked' | translate }}</p>
+    }
+
     <form class="auth-form" (ngSubmit)="updateProfile()">
       <input
         type="text"
@@ -22,7 +26,7 @@
         [attr.aria-label]="'auth.email' | translate"
         required
       />
-      <button type="submit" class="btn-main" [disabled]="submitting()">
+      <button type="submit" class="btn-main" [disabled]="locked || submitting()">
         {{ 'profile.update' | translate }}
       </button>
     </form>
@@ -75,7 +79,7 @@
               required
             />
           </div>
-          <button type="submit" class="btn-main btn-password" [disabled]="submitting()">
+          <button type="submit" class="btn-main btn-password" [disabled]="locked || submitting()">
             {{ 'profile.submitPassword' | translate }}
           </button>
         </form>

@@ -96,6 +96,18 @@ main:focus {
 }
 
 /* ============================================
+   SERVER WAKING UP: shown while the free online server starts
+   ============================================ */
+
+.server-waking {
+  margin: 0;
+  padding: 0.6rem 1rem;
+  text-align: center;
+  color: var(--color-text);
+  background-color: var(--color-medium-light);
+}
+
+/* ============================================
    MAIN BUTTON: blue, orange on hover. Each page sets its size and layout.
    ============================================ */
 

@@ -1,5 +1,7 @@
 require('../config/env');
 
+// Always the local test database: its tables are dropped, never touch a hosted one
+delete process.env.DATABASE_URL;
 process.env.DB_NAME = process.env.TEST_DB_NAME || 'taskmate_test';
 process.env.JWT_SECRET ||= 'test_secret_used_only_by_the_automated_tests';
 

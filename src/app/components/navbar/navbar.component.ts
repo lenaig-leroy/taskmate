@@ -3,6 +3,7 @@ import { Router, RouterModule } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 import { AuthService } from '../../auth/auth.service';
 import { LANGUAGES, LANGUAGE_NAMES, LanguageService } from '../../services/language.service';
+import { environment } from '../../../environments/environment';
 
 @Component({
   selector: 'app-navbar',
@@ -18,6 +19,8 @@ export class NavbarComponent {
 
   protected readonly languages = LANGUAGES;
   protected readonly languageNames = LANGUAGE_NAMES;
+  // Sign-up is closed in the online demo
+  protected readonly signUpOpen = !environment.demoAccount;
 
   // Mobile menu
   readonly isMenuOpen = signal(false);

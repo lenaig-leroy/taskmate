@@ -13,6 +13,7 @@ Technical overview of TaskMate. For installation, see the [README](../README.md)
 - [Frontend](#frontend)
 - [Internationalization (FR/EN)](#internationalization-fren)
 - [Tests](#tests)
+- [Online demo](#online-demo)
 - [Docker](#docker)
 - [Code quality](#code-quality)
 
@@ -246,13 +247,26 @@ A real browser (Chromium, driven by **Playwright**) uses the app like a visitor 
 - **Isolated servers**: Playwright starts the API on port 3100 and the app on port 4300 (`ng serve --configuration e2e`), with a separate database (`taskmate_e2e`) reset with the demo data before every run. `npm start` and `npm run dev` can keep running.
 - **Independent tests**: each test that changes data creates its own account through the API. The demo account is only read.
 - **What is covered**: login, sign-up, logout, route guards, invalid session, creating / editing / completing / deleting a task (checked again after a reload, so it was saved), validation, Escape, filters and search, language detection and switch, tab titles, 404 page, skip link, error messages linked to their field, task buttons named after their task.
-- **Visual regression**: 8 screens are compared with reference screenshots (`e2e/visual.spec.ts-snapshots/`), with zero tolerance (no pixel and no shade of color may differ). Due dates are masked and the browser date is frozen. Fonts render differently on each operating system: the reference images are made on Windows, so the comparison only runs locally, and the CI only runs the navigation of these tests.
+- **Visual regression**: 8 screens are compared with reference screenshots (`e2e/visual.spec.ts-snapshots/`), with no tolerance on colors and at most 30 differing pixels (the smoothing of rounded corners varies slightly between runs). Due dates are made invisible and the browser date is frozen. Fonts render differently on each operating system: the reference images are made on Windows, so the comparison only runs locally, and the CI only runs the navigation of these tests.
 
 ```bash
 npm run e2e                      # run the end-to-end tests
 npm run e2e:ui                   # interactive mode: watch each step in the browser
 npm run e2e:update-screenshots   # after an intended visual change, then check the new images
 ```
+
+## Online demo
+
+The online version is a shared demo, set by environment variables (see `backend/.env.example`):
+
+| Variable              | Effect                                                                                                                                                      |
+| --------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `DEMO_MODE=true`      | Sign-up is refused (`REGISTRATION_DISABLED`), and the profile and password of the demo account can't be changed (`DEMO_ACCOUNT_LOCKED`)                     |
+| `DATABASE_URL`        | Hosted database (Neon): one URL instead of the `DB_*` variables, encrypted connection (SSL)                                                                 |
+| `CORS_ORIGIN`         | Only the app's own address may call the API                                                                                                                 |
+| `NODE_ENV=production` | Login and sign-up limited to 10 attempts per IP address every 15 minutes (`TOO_MANY_ATTEMPTS`), and the host's proxy is trusted to read the real IP address |
+
+The API also sends the standard security headers (helmet). On the app side, the production build (`environment.prod.ts`) shows the demo account on the login page with a button that fills the form, hides sign-up and locks the profile form. The free API server sleeps after 15 minutes without visits: when a request takes more than 3 seconds, a banner explains that the server is starting (`slowRequestInterceptor`).
 
 ## Docker
 

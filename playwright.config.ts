@@ -11,7 +11,9 @@ export default defineConfig({
   reporter: CI ? [['github'], ['html', { open: 'never' }]] : 'list',
 
   ignoreSnapshots: CI,
-  expect: { toHaveScreenshot: { maxDiffPixels: 0, threshold: 0 } },
+  // No shade of color may differ; up to 30 pixels for the smoothing of rounded corners,
+  // which varies a little between runs (a real change affects hundreds of pixels)
+  expect: { toHaveScreenshot: { maxDiffPixels: 30, threshold: 0 } },
 
   use: {
     baseURL: APP_URL,

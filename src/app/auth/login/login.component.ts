@@ -6,6 +6,7 @@ import { faEye, faEyeSlash } from '@fortawesome/free-solid-svg-icons';
 import { TranslatePipe } from '@ngx-translate/core';
 import { AuthService } from '../auth.service';
 import { ApiError } from '../../interceptors/error.interceptor';
+import { environment } from '../../../environments/environment';
 
 @Component({
   selector: 'app-login',
@@ -16,6 +17,9 @@ import { ApiError } from '../../interceptors/error.interceptor';
 })
 export class LoginComponent {
   protected readonly icons = { show: faEye, hide: faEyeSlash };
+
+  // Online demo: account shown on the page, sign-up closed
+  protected readonly demoAccount = environment.demoAccount;
 
   private readonly auth = inject(AuthService);
   private readonly router = inject(Router);
@@ -41,6 +45,10 @@ export class LoginComponent {
 
   get password() {
     return this.loginForm.controls.password;
+  }
+
+  useDemoAccount() {
+    if (this.demoAccount) this.loginForm.setValue(this.demoAccount);
   }
 
   submit() {

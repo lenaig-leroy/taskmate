@@ -51,7 +51,11 @@
     "submit": "Log in",
     "noAccount": "Create an account",
     "sessionExpired": "Your session has expired, please log in again.",
-    "failed": "Incorrect email or password"
+    "failed": "Incorrect email or password",
+    "demo": {
+      "text": "Online demo: log in with the demo account.",
+      "use": "Use the demo account"
+    }
   },
   "register": {
     "title": "Create an account",
@@ -78,7 +82,8 @@
       "allPasswordFields": "All password fields are required",
       "updateFailed": "Profile update failed",
       "passwordFailed": "Password change failed"
-    }
+    },
+    "demoLocked": "This is the shared demo account: its profile and password can't be changed."
   },
   "tasks": {
     "banner": "Manage your tasks, prioritize your goals, achieve your projects.",
@@ -177,13 +182,19 @@
     "TOKEN_MISSING": "You must be logged in",
     "TOKEN_INVALID": "Your session is invalid, please log in again",
     "TOKEN_EXPIRED": "Your session has expired, please log in again",
+    "REGISTRATION_DISABLED": "Sign-up is closed in the online demo",
+    "DEMO_ACCOUNT_LOCKED": "The demo account can't be changed",
     "USER_NOT_FOUND": "User not found",
     "TASK_NOT_FOUND": "Task not found",
     "ROUTE_NOT_FOUND": "Not found",
     "EMAIL_TAKEN": "This email is already in use",
     "USERNAME_TAKEN": "This username is already taken",
     "CONFLICT": "This resource already exists",
+    "TOO_MANY_ATTEMPTS": "Too many attempts, please try again in 15 minutes",
     "SERVER_ERROR": "Server error"
+  },
+  "server": {
+    "waking": "The server is starting, this can take up to a minute…"
   },
   "meta": {
     "description": "TaskMate: a simple task manager to create, prioritize and track your tasks."

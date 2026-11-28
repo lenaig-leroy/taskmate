@@ -24,9 +24,11 @@
           <a routerLink="/login" class="btn btn-sm btn-auth" (click)="closeMenu()">{{
             'nav.login' | translate
           }}</a>
-          <a routerLink="/register" class="btn btn-sm btn-auth" (click)="closeMenu()">{{
-            'nav.register' | translate
-          }}</a>
+          @if (signUpOpen) {
+            <a routerLink="/register" class="btn btn-sm btn-auth" (click)="closeMenu()">{{
+              'nav.register' | translate
+            }}</a>
+          }
         }
       </div>
 

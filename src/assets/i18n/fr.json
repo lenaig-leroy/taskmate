@@ -51,7 +51,11 @@
     "submit": "Se connecter",
     "noAccount": "Créer un compte",
     "sessionExpired": "Votre session a expiré, veuillez vous reconnecter.",
-    "failed": "Email ou mot de passe incorrect"
+    "failed": "Email ou mot de passe incorrect",
+    "demo": {
+      "text": "Démo en ligne : connectez-vous avec le compte de démonstration.",
+      "use": "Utiliser le compte de démo"
+    }
   },
   "register": {
     "title": "Créer un compte",
@@ -78,7 +82,8 @@
       "allPasswordFields": "Tous les champs du mot de passe sont requis",
       "updateFailed": "Erreur lors de la mise à jour du profil",
       "passwordFailed": "Erreur lors de la modification du mot de passe"
-    }
+    },
+    "demoLocked": "C'est le compte de démonstration partagé : son profil et son mot de passe ne peuvent pas être modifiés."
   },
   "tasks": {
     "banner": "Gérez vos tâches, priorisez vos objectifs, accomplissez vos projets.",
@@ -177,13 +182,19 @@
     "TOKEN_MISSING": "Vous devez être connecté",
     "TOKEN_INVALID": "Votre session est invalide, veuillez vous reconnecter",
     "TOKEN_EXPIRED": "Votre session a expiré, veuillez vous reconnecter",
+    "REGISTRATION_DISABLED": "L'inscription est fermée dans la démo en ligne",
+    "DEMO_ACCOUNT_LOCKED": "Le compte de démonstration ne peut pas être modifié",
     "USER_NOT_FOUND": "Utilisateur non trouvé",
     "TASK_NOT_FOUND": "Tâche non trouvée",
     "ROUTE_NOT_FOUND": "Ressource non trouvée",
     "EMAIL_TAKEN": "Cet email est déjà utilisé",
     "USERNAME_TAKEN": "Ce nom d'utilisateur est déjà pris",
     "CONFLICT": "Cette ressource existe déjà",
+    "TOO_MANY_ATTEMPTS": "Trop de tentatives, réessayez dans 15 minutes",
     "SERVER_ERROR": "Erreur serveur"
+  },
+  "server": {
+    "waking": "Le serveur démarre, cela peut prendre jusqu'à une minute…"
   },
   "meta": {
     "description": "TaskMate : un gestionnaire de tâches simple pour créer, prioriser et suivre vos tâches."

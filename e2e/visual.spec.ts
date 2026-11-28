@@ -4,11 +4,12 @@
 import { Page, expect, test } from '@playwright/test';
 import { DEMO, logInWithForm } from './helpers';
 
-// Due dates are relative to today in the demo data: they are hidden from the comparison
+// Due dates are relative to today in the demo data, so their text and width change every day:
+// they are made invisible (a mask would still follow their width)
 const screenshot = (page: Page, name: string) =>
   expect(page).toHaveScreenshot(`${name}.png`, {
     fullPage: true,
-    mask: [page.locator('.task-date')],
+    style: '.task-date { visibility: hidden; }',
     animations: 'disabled',
   });
 
